@@ -1,0 +1,600 @@
+/* ============================================================
+   ContactSupport.css  –  Contact Support & Live Chat Modal Styles
+   Matches the CitySpace Settings theme (#f4f6fb, #ffffff, purple accents)
+   ============================================================ */
+
+.cs-page-wrapper {
+  min-height: 100vh;
+  background: var(--cs-bg-gradient, linear-gradient(180deg, #ffffff 0%, #ffffff 26%, #ffffff 60%, #ffffff 100%));
+  display: flex;
+  flex-direction: column;
+  font-family: var(--cs-font-body, 'Inter', sans-serif);
+  color: var(--cs-text-primary, #18181b);
+  padding-bottom: 3.5rem;
+}
+
+/* ── Top Header Bar (matches Settings Page header) ────────── */
+.cs-top-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 1rem 1.5rem;
+  background: var(--cs-bg-glass, rgba(255, 255, 255, 0.88));
+  backdrop-filter: blur(12px);
+  border-bottom: 1px solid var(--cs-border, rgba(24, 24, 27, 0.14));
+  position: sticky;
+  top: 0;
+  z-index: 40;
+  box-shadow: var(--cs-shadow-sm, 0 4px 14px rgba(24, 24, 27, 0.08));
+}
+
+.cs-back-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  background: var(--cs-bg-surface, #ffffff);
+  border: 1px solid var(--cs-border, rgba(24, 24, 27, 0.14));
+  border-radius: 9999px;
+  padding: 0.5rem 1.1rem;
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: var(--cs-text-primary, #18181b);
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.cs-back-btn:hover {
+  background: var(--cs-bg-elevated, #ffffff);
+  border-color: var(--cs-border-accent, rgba(255, 200, 87, 0.48));
+}
+
+.cs-top-title {
+  font-family: var(--cs-font-heading, 'Plus Jakarta Sans', sans-serif);
+  font-size: 1.3rem;
+  font-weight: 700;
+  color: var(--cs-text-primary, #18181b);
+  margin: 0;
+}
+
+.cs-spacer {
+  width: 90px;
+}
+
+/* ── Main Container ───────────────────────────────────────── */
+.cs-container {
+  max-width: 680px;
+  margin: 2rem auto 0;
+  padding: 0 1.25rem;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 1.75rem;
+}
+
+.cs-page-intro {
+  text-align: center;
+  margin-bottom: 0.5rem;
+}
+
+.cs-page-title {
+  font-family: var(--cs-font-heading, 'Plus Jakarta Sans', sans-serif);
+  font-size: 1.75rem;
+  font-weight: 800;
+  color: var(--cs-text-primary, #18181b);
+  margin: 0 0 0.4rem;
+  letter-spacing: -0.02em;
+}
+
+.cs-page-subtitle {
+  font-size: 0.92rem;
+  color: var(--cs-text-muted, #71717a);
+  margin: 0;
+}
+
+/* ── Live Chat Card ───────────── */
+.cs-livechat-card-wrap {
+  position: relative;
+  width: 100%;
+  margin-top: 0.75rem;
+}
+
+.cs-fastest-badge {
+  position: absolute;
+  top: -14px;
+  left: 50%;
+  transform: translateX(-50%);
+  background-color: var(--cs-text-primary, #18181b);
+  color: #ffffff;
+  padding: 5px 16px;
+  border-radius: 9999px;
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  z-index: 10;
+  box-shadow: var(--cs-shadow-sm, 0 4px 14px rgba(24, 24, 27, 0.16));
+  white-space: nowrap;
+}
+
+.cs-livechat-card {
+  background: linear-gradient(135deg, var(--cs-accent, #ffc857) 0%, var(--cs-accent-hover, #e5a935) 45%, var(--cs-accent-bright, #b45309) 100%);
+  border-radius: 28px;
+  padding: 2.2rem 2rem 1.8rem;
+  color: #18181b;
+  box-shadow: var(--cs-accent-glow, 0 8px 24px rgba(255, 200, 87, 0.28));
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+  position: relative;
+  overflow: hidden;
+  border: 1px solid rgba(255, 255, 255, 0.25);
+}
+
+.cs-livechat-header {
+  display: flex;
+  align-items: flex-start;
+  gap: 1rem;
+}
+
+.cs-livechat-icon-wrap {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 38px;
+  height: 38px;
+  flex-shrink: 0;
+  color: #ffffff;
+}
+
+.cs-livechat-icon-wrap svg {
+  width: 32px;
+  height: 32px;
+  stroke: #ffffff;
+  stroke-width: 2.2;
+}
+
+.cs-livechat-text-block {
+  display: flex;
+  flex-direction: column;
+  gap: 0.2rem;
+}
+
+.cs-livechat-title {
+  font-size: 1.7rem;
+  font-weight: 800;
+  color: #ffffff;
+  margin: 0;
+  line-height: 1.15;
+  letter-spacing: -0.02em;
+}
+
+.cs-livechat-desc {
+  font-size: 0.98rem;
+  color: rgba(255, 255, 255, 0.9);
+  margin: 0;
+  font-weight: 500;
+}
+
+.cs-start-chat-btn {
+  background: var(--cs-bg-surface, #ffffff);
+  color: var(--cs-text-primary, #18181b);
+  border: 2px solid rgba(255, 255, 255, 0.85);
+  border-radius: 9999px;
+  padding: 0.95rem 2rem;
+  font-size: 1.05rem;
+  font-weight: 700;
+  cursor: pointer;
+  width: 100%;
+  text-align: center;
+  transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+  box-shadow: var(--cs-shadow-sm, 0 4px 14px rgba(24, 24, 27, 0.12));
+  font-family: inherit;
+}
+
+.cs-start-chat-btn:hover {
+  background: #ffffff;
+  transform: translateY(-2px);
+  box-shadow: var(--cs-shadow-md, 0 12px 30px rgba(24, 24, 27, 0.16));
+  border-color: #ffffff;
+}
+
+/* ── Other Support Channels (Merged with Setting palette) ─── */
+.cs-channels-card {
+  background: var(--cs-card-gradient, linear-gradient(180deg, #ffffff 0%, #ffffff 100%));
+  border: 1px solid var(--cs-border, rgba(24, 24, 27, 0.14));
+  border-radius: 20px;
+  padding: 1.25rem;
+  box-shadow: var(--cs-shadow-sm, 0 4px 14px rgba(24, 24, 27, 0.08));
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.cs-channels-title {
+  font-size: 0.92rem;
+  font-weight: 700;
+  color: var(--cs-text-muted, #71717a);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  margin: 0 0 0.25rem 0.5rem;
+}
+
+.cs-channel-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0.85rem 1rem;
+  border-radius: 12px;
+  background: var(--cs-bg-surface, #ffffff);
+  border: 1px solid var(--cs-border, rgba(24, 24, 27, 0.14));
+  cursor: pointer;
+  transition: all 0.15s ease;
+  text-decoration: none;
+  color: inherit;
+}
+
+.cs-channel-row:hover {
+  background: var(--cs-bg-elevated, #ffffff);
+  border-color: var(--cs-border-accent, rgba(255, 200, 87, 0.48));
+  transform: translateX(3px);
+}
+
+.cs-channel-left {
+  display: flex;
+  align-items: center;
+  gap: 0.9rem;
+}
+
+.cs-channel-icon {
+  width: 40px;
+  height: 40px;
+  border-radius: 10px;
+  background: var(--cs-bg-muted, #ffffff);
+  color: var(--cs-accent-bright, #b45309);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.2rem;
+  flex-shrink: 0;
+}
+
+.cs-channel-icon.green {
+  background: #fef3c7;
+  color: #e5a935;
+}
+
+.cs-channel-name {
+  font-size: 0.95rem;
+  font-weight: 700;
+  color: var(--cs-text-primary, #18181b);
+  margin: 0 0 0.15rem;
+}
+
+.cs-channel-sub {
+  font-size: 0.8rem;
+  color: var(--cs-text-muted, #71717a);
+  margin: 0;
+}
+
+/* ============================================================
+   Support Chat Modal / Pop-up (Matching Image 2 Exact UI)
+   ============================================================ */
+
+.cs-modal-backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(24, 24, 27, 0.45);
+  backdrop-filter: blur(4px);
+  z-index: 100;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1rem;
+  animation: csFadeIn 0.2s ease;
+}
+
+@keyframes csFadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+.cs-chat-modal {
+  background: var(--cs-card-gradient, linear-gradient(180deg, #ffffff 0%, #ffffff 100%));
+  width: 100%;
+  max-width: 520px;
+  height: min(600px, 90vh);
+  border-radius: 20px;
+  box-shadow: var(--cs-shadow-lg, 0 22px 50px rgba(24, 24, 27, 0.18));
+  border: 1px solid var(--cs-border, rgba(24, 24, 27, 0.14));
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  position: relative;
+  animation: csSlideUp 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+@keyframes csSlideUp {
+  from {
+    opacity: 0;
+    transform: translateY(20px) scale(0.97);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+/* ── Modal Header ─────────────────────────────────────────── */
+.cs-chat-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  padding: 1.25rem 1.5rem 1rem;
+  border-bottom: 1px solid var(--cs-border, rgba(24, 24, 27, 0.14));
+  background: var(--cs-bg-glass, rgba(255, 255, 255, 0.88));
+}
+
+.cs-chat-header-info {
+  display: flex;
+  flex-direction: column;
+  gap: 0.2rem;
+}
+
+.cs-chat-header-title {
+  font-family: var(--cs-font-heading, 'Plus Jakarta Sans', sans-serif);
+  font-size: 1.2rem;
+  font-weight: 800;
+  color: var(--cs-text-primary, #18181b);
+  margin: 0;
+  letter-spacing: -0.01em;
+}
+
+.cs-chat-header-sub {
+  font-size: 0.85rem;
+  color: var(--cs-text-muted, #71717a);
+  margin: 0;
+}
+
+.cs-chat-header-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.cs-chat-action-btn,
+.cs-chat-close-btn {
+  background: var(--cs-bg-surface, #ffffff);
+  border: 1px solid var(--cs-border, rgba(24, 24, 27, 0.14));
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--cs-text-secondary, #3f3f46);
+  cursor: pointer;
+  transition: all 0.15s;
+  font-size: 14px;
+}
+
+.cs-chat-action-btn:hover {
+  background: #fee2e2;
+  color: #ef4444;
+}
+
+.cs-chat-close-btn:hover {
+  background: var(--cs-bg-elevated, #ffffff);
+  color: var(--cs-text-primary, #18181b);
+}
+
+/* ── Info Notice Banner ────────────────── */
+.cs-chat-notice {
+  margin: 0.85rem 1.25rem 0.5rem;
+  background: var(--cs-bg-elevated, #ffffff);
+  border: 1px solid var(--cs-border, rgba(24, 24, 27, 0.14));
+  border-radius: 12px;
+  padding: 0.85rem 1rem;
+  font-size: 0.85rem;
+  color: var(--cs-text-secondary, #3f3f46);
+  line-height: 1.45;
+  font-weight: 500;
+}
+
+/* ── Chat Messages Stream Area ────────────────────────────── */
+.cs-chat-body {
+  flex: 1;
+  padding: 1rem 1.25rem;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 0.85rem;
+}
+
+/* Bubble wrapper */
+.cs-bubble-wrap {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  max-width: 86%;
+}
+
+.cs-bubble-wrap.is-user {
+  align-self: flex-end;
+  flex-direction: row-reverse;
+}
+
+.cs-bubble-wrap.is-system {
+  align-self: flex-start;
+}
+
+/* System Message Bubble (Left side) */
+.cs-bubble-system {
+  background: var(--cs-bg-surface, #ffffff);
+  border: 1px solid var(--cs-border, rgba(24, 24, 27, 0.14));
+  color: var(--cs-text-primary, #18181b);
+  padding: 0.85rem 1.15rem;
+  border-radius: 16px 16px 16px 4px;
+  font-size: 0.9rem;
+  line-height: 1.45;
+  box-shadow: 0 1px 3px rgba(24, 24, 27, 0.04);
+  word-break: break-word;
+}
+
+/* User Message Bubble (Right side, mint accent) */
+.cs-bubble-user {
+  background: var(--cs-bg-muted, #ffffff);
+  color: var(--cs-text-primary, #18181b);
+  padding: 0.65rem 1.15rem;
+  border-radius: 16px 16px 4px 16px;
+  font-size: 0.92rem;
+  font-weight: 600;
+  line-height: 1.4;
+  word-break: break-word;
+}
+
+.cs-msg-del-btn {
+  opacity: 0;
+  visibility: hidden;
+  background: transparent;
+  border: none;
+  color: #94a3b8;
+  padding: 4px;
+  cursor: pointer;
+  border-radius: 50%;
+  transition: all 0.15s;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.cs-bubble-wrap:hover .cs-msg-del-btn {
+  opacity: 1;
+  visibility: visible;
+}
+
+.cs-msg-del-btn:hover {
+  color: #ef4444;
+  background: #fee2e2;
+}
+
+.cs-chat-empty {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex: 1;
+  color: #94a3b8;
+  font-size: 0.85rem;
+  text-align: center;
+  padding: 2.5rem 1.5rem;
+  line-height: 1.5;
+}
+
+.cs-bubble-time {
+  display: block;
+  font-size: 0.68rem;
+  color: #94a3b8;
+  margin-top: 4px;
+  text-align: right;
+}
+
+/* ── Input Bar ─────────────────────────── */
+.cs-chat-footer {
+  padding: 0.85rem 1.25rem 1.15rem;
+  background: var(--cs-bg-surface, #ffffff);
+  border-top: 1px solid var(--cs-border, rgba(24, 24, 27, 0.14));
+  display: flex;
+  align-items: flex-end;
+  gap: 0.75rem;
+}
+
+.cs-chat-input-wrap {
+  flex: 1;
+  position: relative;
+}
+
+.cs-chat-textarea {
+  width: 100%;
+  box-sizing: border-box;
+  background: #ffffff;
+  border: 1.5px solid var(--cs-border-strong, rgba(24, 24, 27, 0.25));
+  border-radius: 14px;
+  padding: 0.75rem 1rem;
+  font-size: 0.9rem;
+  color: var(--cs-text-primary, #18181b);
+  outline: none;
+  font-family: inherit;
+  resize: none;
+  min-height: 52px;
+  max-height: 100px;
+  line-height: 1.4;
+  transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+.cs-chat-textarea:focus {
+  border-color: var(--cs-accent, #ffc857);
+  box-shadow: 0 0 0 3px var(--cs-accent-soft, rgba(255, 200, 87, 0.14));
+}
+
+.cs-chat-textarea::placeholder {
+  color: var(--cs-text-muted, #71717a);
+}
+
+.cs-chat-send-btn {
+  background: var(--cs-accent, #ffc857);
+  border: none;
+  border-radius: 14px;
+  width: 48px;
+  height: 48px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #18181b;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  flex-shrink: 0;
+  box-shadow: var(--cs-accent-glow, 0 8px 24px rgba(255, 200, 87, 0.22));
+}
+
+.cs-chat-send-btn:hover:not(:disabled) {
+  background: var(--cs-accent-hover, #e5a935);
+  transform: scale(1.04);
+}
+
+.cs-chat-send-btn:disabled {
+  background: var(--cs-bg-muted, #ffffff);
+  color: var(--cs-text-muted, #71717a);
+  cursor: not-allowed;
+  box-shadow: none;
+}
+
+.cs-chat-send-btn svg {
+  width: 20px;
+  height: 20px;
+  transform: translate(1px, -1px);
+}
+
+/* ── Responsive ───────────────────────────────────────────── */
+@media (max-width: 640px) {
+  .cs-top-bar {
+    padding: 0.85rem 1rem;
+  }
+  .cs-container {
+    padding: 0 1rem;
+    margin-top: 1.25rem;
+  }
+  .cs-livechat-card {
+    padding: 1.75rem 1.25rem 1.4rem;
+    border-radius: 22px;
+  }
+  .cs-livechat-title {
+    font-size: 1.4rem;
+  }
+  .cs-start-chat-btn {
+    padding: 0.85rem 1.25rem;
+    font-size: 0.95rem;
+  }
+  .cs-chat-modal {
+    height: 92vh;
+    border-radius: 16px;
+  }
+}

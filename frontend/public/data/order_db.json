@@ -1,0 +1,58 @@
+{
+  "orders": [
+    {
+      "orderId": "ORD-1001",
+      "customerId": "CUST-055",
+      "orderDate": "2026-09-28T10:00:00Z",
+      "status": "Processing",
+      "paymentMethod": "Credit Card",
+      "totalAmount": 319.98,
+      "items": [
+        {
+          "productId": "PROD-001",
+          "name": "Wireless Noise-Cancelling Headphones",
+          "quantity": 1,
+          "price": 299.99
+        },
+        {
+          "productId": "PROD-002",
+          "name": "Minimalist Cotton T-Shirt",
+          "quantity": 1,
+          "price": 19.99
+        }
+      ],
+      "shippingAddress": {
+        "fullName": "John Doe",
+        "street": "123 Main Street",
+        "city": "Chennai",
+        "state": "Tamil Nadu",
+        "zipCode": "600001",
+        "country": "India"
+      }
+    },
+    {
+      "orderId": "ORD-1002",
+      "customerId": "CUST-089",
+      "orderDate": "2026-09-27T14:30:00Z",
+      "status": "Delivered",
+      "paymentMethod": "UPI",
+      "totalAmount": 149.99,
+      "items": [
+        {
+          "productId": "PROD-003",
+          "name": "Smart Fitness Watch",
+          "quantity": 1,
+          "price": 149.99
+        }
+      ],
+      "shippingAddress": {
+        "fullName": "Jane Smith",
+        "street": "456 Cross Street",
+        "city": "Coimbatore",
+        "state": "Tamil Nadu",
+        "zipCode": "641001",
+        "country": "India"
+      }
+    }
+  ]
+}

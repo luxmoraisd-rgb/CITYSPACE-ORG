@@ -1,0 +1,124 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 800" width="100%" height="100%">
+  <defs>
+    <linearGradient id="forestBg" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#2d3d34" />
+      <stop offset="35%" stop-color="#3b4d42" />
+      <stop offset="65%" stop-color="#25352c" />
+      <stop offset="100%" stop-color="#19231d" />
+    </linearGradient>
+    <radialGradient id="sunGlow" cx="50%" cy="30%" r="50%">
+      <stop offset="0%" stop-color="#84a98c" stop-opacity="0.3" />
+      <stop offset="100%" stop-color="#2d3d34" stop-opacity="0" />
+    </radialGradient>
+  </defs>
+
+  <!-- Background -->
+  <rect width="600" height="800" fill="url(#forestBg)" />
+  <rect width="600" height="800" fill="url(#sunGlow)" />
+
+  <!-- Background tree foliage silhouettes -->
+  <g fill="#1f2c24" opacity="0.6">
+    <circle cx="80" cy="180" r="140" />
+    <circle cx="520" cy="160" r="150" />
+    <circle cx="20" cy="340" r="110" />
+    <circle cx="580" cy="360" r="130" />
+  </g>
+
+  <!-- Runners in Background (silhouettes & runners) -->
+  <g opacity="0.35" transform="translate(40, 360)">
+    <!-- Runner 1 -->
+    <circle cx="100" cy="60" r="18" fill="#e2e8f0" />
+    <path d="M85 85 L115 85 L120 170 L80 170 Z" fill="#cbd5e1" />
+    <path d="M80 170 L70 260 L90 260 L95 170 Z" fill="#94a3b8" />
+    <path d="M110 170 L130 250 L115 255 L100 170 Z" fill="#64748b" />
+
+    <!-- Runner 2 Center -->
+    <circle cx="260" cy="40" r="22" fill="#fed7aa" />
+    <path d="M240 68 L280 68 L285 160 L235 160 Z" fill="#1e293b" />
+    <path d="M235 160 L220 270 L245 270 L255 160 Z" fill="#d97706" />
+    <path d="M275 160 L305 255 L285 260 L265 160 Z" fill="#b45309" />
+
+    <!-- Runner 3 Right -->
+    <circle cx="420" cy="70" r="18" fill="#fbcfe8" />
+    <path d="M405 95 L435 95 L440 180 L400 180 Z" fill="#334155" />
+    <path d="M400 180 L390 265 L410 265 L415 180 Z" fill="#f43f5e" />
+  </g>
+
+  <!-- Top Brand: MAX ESTATES -->
+  <g transform="translate(230, 60)">
+    <!-- Leaf / Flame mark -->
+    <path d="M68 0 C55 12 55 24 70 32 C82 24 82 12 68 0 Z" fill="#f97316" />
+    <path d="M72 10 C65 18 68 25 78 28 C82 22 80 16 72 10 Z" fill="#fdba74" />
+    <text x="70" y="52" text-anchor="middle" fill="#ffffff" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="20" font-weight="900" letter-spacing="4">
+      MAX
+    </text>
+    <text x="70" y="68" text-anchor="middle" fill="#cbd5e1" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="11" font-weight="600" letter-spacing="3">
+      ESTATES
+    </text>
+  </g>
+
+  <!-- Headline: THE LiveWell CARNIVAL -->
+  <text x="300" y="215" text-anchor="middle" fill="#cbd5e1" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="16" font-weight="700" letter-spacing="6">
+    THE
+  </text>
+  <text x="300" y="270" text-anchor="middle" fill="#ffffff" font-family="'Times New Roman', Georgia, serif" font-size="52" font-style="italic" font-weight="400" letter-spacing="1">
+    LiveWell
+  </text>
+  <text x="300" y="305" text-anchor="middle" fill="#e2e8f0" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="20" font-weight="700" letter-spacing="5">
+    CARNIVAL
+  </text>
+
+  <!-- Subtitle: SAVE THE DATE -->
+  <g transform="translate(190, 335)">
+    <line x1="0" y1="12" x2="35" y2="12" stroke="#f97316" stroke-width="1.5" />
+    <text x="110" y="16" text-anchor="middle" fill="#f97316" font-family="sans-serif" font-size="12" font-weight="800" letter-spacing="3">
+      • SAVE THE DATE •
+    </text>
+    <line x1="185" y1="12" x2="220" y2="12" stroke="#f97316" stroke-width="1.5" />
+  </g>
+
+  <!-- Description Card Over Nature -->
+  <g transform="translate(60, 400)">
+    <rect x="0" y="0" width="480" height="96" rx="10" fill="#000000" fill-opacity="0.3" stroke="#ffffff" stroke-opacity="0.1" stroke-width="1" />
+    <text x="240" y="36" text-anchor="middle" fill="#ffffff" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="15" font-weight="800" letter-spacing="2">
+      A ONE-DAY VIBRANT WELLNESS FESTIVAL
+    </text>
+    <text x="240" y="66" text-anchor="middle" fill="#cbd5e1" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="12.5" font-style="italic">
+      designed to nurture every dimension of well-being
+    </text>
+  </g>
+
+  <!-- Dimension Pills -->
+  <g transform="translate(50, 530)" font-family="sans-serif" font-size="10.5" font-weight="700" fill="#f1f5f9" letter-spacing="1.5">
+    <text x="250" y="0" text-anchor="middle">
+      MENTAL   •   SOCIAL   •   SPIRITUAL   •   PHYSICAL   •   EMOTIONAL
+    </text>
+  </g>
+
+  <!-- Bottom Sponsor / Partner Bar -->
+  <g transform="translate(0, 715)">
+    <rect x="0" y="0" width="600" height="85" fill="#f8fafc" />
+    <g font-family="sans-serif" text-anchor="middle">
+      <!-- Col 1 -->
+      <g transform="translate(90, 24)">
+        <text x="0" y="0" fill="#94a3b8" font-size="8.5" font-weight="600">Automobile Partner</text>
+        <text x="0" y="24" fill="#0f172a" font-size="15" font-weight="900" letter-spacing="2">VOLVO</text>
+      </g>
+      <!-- Col 2 -->
+      <g transform="translate(230, 24)">
+        <text x="0" y="0" fill="#94a3b8" font-size="8.5" font-weight="600">Hydration Partner</text>
+        <text x="0" y="24" fill="#0f172a" font-size="15" font-weight="900" letter-spacing="1.5">OSMO</text>
+      </g>
+      <!-- Col 3 -->
+      <g transform="translate(370, 24)">
+        <text x="0" y="0" fill="#94a3b8" font-size="8.5" font-weight="600">Skin care Partner</text>
+        <text x="0" y="24" fill="#0f172a" font-size="13" font-style="italic" font-weight="700">Chemist at Play</text>
+      </g>
+      <!-- Col 4 -->
+      <g transform="translate(510, 24)">
+        <text x="0" y="0" fill="#94a3b8" font-size="8.5" font-weight="600">Wellness Partner</text>
+        <text x="0" y="24" fill="#0f172a" font-size="14" font-weight="900" letter-spacing="1">ANECDOTE</text>
+      </g>
+    </g>
+  </g>
+</svg>

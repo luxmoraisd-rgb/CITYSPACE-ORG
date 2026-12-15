@@ -1,0 +1,93 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 800" width="100%" height="100%">
+  <defs>
+    <radialGradient id="redCenterGlow" cx="50%" cy="40%" r="55%">
+      <stop offset="0%" stop-color="#dc2626" />
+      <stop offset="45%" stop-color="#991b1b" />
+      <stop offset="80%" stop-color="#450a0a" />
+      <stop offset="100%" stop-color="#0a0000" />
+    </radialGradient>
+  </defs>
+
+  <rect width="600" height="800" fill="url(#redCenterGlow)" />
+
+  <!-- Top Sponsors / Logos -->
+  <!-- Left logo -->
+  <g transform="translate(45, 35)" fill="#ffffff">
+    <rect x="0" y="0" width="22" height="28" rx="2" />
+    <path d="M4 4 L11 16 L18 4 Z" fill="#991b1b" />
+  </g>
+  <!-- Center Bacardi Halloween Logo -->
+  <g transform="translate(300, 35)">
+    <circle cx="0" cy="18" r="14" fill="#111111" stroke="#ef4444" stroke-width="2" />
+    <text x="0" y="44" text-anchor="middle" fill="#ffffff" font-family="'Impact', Arial Black, sans-serif" font-size="12" letter-spacing="1.5">CASA BACARDÍ</text>
+    <text x="0" y="60" text-anchor="middle" fill="#f87171" font-family="'Impact', Arial Black, sans-serif" font-size="16" letter-spacing="2">HALLOWEEN</text>
+  </g>
+  <!-- Right logo -->
+  <text x="540" y="55" text-anchor="middle" fill="#ffffff" font-family="sans-serif" font-size="14" font-weight="900" letter-spacing="1">wms</text>
+
+  <!-- Flying Halloween Bats -->
+  <!-- Bat 1 Top Left -->
+  <g transform="translate(100, 160)" fill="#1c0505">
+    <path d="M0 10 Q15 0 30 15 Q22 22 15 18 Q8 22 0 10 Z" />
+  </g>
+  <!-- Bat 2 Top Right -->
+  <g transform="translate(480, 180)" fill="#1c0505">
+    <path d="M0 15 Q20 0 40 18 Q30 25 20 20 Q10 25 0 15 Z" />
+  </g>
+  <!-- Bat 3 Mid Left -->
+  <g transform="translate(70, 360)" fill="#1c0505">
+    <path d="M0 12 Q16 0 32 16 Q24 22 16 18 Q8 22 0 12 Z" />
+  </g>
+
+  <!-- Big Bold Typography: KORO / LOVA -->
+  <text x="300" y="215" text-anchor="middle" fill="#ffffff" font-family="'Impact', Arial Black, sans-serif" font-size="82" letter-spacing="6">
+    KORO
+  </text>
+  <text x="300" y="295" text-anchor="middle" fill="#ffffff" font-family="'Impact', Arial Black, sans-serif" font-size="82" letter-spacing="6">
+    LOVA
+  </text>
+
+  <!-- Subtitle: INDIA TOUR -->
+  <text x="300" y="325" text-anchor="middle" fill="#fecaca" font-family="sans-serif" font-size="12" font-weight="800" letter-spacing="4">
+    INDIA TOUR
+  </text>
+
+  <!-- Female DJ Korolova Portrait in Red -->
+  <g transform="translate(200, 350)">
+    <!-- Dark Red Shadow Torso / Scarf -->
+    <path d="M20 180 C20 120 180 120 180 180 L200 450 L0 450 Z" fill="#1c0505" />
+    <path d="M35 170 C45 130 155 130 165 170 L180 380 L20 380 Z" fill="#7f1d1d" />
+
+    <!-- Face -->
+    <ellipse cx="100" cy="115" rx="42" ry="54" fill="#fbcfe8" />
+    
+    <!-- Long Dark Hair framing face -->
+    <path d="M55 90 C50 160 55 240 65 300 L75 300 C68 230 70 140 70 100 Z" fill="#180404" />
+    <path d="M145 90 C150 160 145 240 135 300 L125 300 C132 230 130 140 130 100 Z" fill="#180404" />
+    <!-- Hair Bangs / Crown -->
+    <path d="M55 90 Q100 45 145 90 Q100 70 55 90 Z" fill="#180404" />
+
+    <!-- Eyes (Intense gaze) -->
+    <ellipse cx="85" cy="110" rx="8" ry="4.5" fill="#1e1e1e" />
+    <circle cx="85" cy="110" r="3.5" fill="#38bdf8" />
+    <circle cx="86" cy="109" r="1.5" fill="#ffffff" />
+    <!-- Eyeliner -->
+    <path d="M74 109 Q85 103 96 109" stroke="#000000" stroke-width="2.5" fill="none" />
+
+    <ellipse cx="115" cy="110" rx="8" ry="4.5" fill="#1e1e1e" />
+    <circle cx="115" cy="110" r="3.5" fill="#38bdf8" />
+    <circle cx="116" cy="109" r="1.5" fill="#ffffff" />
+    <path d="M104 109 Q115 103 126 109" stroke="#000000" stroke-width="2.5" fill="none" />
+
+    <!-- Eyebrows -->
+    <path d="M72 101 Q85 96 95 101" stroke="#000000" stroke-width="3" stroke-linecap="round" fill="none" />
+    <path d="M105 101 Q115 96 128 101" stroke="#000000" stroke-width="3" stroke-linecap="round" fill="none" />
+
+    <!-- Lips (Red) -->
+    <path d="M88 142 Q100 136 112 142 Q100 152 88 142 Z" fill="#b91c1c" />
+
+    <!-- Red Scarf wrapped around neck/chest -->
+    <path d="M50 160 Q100 185 150 160 L160 220 Q100 240 40 220 Z" fill="#dc2626" />
+    <path d="M60 200 Q100 230 140 200 L155 340 L45 340 Z" fill="#b91c1c" />
+  </g>
+</svg>

@@ -1,0 +1,74 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 800" width="100%" height="100%">
+  <defs>
+    <radialGradient id="coffeeVignette" cx="60%" cy="55%" r="65%">
+      <stop offset="0%" stop-color="#3b1d11" stop-opacity="0.8" />
+      <stop offset="45%" stop-color="#1e0f09" stop-opacity="0.9" />
+      <stop offset="85%" stop-color="#0a0503" />
+      <stop offset="100%" stop-color="#050302" />
+    </radialGradient>
+    <linearGradient id="amberCocktail" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#ea580c" />
+      <stop offset="35%" stop-color="#c2410c" />
+      <stop offset="75%" stop-color="#9a3412" />
+      <stop offset="100%" stop-color="#431407" />
+    </linearGradient>
+  </defs>
+
+  <rect width="600" height="800" fill="#050302" />
+  <rect width="600" height="800" fill="url(#coffeeVignette)" />
+
+  <!-- Top-left Typography matching screenshot -->
+  <g transform="translate(60, 160)">
+    <text x="0" y="0" fill="#f8fafc" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="20" font-weight="700" letter-spacing="2">
+      A MULTI-COURSE
+    </text>
+    <text x="0" y="28" fill="#f8fafc" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="20" font-weight="700" letter-spacing="2">
+      SPECIALTY COFFEE
+    </text>
+    <text x="0" y="56" fill="#f8fafc" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="20" font-weight="700" letter-spacing="2">
+      EXPERIENCE.
+    </text>
+  </g>
+
+  <!-- Hands & Coupe Glass Center Composition -->
+  <!-- Hands silhouette from bottom and sides -->
+  <g transform="translate(300, 520)">
+    <!-- Lower wrist / arm reaching up -->
+    <path d="M-80 280 C-70 190 -30 110 -10 60 C10 110 50 190 70 280 Z" fill="#291811" opacity="0.8" />
+    <!-- Delicate gold bangle on wrist -->
+    <path d="M-40 180 Q0 160 40 180" stroke="#f59e0b" stroke-width="3" fill="none" opacity="0.9" />
+
+    <!-- Cocktail Coupe Glass Bowl -->
+    <!-- Stem -->
+    <line x1="0" y1="-30" x2="0" y2="90" stroke="#cbd5e1" stroke-width="4" opacity="0.6" />
+    <!-- Glass Base -->
+    <ellipse cx="0" cy="90" rx="60" ry="14" fill="none" stroke="#cbd5e1" stroke-width="3" opacity="0.6" />
+
+    <!-- Glass Bowl filled with amber coffee cocktail -->
+    <path d="M-130 -110 Q0 -10 130 -110 Z" fill="url(#amberCocktail)" stroke="#f1f5f9" stroke-width="2.5" />
+    <ellipse cx="0" cy="-110" rx="130" ry="26" fill="#ea580c" stroke="#f8fafc" stroke-width="2" />
+
+    <!-- Dehydrated Citrus Wheel inside drink -->
+    <ellipse cx="0" cy="-110" rx="65" ry="14" fill="#fb923c" stroke="#7c2d12" stroke-width="2.5" />
+    <ellipse cx="0" cy="-110" rx="55" ry="11" fill="#fed7aa" opacity="0.85" />
+    <circle cx="0" cy="-110" r="7" fill="#7c2d12" />
+    <!-- Citrus spokes -->
+    <line x1="-50" y1="-110" x2="50" y2="-110" stroke="#7c2d12" stroke-width="1.5" />
+    <line x1="-35" y1="-118" x2="35" y2="-102" stroke="#7c2d12" stroke-width="1.5" />
+    <line x1="-35" y1="-102" x2="35" y2="-118" stroke="#7c2d12" stroke-width="1.5" />
+
+    <!-- Hand holding stem & rim -->
+    <path d="M-140 -80 C-110 -60 -90 -30 -80 40 C-100 20 -130 -20 -150 -50 Z" fill="#382319" opacity="0.85" />
+    <path d="M80 30 C100 -20 130 -60 145 -70 C135 -40 115 10 90 50 Z" fill="#382319" opacity="0.85" />
+  </g>
+
+  <!-- Bottom-left ate OMAKASE branding -->
+  <g transform="translate(60, 680)">
+    <text x="0" y="0" fill="#f8fafc" font-family="'Times New Roman', Georgia, serif" font-size="34" font-weight="600" font-style="italic">
+      ate
+    </text>
+    <text x="0" y="24" fill="#cbd5e1" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="12" font-weight="700" letter-spacing="4">
+      OMAKASE
+    </text>
+  </g>
+</svg>

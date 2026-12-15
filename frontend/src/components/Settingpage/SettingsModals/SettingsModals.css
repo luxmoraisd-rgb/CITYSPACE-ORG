@@ -1,0 +1,137 @@
+/* ============================================================
+   SettingsModals.css  –  Bottom-sheet modal styles
+   ============================================================ */
+
+/* ── Overlay ──────────────────────────────────────────────── */
+.sp-modal-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(24, 24, 27, 0.45);
+  backdrop-filter: blur(4px);
+  z-index: 200;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  animation: sp-fadeIn 0.2s ease;
+}
+
+@keyframes sp-fadeIn {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}
+
+/* ── Sheet panel ──────────────────────────────────────────── */
+.sp-modal {
+  background: var(--cs-card-gradient, linear-gradient(180deg, #ffffff 0%, #ffffff 100%));
+  border-top: 1px solid var(--cs-border, rgba(24, 24, 27, 0.14));
+  width: 100%;
+  max-width: 480px;
+  border-radius: 24px 24px 0 0;
+  padding: 1.5rem 1.25rem 2rem;
+  animation: sp-slideUp 0.25s ease;
+  position: relative;
+}
+
+@keyframes sp-slideUp {
+  from { transform: translateY(100%); }
+  to   { transform: translateY(0); }
+}
+
+/* ── Handle bar ───────────────────────────────────────────── */
+.sp-modal-handle {
+  width: 36px;
+  height: 4px;
+  background: var(--cs-border-strong, rgba(24, 24, 27, 0.25));
+  border-radius: 2px;
+  margin: 0 auto 1.25rem;
+}
+
+/* ── Title ────────────────────────────────────────────────── */
+.sp-modal-title {
+  font-family: var(--cs-font-heading, 'Plus Jakarta Sans', sans-serif);
+  font-size: 1.05rem;
+  font-weight: 700;
+  color: var(--cs-text-primary, #18181b);
+  margin: 0 0 1rem;
+}
+
+/* ── Form inputs ──────────────────────────────────────────── */
+.sp-modal-input {
+  width: 100%;
+  padding: 0.7rem 0.9rem;
+  border: 1.5px solid var(--cs-border-strong, rgba(24, 24, 27, 0.25));
+  border-radius: 10px;
+  background: #ffffff;
+  color: var(--cs-text-primary, #18181b);
+  font-size: 0.88rem;
+  outline: none;
+  box-sizing: border-box;
+  margin-bottom: 0.75rem;
+  transition: border-color 0.2s, box-shadow 0.2s;
+  font-family: inherit;
+}
+.sp-modal-input:focus {
+  border-color: var(--cs-accent, #ffc857);
+  box-shadow: 0 0 0 3px var(--cs-accent-soft, rgba(255, 200, 87, 0.14));
+}
+
+/* ── Primary button ───────────────────────────────────────── */
+.sp-modal-btn {
+  width: 100%;
+  padding: 0.75rem;
+  background: linear-gradient(135deg, var(--cs-accent, #ffc857), var(--cs-accent-bright, #b45309));
+  color: #18181b;
+  border: none;
+  border-radius: 12px;
+  font-size: 0.9rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: opacity 0.2s;
+  font-family: inherit;
+}
+.sp-modal-btn:hover { opacity: 0.92; }
+
+/* ── Option list rows ─────────────────────────────────────── */
+.sp-modal-option {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0.7rem 0.25rem;
+  border-bottom: 1px solid var(--cs-border, rgba(24, 24, 27, 0.14));
+  cursor: pointer;
+  border-radius: 8px;
+  transition: background 0.15s;
+}
+.sp-modal-option:last-child { border-bottom: none; }
+.sp-modal-option:hover { background: var(--cs-bg-elevated, #ffffff); }
+
+.sp-modal-option-label {
+  font-size: 0.88rem;
+  color: var(--cs-text-secondary, #3f3f46);
+  font-weight: 500;
+}
+
+.sp-modal-option-check {
+  color: var(--cs-accent, #ffc857);
+}
+
+/* ── Danger button variant ────────────────────────────────── */
+.sp-modal-btn-danger {
+  background: linear-gradient(135deg, #ef4444, #dc2626);
+  margin-bottom: 0.5rem;
+}
+
+/* ── Cancel / secondary button ───────────────────────────── */
+.sp-modal-btn-secondary {
+  background: var(--cs-bg-elevated, #ffffff);
+  color: var(--cs-text-primary, #18181b);
+  margin-top: 0.5rem;
+}
+
+/* ── Descriptive paragraph inside modal ──────────────────── */
+.sp-modal-desc {
+  font-size: 0.88rem;
+  color: var(--cs-text-muted, #71717a);
+  line-height: 1.6;
+  margin-bottom: 1rem;
+}

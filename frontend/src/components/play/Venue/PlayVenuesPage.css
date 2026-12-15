@@ -1,0 +1,936 @@
+/* ===================================================
+   PlayVenuesPage Styles — District by Zomato Aesthetic
+   =================================================== */
+
+.play-venues-page-root {
+  width: 100%;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  background: var(--cs-bg-gradient, linear-gradient(180deg, #ffffff 0%, #ffffff 26%, #ffffff 60%, #ffffff 100%));
+}
+
+.venues-page-wrapper {
+  width: 100%;
+  max-width: 1440px;
+  flex: 1;
+  margin: 0 auto;
+  padding: 24px clamp(16px, 3.5vw, 48px) 64px;
+  background: var(--cs-bg-gradient, linear-gradient(180deg, #ffffff 0%, #ffffff 26%, #ffffff 60%, #ffffff 100%));
+  font-family: var(--cs-font-body, 'Inter', sans-serif);
+  box-sizing: border-box;
+  animation: csPageFadeIn 0.38s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+@keyframes slideInFromTop {
+  0% {
+    opacity: 0;
+    transform: translateY(-20px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* ---------------- Topbar Header ---------------- */
+.venues-page-topbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+  margin-bottom: 22px;
+  padding-bottom: 14px;
+  border-bottom: 1px solid #ffffff;
+}
+
+.venues-page-back-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background: #fff8e6;
+  border: 1.5px solid rgba(255, 200, 87, 0.2);
+  color: #3f3f46;
+  font-size: 14px;
+  font-weight: 600;
+  padding: 7px 16px 7px 12px;
+  border-radius: 24px;
+  cursor: pointer;
+  transition: all 0.18s ease;
+  line-height: 1;
+}
+
+.venues-page-back-btn:hover {
+  background: #ffffff;
+  border-color: #4b5563;
+  color: #18181b;
+  transform: translateX(-2px);
+  box-shadow: 0 2px 8px rgba(24, 24, 27, 0.09);
+}
+
+.venues-page-title-box {
+  display: flex;
+  align-items: baseline;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.venues-page-title {
+  font-size: clamp(20px, 2.5vw, 26px);
+  font-weight: 800;
+  color: #18181b;
+  margin: 0;
+  letter-spacing: -0.3px;
+}
+
+.venues-count-badge {
+  font-size: 13px;
+  color: #71717a;
+  font-weight: 500;
+}
+
+/* Search Box */
+.venues-page-search {
+  position: relative;
+  display: flex;
+  align-items: center;
+  width: clamp(220px, 25vw, 320px);
+}
+
+.venues-search-svg {
+  position: absolute;
+  left: 12px;
+  width: 16px;
+  height: 16px;
+  color: #71717a;
+  pointer-events: none;
+}
+
+.venues-search-field {
+  width: 100%;
+  padding: 8px 32px 8px 36px;
+  border: 1.5px solid rgba(255, 200, 87, 0.12);
+  border-radius: 24px;
+  font-size: 13.5px;
+  color: #18181b;
+  background: #ffffff;
+  outline: none;
+  transition: border-color 0.15s ease, background 0.15s ease, box-shadow 0.15s ease;
+}
+
+.venues-search-field:focus {
+  background: #ffffff;
+  border-color: #ffc857;
+  box-shadow: 0 0 0 3px rgba(255, 200, 87, 0.12);
+}
+
+.venues-search-clear-btn {
+  position: absolute;
+  right: 10px;
+  background: #fff8e6;
+  border: none;
+  border-radius: 50%;
+  width: 18px;
+  height: 18px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 10px;
+  color: #71717a;
+  cursor: pointer;
+}
+
+/* ---------------- Filter Pills Bar ---------------- */
+.district-filter-bar {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-bottom: 28px;
+}
+
+.district-filter-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background: #ffffff;
+  border: 1px solid rgba(255, 200, 87, 0.2);
+  border-radius: 8px;
+  padding: 7px 12px;
+  font-size: 13.5px;
+  font-weight: 500;
+  color: #18181b;
+  cursor: pointer;
+  transition: all 0.15s ease;
+  user-select: none;
+  line-height: 1.2;
+}
+
+.district-filter-btn:hover {
+  background: #ffffff;
+  border-color: rgba(255, 200, 87, 0.2);
+}
+
+.district-filter-btn.active {
+  border-color: #ffc857;
+  background: #ffc857;
+  color: #18181b;
+  font-weight: 700;
+}
+
+.district-caret {
+  font-size: 11px;
+  margin-left: 2px;
+}
+
+.district-pill-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background: #fff8e6;
+  border: 1px solid rgba(255, 200, 87, 0.12);
+  border-radius: 8px;
+  padding: 7px 14px;
+  font-size: 13.5px;
+  font-weight: 500;
+  color: #3f3f46;
+  cursor: pointer;
+  transition: all 0.15s ease;
+  white-space: nowrap;
+  line-height: 1.2;
+}
+
+.district-pill-btn:hover {
+  background: #ffffff;
+  border-color: rgba(255, 200, 87, 0.2);
+  color: #18181b;
+}
+
+.district-pill-btn.active {
+  background: #ffc857;
+  border-color: #ffc857;
+  color: #18181b;
+  font-weight: 700;
+}
+
+.pill-active-check {
+  font-size: 10px;
+  opacity: 0.7;
+}
+
+.district-clear-all-btn {
+  background: transparent;
+  border: none;
+  color: #ef4444;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  padding: 6px 10px;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  transition: opacity 0.15s ease;
+}
+
+.district-clear-all-btn:hover {
+  opacity: 0.8;
+}
+
+/* ---------------- Venues Cards Grid ---------------- */
+.district-venues-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 22px;
+}
+
+@media (max-width: 1200px) {
+  .district-venues-grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+@media (max-width: 860px) {
+  .district-venues-grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 16px;
+  }
+}
+
+@media (max-width: 520px) {
+  .district-venues-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* ---------------- Venue Card ---------------- */
+.district-venue-card {
+  background: linear-gradient(155deg, #ffffff 0%, #ffffff 52%, #ffffff 100%);
+  border: 1.5px solid rgba(255, 200, 87, 0.12);
+  border-radius: 20px;
+  overflow: hidden;
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  box-shadow: 0 4px 18px rgba(24, 24, 27, 0.1);
+  animation: csCardFadeInUp 0.45s cubic-bezier(0.16, 1, 0.3, 1) both;
+  transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1),
+    box-shadow 0.35s ease,
+    border-color 0.35s ease;
+  position: relative;
+  box-sizing: border-box;
+  will-change: transform, box-shadow;
+}
+
+.district-venue-card:hover {
+  transform: translateY(-6px);
+  border-color: #ffc857;
+  box-shadow: 0 20px 42px rgba(24, 24, 27, 0.18), 0 0 16px rgba(255, 200, 87, 0.22);
+}
+
+/* Card Image Wrap */
+.district-venue-img-wrap {
+  width: 100%;
+  height: 195px;
+  position: relative;
+  background: #ffffff;
+  overflow: hidden;
+}
+
+.district-venue-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+  filter: contrast(1.06) saturate(1.12);
+  
+  transition: transform 0.4s ease, filter 0.3s ease;
+  will-change: transform;
+}
+
+@keyframes naturalVenueDrift {
+  0% {
+    transform: scale(1) translateY(0);
+  }
+  50% {
+    transform: scale(1.04) translateY(-3px);
+  }
+  100% {
+    transform: scale(1.02) translateY(1px);
+  }
+}
+
+.district-venue-card:hover .district-venue-img {
+  transform: scale(1.04);
+  filter: contrast(1.1) saturate(1.22);
+}
+
+/* Image broadcast sheen sweep */
+.district-venue-img-wrap::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: -130%;
+  width: 70%;
+  height: 100%;
+  background: linear-gradient(
+    115deg,
+    transparent 0%,
+    rgba(255, 255, 255, 0.03) 30%,
+    rgba(255, 255, 255, 0.18) 50%,
+    rgba(255, 255, 255, 0.03) 70%,
+    transparent 100%
+  );
+  transform: skewX(-25deg);
+  pointer-events: none;
+  z-index: 3;
+  animation: venueSheenSweep 6s ease-in-out infinite;
+}
+
+@keyframes venueSheenSweep {
+  0% {
+    left: -130%;
+    opacity: 0;
+  }
+  20% {
+    opacity: 1;
+  }
+  40% {
+    left: 200%;
+    opacity: 0;
+  }
+  100% {
+    left: 200%;
+    opacity: 0;
+  }
+}
+
+/* Top Badges overlay */
+.card-top-badges {
+  position: absolute;
+  top: 10px;
+  left: 10px;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  z-index: 4;
+}
+
+.card-sport-badge {
+  background: rgba(24, 24, 27, 0.88);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  color: #ffffff;
+  font-size: 11px;
+  font-weight: 700;
+  padding: 4px 9px;
+  border-radius: 20px;
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  letter-spacing: 0.2px;
+}
+
+.card-custom-badge {
+  color: #ffffff;
+  font-size: 9.5px;
+  font-weight: 800;
+  padding: 3px 8px;
+  border-radius: 6px;
+  letter-spacing: 0.5px;
+  text-transform: uppercase;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.3);
+}
+
+/* Rating pill */
+.district-card-rating {
+  position: absolute;
+  top: 10px;
+  right: 48px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  background: #fff8ee;
+  border: 1.2px solid #fed7aa;
+  color: #b45309;
+  font-size: 12px;
+  font-weight: 800;
+  padding: 3px 9px;
+  border-radius: 9999px;
+  box-shadow: 0 1px 3px rgba(180, 83, 9, 0.1);
+  z-index: 4;
+}
+
+.rating-review-count {
+  font-size: 10px;
+  color: #fef3c7;
+  font-weight: 500;
+}
+
+/* Favorite / Heart Button */
+.venue-fav-btn {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  background: rgba(24, 24, 27, 0.85);
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  z-index: 5;
+  transition: all 0.2s ease;
+  padding: 0;
+}
+
+.venue-fav-btn svg {
+  width: 16px;
+  height: 16px;
+  transition: transform 0.2s ease;
+}
+
+.venue-fav-btn:hover {
+  background: rgba(24, 24, 27, 0.95);
+  transform: scale(1.12);
+}
+
+.venue-fav-btn.active {
+  background: #ffffff;
+  border-color: #ef4444;
+}
+
+.venue-fav-btn.active svg {
+  animation: heartPop 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+@keyframes heartPop {
+  0% { transform: scale(0.8); }
+  50% { transform: scale(1.3); }
+  100% { transform: scale(1); }
+}
+
+/* Next Slot Banner */
+.card-slot-banner {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  background: linear-gradient(180deg, transparent 0%, rgba(24, 24, 27, 0.95) 100%);
+  color: #ffc857;
+  font-size: 11px;
+  font-weight: 700;
+  padding: 20px 12px 7px;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  z-index: 2;
+}
+
+.slot-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: #ffc857;
+  box-shadow: 0 0 8px #ffc857;
+  flex-shrink: 0;
+  animation: slotDotPulse 2s ease-in-out infinite;
+}
+
+@keyframes slotDotPulse {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50% { opacity: 0.35; transform: scale(0.8); }
+}
+
+/* Card Body */
+.district-venue-body {
+  padding: 15px 16px 16px;
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+}
+
+.district-venue-title-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 5px;
+}
+
+.district-venue-title-wrap {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  min-width: 0;
+  flex: 1;
+}
+
+.district-venue-rating-pill {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  background: #fff8ee;
+  border: 1.2px solid #fed7aa;
+  color: #b45309;
+  font-size: 12.5px;
+  font-weight: 800;
+  padding: 3px 9px;
+  border-radius: 9999px;
+  flex-shrink: 0;
+  white-space: nowrap;
+  line-height: 1;
+  box-shadow: 0 1px 2px rgba(180, 83, 9, 0.08);
+  letter-spacing: 0.2px;
+}
+
+.district-venue-title {
+  font-size: 16px;
+  font-weight: 700;
+  color: #18181b;
+  margin: 0;
+  line-height: 1.35;
+  height: 22px;
+  min-height: 22px;
+  max-height: 22px;
+  display: -webkit-box;
+  -webkit-line-clamp: 1;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  transition: color 0.2s ease;
+}
+
+.district-venue-card:hover .district-venue-title {
+  color: #b45309;
+}
+
+.venue-verified-badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 16px;
+  height: 16px;
+  background: #ffc857;
+  color: #18181b;
+  border-radius: 50%;
+  font-size: 10px;
+  font-weight: 800;
+  flex-shrink: 0;
+  margin-top: 2px;
+}
+
+.district-venue-subtitle {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 12.5px;
+  color: #71717a;
+  margin: 0 0 10px;
+  height: 18px;
+  line-height: 18px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.venue-sub-icon {
+  width: 13px;
+  height: 13px;
+  color: #b45309;
+  flex-shrink: 0;
+}
+
+.district-venue-courts-info {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 12px;
+  color: #3f3f46;
+  font-weight: 500;
+  background: #ffffff;
+  border: 1px solid rgba(255, 200, 87, 0.12);
+  padding: 5px 9px;
+  border-radius: 8px;
+  margin-bottom: 12px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.venue-court-icon {
+  width: 13px;
+  height: 13px;
+  color: #b45309;
+  flex-shrink: 0;
+}
+
+/* Features pills */
+.district-venue-features {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-bottom: 14px;
+}
+
+.venue-feature-pill {
+  background: #ffffff;
+  border: 1px solid rgba(255, 200, 87, 0.12);
+  color: #71717a;
+  font-size: 11px;
+  font-weight: 500;
+  padding: 3px 8px;
+  border-radius: 6px;
+  white-space: nowrap;
+  transition: all 0.2s ease;
+}
+
+.district-venue-card:hover .venue-feature-pill {
+  border-color: rgba(255, 200, 87, 0.25);
+  color: #18181b;
+}
+
+/* Footer & CTA */
+.district-venue-footer {
+  margin-top: auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding-top: 12px;
+  border-top: 1px solid rgba(255, 200, 87, 0.12);
+}
+
+.district-venue-price-wrap {
+  display: flex;
+  flex-direction: column;
+}
+
+.price-sub-label {
+  font-size: 10px;
+  color: #71717a;
+  text-transform: uppercase;
+  font-weight: 600;
+  letter-spacing: 0.3px;
+}
+
+.district-venue-price {
+  font-size: 16px;
+  font-weight: 800;
+  color: #b45309;
+}
+
+.card-book-now-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  background: #ffc857;
+  color: #18181b;
+  border: none;
+  font-size: 12.5px;
+  font-weight: 700;
+  padding: 7px 14px;
+  border-radius: 10px;
+  cursor: pointer;
+  transition: all 0.18s ease;
+  line-height: 1;
+}
+
+.card-book-now-btn:hover {
+  background: #ffc857;
+  transform: translateX(1px);
+  box-shadow: 0 4px 10px rgba(255, 200, 87, 0.25);
+}
+
+.book-btn-arrow {
+  transition: transform 0.18s ease;
+}
+
+.card-book-now-btn:hover .book-btn-arrow {
+  transform: translateX(2px);
+}
+
+/* ---------------- Loading & Empty States ---------------- */
+.venues-page-loading {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 80px 20px;
+  color: #71717a;
+  gap: 14px;
+}
+
+.venues-spinner {
+  width: 36px;
+  height: 36px;
+  border: 3px solid rgba(255, 200, 87, 0.12);
+  border-top-color: #e5a935;
+  border-radius: 50%;
+  animation: spin 0.8s linear infinite;
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.venues-empty-box {
+  text-align: center;
+  padding: 60px 20px;
+  background: #fff8e6;
+  border-radius: 16px;
+  border: 1px dashed rgba(255, 200, 87, 0.2);
+  margin: 20px 0;
+}
+
+.venues-empty-box p {
+  color: #71717a;
+  font-size: 15px;
+  margin: 0 0 14px;
+}
+
+.venues-empty-reset {
+  background: #ffc857;
+  color: #18181b;
+  border: none;
+  border-radius: 20px;
+  padding: 8px 20px;
+  font-size: 13.5px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.15s ease;
+}
+
+.venues-empty-reset:hover {
+  background: #ffc857;
+}
+
+/* ---------------- Load More Button & Loaded Indicator ---------------- */
+.venues-load-more-container {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  margin-top: 36px;
+  margin-bottom: 24px;
+  width: 100%;
+}
+
+.load-more-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  background: #fff8e6;
+  color: #18181b;
+  border: 1.5px solid rgba(255, 200, 87, 0.12);
+  border-radius: 9999px;
+  padding: 12px 32px;
+  font-size: 14px;
+  font-weight: 700;
+  cursor: pointer;
+  box-shadow: 0 4px 14px rgba(24, 24, 27, 0.1);
+  transition: all 0.22s cubic-bezier(0.16, 1, 0.3, 1);
+  user-select: none;
+}
+
+.load-more-btn:hover {
+  background: #ffc857;
+  border-color: #ffc857;
+  color: #18181b;
+  transform: translateY(-2px);
+  box-shadow: 0 6px 20px rgba(255, 200, 87, 0.35);
+}
+
+.load-more-btn:active {
+  transform: translateY(0);
+}
+
+.load-more-chevron {
+  width: 16px;
+  height: 16px;
+  stroke: currentColor;
+  stroke-width: 2.4;
+  transition: transform 0.2s ease;
+}
+
+.load-more-btn:hover .load-more-chevron {
+  transform: translateY(2px);
+}
+
+.venues-all-loaded-container {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+  margin-top: 32px;
+  margin-bottom: 20px;
+  padding: 12px 20px;
+  background: rgba(255, 200, 87, 0.1);
+  border: 1px solid rgba(255, 200, 87, 0.25);
+  border-radius: 30px;
+  max-width: 360px;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.all-loaded-text {
+  font-size: 13.5px;
+  font-weight: 700;
+  color: #b45309;
+}
+
+.show-less-btn {
+  background: #fff8e6;
+  border: 1px solid #ffffff;
+  color: #3f3f46;
+  font-size: 12px;
+  font-weight: 700;
+  padding: 4px 12px;
+  border-radius: 20px;
+  cursor: pointer;
+  transition: all 0.18s ease;
+}
+
+.show-less-btn:hover {
+  background: #ffc857;
+  color: #18181b;
+  border-color: #ffc857;
+}
+
+/* ---- Pagination ---- */
+.venues-pagination {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 40px;
+  margin-bottom: 24px;
+}
+
+.pagination-btn {
+  min-width: 38px;
+  height: 38px;
+  padding: 0 12px;
+  border-radius: 10px;
+  border: 1.5px solid rgba(255, 200, 87, 0.12);
+  background: #fff8e6;
+  color: #3f3f46;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.18s ease;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.pagination-btn:hover:not(:disabled) {
+  background: #ffffff;
+  border-color: #ffc857;
+  color: #18181b;
+}
+
+.pagination-btn.active {
+  background: #ffc857;
+  border-color: #ffc857;
+  color: #18181b;
+}
+
+.pagination-btn:disabled {
+  opacity: 0.38;
+  cursor: not-allowed;
+}
+
+.pagination-info {
+  font-size: 13px;
+  color: #71717a;
+  font-weight: 500;
+  margin-left: 8px;
+}
+
+/* --- CitySpace Unified Typography & Motion --- */
+.play-hero-main-title,
+.explore-sports-title,
+.section-main-title,
+.play-steps-heading,
+.venue-hero-title,
+.reviews-page-title,
+.sporting-title,
+.ticket-category-name,
+.invoice-event-title,
+.confirmation-title,
+.cancel-modal-title,
+.filter-modal-title,
+.district-venue-title,
+.sporting-event-title,
+.sport-name {
+  font-family: var(--cs-font-heading, 'Plus Jakarta Sans', sans-serif);
+}
+.venues-page-wrapper {
+  animation: csPageFadeIn 0.38s cubic-bezier(0.16, 1, 0.3, 1) both;
+}

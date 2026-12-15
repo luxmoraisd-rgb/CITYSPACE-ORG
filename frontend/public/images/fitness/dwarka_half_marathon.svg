@@ -1,0 +1,132 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 800" width="100%" height="100%">
+  <defs>
+    <linearGradient id="dwarkaSky" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#bfe3f7" />
+      <stop offset="45%" stop-color="#e8f4fc" />
+      <stop offset="70%" stop-color="#ffffff" />
+      <stop offset="100%" stop-color="#f0f3f6" />
+    </linearGradient>
+  </defs>
+
+  <!-- Background -->
+  <rect width="600" height="800" fill="url(#dwarkaSky)" />
+
+  <!-- Giant Background "RUN" Typography -->
+  <text x="300" y="580" text-anchor="middle" fill="#000000" fill-opacity="0.04" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="280" font-weight="900" letter-spacing="-10">
+    RUN
+  </text>
+
+  <!-- Top Sponsors & Organizers -->
+  <g transform="translate(30, 24)">
+    <!-- Left badge -->
+    <rect x="0" y="0" width="140" height="50" rx="8" fill="#ffffff" stroke="#e0e8f0" stroke-width="1.5" />
+    <text x="15" y="18" fill="#64748b" font-family="sans-serif" font-size="9" font-weight="600">Organized by</text>
+    <text x="15" y="36" fill="#e63946" font-family="sans-serif" font-size="12" font-weight="900">Dwarka Fitness</text>
+
+    <!-- Right badge -->
+    <g transform="translate(400, 0)">
+      <rect x="0" y="0" width="140" height="50" rx="8" fill="#ffffff" stroke="#e0e8f0" stroke-width="1.5" />
+      <text x="12" y="18" fill="#64748b" font-family="sans-serif" font-size="9" font-weight="600">Event Managed by</text>
+      <rect x="12" y="24" width="75" height="20" rx="4" fill="#0284c7" />
+      <text x="49" y="38" fill="#ffffff" font-family="sans-serif" font-size="10" font-weight="900" text-anchor="middle">SPLASH</text>
+    </g>
+  </g>
+
+  <!-- Silhouette Runners Left & Right (Red) -->
+  <!-- Left Runner -->
+  <g transform="translate(60, 110)" fill="#e63946">
+    <circle cx="20" cy="15" r="7" />
+    <path d="M18 25 L25 35 L32 28 M18 25 L10 38 L4 35 M24 35 L16 52 L6 58 M24 35 L30 50 L40 54" stroke="#e63946" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round" fill="none" />
+  </g>
+
+  <!-- Right Runner -->
+  <g transform="translate(490, 110)" fill="#e63946">
+    <circle cx="20" cy="15" r="7" />
+    <path d="M18 25 L25 35 L32 28 M18 25 L10 38 L4 35 M24 35 L16 52 L6 58 M24 35 L30 50 L40 54" stroke="#e63946" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round" fill="none" />
+  </g>
+
+  <!-- Main Headline Block -->
+  <text x="300" y="165" text-anchor="middle" fill="#1e293b" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="38" font-weight="900" letter-spacing="2">
+    DWARKA
+  </text>
+  <text x="300" y="210" text-anchor="middle" fill="#e63946" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="44" font-weight="900" letter-spacing="1.5">
+    FITNESS
+  </text>
+  <text x="300" y="245" text-anchor="middle" fill="#1e293b" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="20" font-weight="800" letter-spacing="4">
+    HALF MARATHON
+  </text>
+
+  <!-- Slogan Banner -->
+  <g transform="translate(180, 260)">
+    <rect x="0" y="0" width="240" height="28" rx="14" fill="#1e293b" />
+    <text x="120" y="18" text-anchor="middle" fill="#ffffff" font-family="sans-serif" font-size="11" font-weight="800" letter-spacing="2">
+      RUN FOR GOOD HEALTH
+    </text>
+  </g>
+
+  <!-- Central Dynamic Runners Art -->
+  <!-- Center Lead Male Runner -->
+  <g transform="translate(240, 360)">
+    <!-- Shadow -->
+    <ellipse cx="60" cy="300" rx="55" ry="12" fill="#000000" opacity="0.15" />
+
+    <!-- Head -->
+    <circle cx="60" cy="50" r="22" fill="#d97706" />
+    <!-- Hair -->
+    <path d="M42 45 C42 30 78 30 78 45 C70 38 50 38 42 45 Z" fill="#1e293b" />
+
+    <!-- Torso / Blue Athletic Tee -->
+    <path d="M38 75 L82 75 L86 160 L34 160 Z" fill="#0284c7" />
+    <path d="M38 75 L18 120 L28 125 L45 88 Z" fill="#0284c7" />
+    <path d="M82 75 L106 115 L96 122 L76 88 Z" fill="#0284c7" />
+
+    <!-- Race Bib -->
+    <rect x="46" y="95" width="28" height="22" rx="3" fill="#ffffff" />
+    <text x="60" y="110" font-family="sans-serif" font-size="10" font-weight="900" fill="#e63946" text-anchor="middle">524</text>
+
+    <!-- Shorts / Legs -->
+    <path d="M34 160 L86 160 L92 205 L62 205 L60 170 L58 205 L28 205 Z" fill="#1e293b" />
+    <!-- Running Left Leg Forward -->
+    <path d="M32 205 L45 270 L58 268 L48 205 Z" fill="#d97706" />
+    <rect x="36" y="270" width="26" height="15" rx="5" fill="#e63946" />
+
+    <!-- Running Right Leg Back -->
+    <path d="M75 205 L92 255 L80 260 L68 205 Z" fill="#b45309" />
+    <rect x="85" y="255" width="24" height="14" rx="5" fill="#ffffff" stroke="#e63946" stroke-width="2" />
+  </g>
+
+  <!-- Left Female Runner (Pink tank) -->
+  <g transform="translate(130, 390)">
+    <!-- Head -->
+    <circle cx="45" cy="40" r="18" fill="#d97706" />
+    <path d="M30 38 C30 25 60 25 60 38 C55 30 38 30 30 38 Z" fill="#334155" />
+    <!-- Ponytail -->
+    <path d="M30 36 C20 40 18 55 24 60 C26 50 28 45 32 40 Z" fill="#334155" />
+
+    <!-- Torso / Pink Tank -->
+    <path d="M30 65 L60 65 L64 135 L26 135 Z" fill="#ec4899" />
+    <!-- Black Leggings -->
+    <path d="M26 135 L64 135 L68 230 L52 230 L46 160 L44 230 L22 230 Z" fill="#1e293b" />
+    <rect x="18" y="230" width="22" height="12" rx="4" fill="#0284c7" />
+    <rect x="52" y="230" width="22" height="12" rx="4" fill="#0284c7" />
+  </g>
+
+  <!-- Right Male Runner (Orange tee) -->
+  <g transform="translate(390, 400)">
+    <!-- Head -->
+    <circle cx="40" cy="42" r="18" fill="#b45309" />
+    <!-- Torso / Orange Tee -->
+    <path d="M26 66 L54 66 L58 135 L22 135 Z" fill="#ea580c" />
+    <!-- Running Shorts -->
+    <path d="M22 135 L58 135 L62 175 L44 175 L42 150 L40 175 L18 175 Z" fill="#334155" />
+    <!-- Legs -->
+    <path d="M20 175 L28 230 L38 230 L30 175 Z" fill="#d97706" />
+    <rect x="22" y="230" width="20" height="12" rx="4" fill="#10b981" />
+  </g>
+
+  <!-- Bottom Details Strip -->
+  <rect x="0" y="720" width="600" height="80" fill="#ffffff" />
+  <line x1="0" y1="720" x2="600" y2="720" stroke="#e2e8f0" stroke-width="1.5" />
+  <text x="40" y="755" fill="#64748b" font-family="sans-serif" font-size="14" font-weight="700">📍 THE OMAXE STATE, DWARKA</text>
+  <text x="450" y="755" fill="#e63946" font-family="sans-serif" font-size="14" font-weight="900" letter-spacing="1">FOR GOOD HEALTH</text>
+</svg>

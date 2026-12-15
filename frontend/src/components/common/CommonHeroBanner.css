@@ -1,0 +1,734 @@
+/* ==========================================================================
+   Common Hero Banner — animated version
+   ========================================================================== */
+
+.common-hero-root {
+  width: 100%;
+  padding: 0;
+  margin: 0;
+  box-sizing: border-box;
+}
+
+.common-hero-root .featured-banner {
+  position: relative;
+  border-radius: 0;
+  overflow: hidden;
+  isolation: isolate;
+  height: clamp(380px, 58vh, 560px);
+  min-height: 0;
+  max-height: none;
+  padding: 1.75rem 2rem;
+  color: #ffffff;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  background: #18181b;
+  box-shadow: none;
+}
+
+/* ---------- Background media: slow Ken Burns zoom ---------- */
+.common-hero-root .featured-banner-media {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+  z-index: 1;
+}
+
+.common-hero-root img.featured-banner-media {
+  animation: heroKenBurns 22s ease-in-out infinite alternate;
+  will-change: transform;
+}
+
+@keyframes heroKenBurns {
+  from { transform: scale(1) translate3d(0, 0, 0); }
+  to   { transform: scale(1.12) translate3d(-1.5%, -1%, 0); }
+}
+
+/* ---------- Overlay: vignette + green tint ---------- */
+.common-hero-root .featured-banner-overlay {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  background:
+    radial-gradient(ellipse at center, rgba(24, 24, 27, 0.25) 0%, rgba(0, 0, 0, 0.62) 100%),
+    linear-gradient(180deg, rgba(0, 0, 0, 0.35), rgba(0, 0, 0, 0.1) 40%, rgba(0, 0, 0, 0.55));
+  transition: opacity 300ms ease;
+  pointer-events: none;
+}
+
+/* ---------- Floating light orbs (needs the two <span> orbs in JSX) ---------- */
+.common-hero-root .featured-banner-orb {
+  position: absolute;
+  z-index: 2;
+  border-radius: 50%;
+  filter: blur(60px);
+  pointer-events: none;
+  opacity: 0.5;
+  mix-blend-mode: screen;
+}
+
+.common-hero-root .featured-banner-orb.orb-a {
+  width: 340px;
+  height: 340px;
+  left: -80px;
+  top: -90px;
+  background: radial-gradient(circle, rgba(255, 200, 87, 0.75), transparent 70%);
+  animation: heroOrbA 14s ease-in-out infinite alternate;
+}
+
+.common-hero-root .featured-banner-orb.orb-b {
+  width: 380px;
+  height: 380px;
+  right: -100px;
+  bottom: -120px;
+  background: radial-gradient(circle, rgba(255, 200, 87, 0.55), transparent 70%);
+  animation: heroOrbB 17s ease-in-out infinite alternate;
+}
+
+@keyframes heroOrbA {
+  from { transform: translate(0, 0) scale(1); }
+  to   { transform: translate(140px, 70px) scale(1.25); }
+}
+
+@keyframes heroOrbB {
+  from { transform: translate(0, 0) scale(1); }
+  to   { transform: translate(-150px, -60px) scale(1.2); }
+}
+
+/* ---------- Content ---------- */
+.common-hero-root .featured-banner-content {
+  position: relative;
+  z-index: 3;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  width: min(1100px, 94%);
+  max-width: 1100px;
+  margin: 0 auto;
+  filter: drop-shadow(0 8px 24px rgba(0, 0, 0, 0.72)) drop-shadow(0 2px 6px rgba(0, 0, 0, 0.55));
+}
+
+@keyframes bannerFadeInUp {
+  from { opacity: 0; transform: translateY(22px); filter: blur(6px); }
+  to   { opacity: 1; transform: translateY(0); filter: blur(0); }
+}
+
+@keyframes bannerTitleReveal {
+  from { opacity: 0; letter-spacing: 0.22em; }
+  to   { opacity: 1; letter-spacing: 0.04em; }
+}
+
+@keyframes heroTitleFloat {
+  0%, 100% { transform: translateY(0) scale(1); }
+  50%      { transform: translateY(-8px) scale(1.03); }
+}
+
+/* Tagline with animated side lines */
+.common-hero-root .featured-banner-tagline {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.9rem;
+  font-family: var(--cs-font-heading, "Plus Jakarta Sans", sans-serif);
+  font-size: 0.8rem;
+  font-weight: 700;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: #fef3c7;
+  margin-bottom: 0.85rem;
+  text-shadow: none;
+  animation: bannerFadeInUp 0.7s ease-out both;
+}
+
+.common-hero-root .featured-banner-tagline::before,
+.common-hero-root .featured-banner-tagline::after {
+  content: "";
+  width: 0;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, #ffc857);
+  animation: heroLineGrow 0.9s 0.5s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.common-hero-root .featured-banner-tagline::after {
+  background: linear-gradient(270deg, transparent, #ffc857);
+}
+
+@keyframes heroLineGrow {
+  to { width: 44px; }
+}
+
+.common-hero-root .featured-banner-badge {
+  display: inline-block;
+  background: rgba(255, 200, 87, 0.22);
+  border: 1px solid rgba(255, 200, 87, 0.45);
+  color: #fde68a;
+  backdrop-filter: blur(6px);
+  padding: 0.3rem 0.85rem;
+  border-radius: 9999px;
+  font-size: 0.8rem;
+  font-weight: 700;
+  margin-bottom: 0.75rem;
+  animation: bannerFadeInUp 0.6s ease-out both;
+}
+
+/* Title with moving shine */
+.common-hero-root .featured-banner .banner-title {
+  font-family: var(--cs-font-heading, "Plus Jakarta Sans", sans-serif);
+  font-size: clamp(3.5rem, 10vw, 7.5rem);
+  font-weight: 900;
+  margin-bottom: 0.5rem;
+  line-height: 1.04;
+  letter-spacing: 0.04em;
+  color: #ffffff;
+  background: linear-gradient(
+    105deg,
+    #ffffff 0%,
+    #ffffff 38%,
+    #ffc857 50%,
+    #ffffff 62%,
+    #ffffff 100%
+  );
+  background-size: 250% 100%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  animation:
+    bannerTitleReveal 0.85s var(--cs-ease-out, cubic-bezier(0.16, 1, 0.3, 1)) both,
+    heroTitleFloat 3.8s ease-in-out 0.85s infinite,
+    heroTitleShine 4.2s ease-in-out 0.9s infinite;
+}
+
+@keyframes heroTitleShine {
+  0%        { background-position: 130% 0; }
+  60%, 100% { background-position: -30% 0; }
+}
+
+.common-hero-root .featured-banner .banner-desc {
+  font-family: var(--cs-font-heading, "Plus Jakarta Sans", sans-serif);
+  font-size: 1.15rem;
+  font-weight: 600;
+  color: #ffffff;
+  letter-spacing: 0.01em;
+  margin: 0 0 0.5rem;
+  text-shadow: 0 2px 12px rgba(0, 0, 0, 0.4);
+  animation: bannerFadeInUp 0.8s 0.3s var(--cs-ease-out, cubic-bezier(0.16, 1, 0.3, 1)) both;
+}
+
+.common-hero-root .featured-banner .banner-details {
+  font-family: var(--cs-font-body, "Inter", sans-serif);
+  font-size: 0.95rem;
+  font-weight: 500;
+  color: #ffffff;
+  background: transparent;
+  border: none;
+  box-shadow: none;
+  padding: 0;
+  margin: 0 0 1.1rem;
+  text-shadow: 0 2px 10px rgba(0, 0, 0, 0.4);
+  animation: bannerFadeInUp 0.8s 0.45s var(--cs-ease-out, cubic-bezier(0.16, 1, 0.3, 1)) both;
+}
+
+/* ---------- CTA button: glass pill, sliding arrow, shine + pulse ---------- */
+.common-hero-root .featured-banner .cta.banner-btn {
+  position: relative;
+  font-family: var(--cs-font-heading, "Plus Jakarta Sans", sans-serif);
+  margin-top: 0.9rem;
+  width: auto;
+  min-width: 0;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.35rem 0.4rem 0.35rem 1.4rem;
+  background: rgba(255, 255, 255, 0.12);
+  color: #ffffff;
+  border: 1.5px solid rgba(255, 255, 255, 0.7);
+  border-radius: 9999px;
+  font-weight: 700;
+  font-size: 0.95rem;
+  letter-spacing: 0.01em;
+  cursor: pointer;
+  overflow: hidden;
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+  transition:
+    transform 0.3s cubic-bezier(0.16, 1, 0.3, 1),
+    box-shadow 0.3s ease,
+    background 0.3s ease,
+    border-color 0.3s ease;
+  animation:
+    bannerFadeInUp 0.8s 0.6s var(--cs-ease-out, cubic-bezier(0.16, 1, 0.3, 1)) both,
+    heroBtnPulse 2.6s ease-out 1.6s infinite;
+}
+
+/* shine sweep */
+.common-hero-root .featured-banner .cta.banner-btn::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: -70%;
+  width: 45%;
+  background: linear-gradient(100deg, transparent, rgba(255, 255, 255, 0.45), transparent);
+  transform: skewX(-20deg);
+  animation: heroBtnShine 3.6s ease-in-out 2s infinite;
+  pointer-events: none;
+}
+
+@keyframes heroBtnShine {
+  0%        { left: -70%; }
+  45%, 100% { left: 140%; }
+}
+
+@keyframes heroBtnPulse {
+  0%   { box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3), 0 0 0 0 rgba(255, 200, 87, 0.55); }
+  70%  { box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3), 0 0 0 16px rgba(255, 200, 87, 0); }
+  100% { box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3), 0 0 0 0 rgba(255, 200, 87, 0); }
+}
+
+.common-hero-root .featured-banner .banner-btn-text {
+  position: relative;
+  z-index: 1;
+  white-space: nowrap;
+  background: transparent;
+  color: #ffffff;
+  padding: 0;
+  min-height: 0;
+  flex: 0 0 auto;
+  display: inline-flex;
+  align-items: center;
+  transition: color 0.3s ease;
+}
+
+.common-hero-root .featured-banner .banner-btn-icon {
+  position: relative;
+  z-index: 1;
+  flex: 0 0 auto;
+  width: 38px;
+  height: 38px;
+  min-height: 0;
+  padding: 0;
+  border-radius: 50%;
+  background: #ffc857;
+  color: #18181b;
+  font-size: 1.1rem;
+  line-height: 1;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1), background 0.3s ease, color 0.3s ease;
+}
+
+.common-hero-root .featured-banner .cta.banner-btn:hover {
+  transform: translateY(-3px);
+  background: rgba(255, 255, 255, 0.95);
+  border-color: #ffffff;
+  box-shadow: 0 16px 36px rgba(0, 0, 0, 0.38);
+}
+
+.common-hero-root .featured-banner .cta.banner-btn:hover .banner-btn-text {
+  color: #b45309;
+}
+
+.common-hero-root .featured-banner .cta.banner-btn:hover .banner-btn-icon {
+  background: #b45309;
+  transform: translateX(4px) rotate(-45deg);
+}
+
+.common-hero-root .featured-banner .cta.banner-btn:active {
+  transform: translateY(-1px) scale(0.98);
+}
+
+.common-hero-root .featured-banner .cta.banner-btn:focus-visible {
+  outline: 3px solid #fde68a;
+  outline-offset: 4px;
+}
+
+/* ---------- Responsive ---------- */
+@media (max-width: 768px) {
+  .common-hero-root .featured-banner {
+    height: 360px;
+    padding: 1.5rem 1rem;
+  }
+  .common-hero-root .featured-banner-content {
+    width: min(860px, 92%);
+    margin: 0 auto;
+  }
+  .common-hero-root .featured-banner .banner-title {
+    font-size: clamp(2.8rem, 9vw, 4.4rem);
+  }
+  .common-hero-root .featured-banner .banner-desc {
+    font-size: 0.98rem;
+  }
+  .common-hero-root .featured-banner .banner-details {
+    font-size: 0.85rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .common-hero-root .featured-banner {
+    height: 360px;
+  }
+  .common-hero-root .featured-banner-content {
+    width: 92%;
+  }
+  .common-hero-root .featured-banner .banner-title {
+    font-size: clamp(2.4rem, 10vw, 3.4rem);
+  }
+  .common-hero-root .featured-banner-tagline {
+    font-size: 0.6rem;
+    letter-spacing: 0.1em;
+    gap: 0.5rem;
+  }
+  @keyframes heroLineGrow {
+    to { width: 22px; }
+  }
+  .common-hero-root .featured-banner .cta.banner-btn {
+    font-size: 0.85rem;
+    padding-left: 1.1rem;
+  }
+  .common-hero-root .featured-banner .banner-btn-icon {
+    width: 34px;
+    height: 34px;
+  }
+}
+
+@media (max-width: 640px) {
+  .common-hero-root .featured-banner {
+    height: auto;
+    min-height: 500px;
+    padding: 1.5rem 1rem;
+    background: #18181b;
+  }
+  .common-hero-root .featured-banner-content {
+    box-sizing: border-box;
+    width: 92%;
+    max-width: 860px;
+    padding: 28px 0;
+  }
+  .common-hero-root .featured-banner .banner-title {
+    font-size: clamp(2.5rem, 10vw, 3.6rem);
+  }
+  .common-hero-root .featured-banner .banner-desc,
+  .common-hero-root .featured-banner .banner-details {
+    max-width: 42rem;
+  }
+}
+
+/* ---------- Accessibility: turn motion off for users who prefer it ---------- */
+@media (prefers-reduced-motion: reduce) {
+  .common-hero-root img.featured-banner-media,
+  .common-hero-root .featured-banner-orb,
+  .common-hero-root .featured-banner-tagline,
+  .common-hero-root .featured-banner-tagline::before,
+  .common-hero-root .featured-banner-tagline::after,
+  .common-hero-root .featured-banner .banner-title,
+  .common-hero-root .featured-banner .banner-desc,
+  .common-hero-root .featured-banner .banner-details,
+  .common-hero-root .featured-banner .cta.banner-btn,
+  .common-hero-root .featured-banner .cta.banner-btn::before {
+    animation: none !important;
+  }
+  .common-hero-root .featured-banner-tagline::before,
+  .common-hero-root .featured-banner-tagline::after {
+    width: 30px;
+  }
+  .common-hero-root .featured-banner .banner-title {
+    background: none;
+    -webkit-text-fill-color: #ffffff;
+  }
+}
+
+/* ---------- Stores Banner: Curtain Reveal (.cr-stage) ---------- */
+.common-hero-root .featured-banner.cr-stage {
+  --cr-c: #ffc857;
+}
+
+.common-hero-root .featured-banner.cr-stage .featured-banner-content {
+  z-index: 2;
+}
+
+.common-hero-root .cr-name {
+  position: relative;
+  z-index: 1;
+  margin: 0;
+  padding: 0 12px;
+  text-align: center;
+  font: 800 clamp(3.4rem, 10vw, 7.5rem)/1.1 Georgia, serif;
+  color: #ffd36b;
+  opacity: 0;
+  transform: scale(0.85);
+}
+
+.common-hero-root .cr-panel {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 50%;
+  z-index: 3;
+  pointer-events: none;
+  background:
+    linear-gradient(rgba(0, 0, 0, 0) 70%, rgba(0, 0, 0, 0.45)),
+    repeating-linear-gradient(
+      90deg,
+      rgba(0, 0, 0, 0.28) 0 8px,
+      rgba(255, 255, 255, 0.08) 8px 16px,
+      rgba(0, 0, 0, 0.28) 16px 24px
+    ),
+    var(--cr-c);
+}
+
+.common-hero-root .cr-l {
+  left: 0;
+  transform-origin: left;
+}
+
+.common-hero-root .cr-r {
+  right: 0;
+  transform-origin: right;
+}
+
+.common-hero-root .cr-val {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 30px;
+  z-index: 4;
+  pointer-events: none;
+  background: var(--cr-c);
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.4);
+}
+
+.common-hero-root .cr-val::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 100%;
+  height: 20px;
+  background: radial-gradient(circle at 20px 0, var(--cr-c) 19px, transparent 20px) 0 0 / 40px 20px repeat-x;
+}
+
+.common-hero-root .cr-stage.go .cr-panel {
+  animation: cr-open 2s cubic-bezier(0.7, 0, 0.25, 1) 0.6s forwards;
+}
+
+.common-hero-root .cr-stage.go .cr-name {
+  animation: cr-in 1.2s ease-out 1.5s forwards;
+}
+
+@keyframes cr-open {
+  to {
+    transform: scaleX(0.16);
+  }
+}
+
+@keyframes cr-in {
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+/* ---------- Events Banner: Bounce Drop (.bd-title) ---------- */
+.common-hero-root .bd-title {
+  margin: 0;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  font: 900 clamp(3.6rem, 13vw, 8rem)/1.05 Impact, "Arial Black", sans-serif;
+  text-transform: uppercase;
+  color: #ffd36b;
+  text-align: center;
+  text-shadow: 0 8px 24px rgba(0, 0, 0, 0.45), 0 0 28px rgba(255, 200, 87, 0.25);
+}
+
+.common-hero-root .bd-l {
+  display: inline-block;
+  opacity: 0;
+  transform-origin: 50% 100%;
+  will-change: transform, opacity;
+  animation:
+    bd-drop 1s cubic-bezier(0.3, 0, 0.4, 1) calc(var(--bd-i, 0) * 0.1s) forwards,
+    bd-bounce 2.8s ease-in-out calc(1.6s + var(--bd-i, 0) * 0.12s) infinite;
+}
+
+.common-hero-root .bd-sp {
+  width: 0.3em;
+}
+
+@keyframes bd-drop {
+  0% {
+    opacity: 0;
+    transform: translateY(-130%) rotate(-10deg);
+  }
+  38% {
+    opacity: 1;
+    transform: translateY(0) scale(1.28, 0.68);
+  }
+  52% {
+    transform: translateY(-34%) scale(0.9, 1.14);
+  }
+  66% {
+    transform: translateY(0) scale(1.12, 0.86);
+  }
+  78% {
+    transform: translateY(-11%) scale(0.97, 1.04);
+  }
+  90% {
+    transform: translateY(0) scale(1.03, 0.97);
+  }
+  100% {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes bd-bounce {
+  0%, 58%, 100% {
+    transform: translateY(0) scale(1, 1);
+    filter: brightness(1);
+  }
+  8% {
+    transform: translateY(3px) scale(1.12, 0.86);
+  }
+  20% {
+    transform: translateY(-24%) scale(0.93, 1.09) rotate(-3deg);
+    filter: brightness(1.18);
+  }
+  33% {
+    transform: translateY(0) scale(1.14, 0.84) rotate(0deg);
+    filter: brightness(1.04);
+  }
+  44% {
+    transform: translateY(-7%) scale(0.97, 1.03);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .common-hero-root .cr-stage.go .cr-panel,
+  .common-hero-root .cr-stage.go .cr-name {
+    animation-duration: 0.01s !important;
+    animation-delay: 0s !important;
+  }
+  .common-hero-root .bd-l {
+    animation: none !important;
+    opacity: 1 !important;
+  }
+  .common-hero-root .br-stage.go .br-text,
+  .common-hero-root .br-stage.go .br-ball {
+    animation-duration: 0.01s !important;
+    animation-delay: 0s !important;
+  }
+}
+
+/* ---------- Play Banner: Ball Roll Reveal (.br-stage) ---------- */
+.common-hero-root .br-wrap {
+  position: relative;
+  display: inline-block;
+  margin: 0;
+  padding-right: 0.9em;
+  font: 800 clamp(3.6rem, 12vw, 7.8rem)/1.1 "Segoe UI", system-ui, sans-serif;
+  color: #ffd36b;
+}
+
+.common-hero-root .br-text {
+  display: inline-block;
+  clip-path: inset(0 100% 0 0);
+}
+
+.common-hero-root .br-ball {
+  position: absolute;
+  top: 50%;
+  left: 0;
+  margin-top: -0.5em;
+  font-size: 0.75em;
+  line-height: 1;
+}
+
+.common-hero-root .br-stage.go .br-text {
+  animation: br-reveal 2s cubic-bezier(0.45, 0, 0.3, 1) 0.2s forwards;
+}
+
+.common-hero-root .br-stage.go .br-ball {
+  animation: br-roll 2s cubic-bezier(0.45, 0, 0.3, 1) 0.2s forwards;
+}
+
+@keyframes br-reveal {
+  to {
+    clip-path: inset(0 0 0 0);
+  }
+}
+
+@keyframes br-roll {
+  from {
+    left: 0;
+    transform: rotate(0);
+  }
+  to {
+    left: calc(100% - 0.6em);
+    transform: rotate(900deg);
+  }
+}
+
+/* ---------- Play Banner: Ball Hop (.bh-stage) ---------- */
+.common-hero-root .featured-banner.bh-stage {
+  perspective: 900px;
+}
+
+.common-hero-root .featured-banner.bh-stage .featured-banner-content {
+  z-index: 2;
+}
+
+.common-hero-root .bh-text {
+  margin: 0;
+  display: flex;
+  justify-content: center;
+  color: #ffd36b;
+  font: 900 clamp(3.6rem, 15vw, 7.8rem)/1.05 "Segoe UI", system-ui, sans-serif;
+  text-transform: uppercase;
+}
+
+.common-hero-root .bh-l {
+  display: inline-block;
+  white-space: pre;
+  transform-origin: 50% 100%;
+}
+
+.common-hero-root .bh-ball {
+  position: absolute;
+  left: 0;
+  top: 0;
+  z-index: 4;
+  font-size: clamp(1.35rem, 2.2vw, 1.85rem);
+  line-height: 1;
+  transform-style: preserve-3d;
+  will-change: transform, filter;
+  pointer-events: none;
+}
+
+@keyframes bh-land {
+  0% {
+    transform: none;
+  }
+  40% {
+    transform: scale(1.25, 0.7);
+  }
+  100% {
+    transform: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .common-hero-root .bh-l {
+    animation: none !important;
+  }
+}

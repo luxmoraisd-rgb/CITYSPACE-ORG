@@ -1,0 +1,1036 @@
+.dining-page-root {
+  width: 100%;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  background: #fff;
+}
+
+.dining-page-container {
+  width: 100%;
+  max-width: 100%;
+  padding: 12px 20px 60px;
+  background: #fff;
+  min-height: 100vh;
+  font-family: var(--cs-font-body, 'Inter', sans-serif);
+  color: var(--cs-text-primary, #18181b);
+  box-sizing: border-box;
+  overflow-x: hidden;
+  animation: csPageFadeIn 0.35s var(--cs-ease-out, cubic-bezier(0.16, 1, 0.3, 1)) both;
+}
+
+
+.dining-section {
+  margin-bottom: 40px;
+}
+
+.dining-section-title {
+  font-family: var(--cs-font-heading, 'Plus Jakarta Sans', sans-serif);
+  font-size: 22px;
+  font-weight: 700;
+  margin-bottom: 24px;
+  color: var(--cs-text-primary, #18181b);
+  letter-spacing: -0.02em;
+}
+
+
+/* Wide food panels with labels revealed on hover or focus */
+.dining-category-banner-section {
+  width: 100%;
+  overflow: hidden;
+  background: #fff;
+}
+
+.dining-category-panels {
+  display: flex;
+  flex-wrap: nowrap;
+  width: 100%;
+  overflow-x: auto;
+  overflow-y: hidden;
+  scrollbar-width: none;
+  scroll-behavior: smooth;
+}
+
+.dining-category-panels::-webkit-scrollbar {
+  display: none;
+}
+
+.dining-category-card {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  flex: 0 0 calc(100% / 6);
+  min-width: 0;
+  height: clamp(200px, 22vw, 320px);
+  scroll-snap-align: start;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: linear-gradient(145deg, #424242, #171717);
+  color: #fff;
+  cursor: pointer;
+  text-align: center;
+}
+
+.dining-category-card:focus-visible {
+  z-index: 1;
+  outline: 3px solid #fff;
+  outline-offset: -6px;
+}
+
+.dining-category-image {
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 650ms cubic-bezier(0.2, 0.75, 0.25, 1);
+}
+
+.dining-category-card:hover .dining-category-image,
+.dining-category-card:focus-visible .dining-category-image {
+  transform: scale(1.06);
+}
+
+.dining-category-card::after {
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  background: linear-gradient(
+    180deg,
+    rgba(0, 0, 0, 0.08) 25%,
+    rgba(0, 0, 0, 0.18) 55%,
+    rgba(0, 0, 0, 0.78) 100%
+  );
+  content: "";
+}
+
+.dining-category-overlay {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 8px;
+  padding: 0 16px 52px;
+  opacity: 0;
+  transform: translateY(14px);
+  transition: opacity 250ms ease, transform 300ms ease;
+}
+
+.dining-category-card:hover .dining-category-overlay,
+.dining-category-card:focus-visible .dining-category-overlay,
+.dining-category-card.selected .dining-category-overlay {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.dining-category-name {
+  max-width: 100%;
+  color: #fff;
+  font-family: var(--cs-font-heading, "Plus Jakarta Sans", sans-serif);
+  font-size: clamp(16px, 1.3vw, 24px);
+  font-weight: 800;
+  letter-spacing: 0.02em;
+  line-height: 1.1;
+  text-transform: uppercase;
+}
+
+.dining-category-location {
+  max-width: 100%;
+  color: rgba(255, 255, 255, 0.9);
+  font-size: clamp(12px, 0.95vw, 16px);
+  font-weight: 500;
+  line-height: 1.3;
+  text-wrap: balance;
+}
+
+@media (max-width: 700px) {
+  .dining-category-card {
+    flex-basis: 50%;
+    height: 200px;
+  }
+
+  .dining-category-overlay {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@media (min-width: 701px) and (max-width: 900px) {
+  .dining-category-card {
+    flex-basis: calc(100% / 3);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .dining-category-image,
+  .dining-category-overlay {
+    transition: none;
+  }
+}
+
+/* Filters */
+.dining-filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-bottom: 24px;
+}
+
+.dining-filter-btn {
+  background: var(--cs-bg-surface, #ffffff);
+  border: 1px solid var(--cs-border-subtle, rgba(24, 24, 27, 0.16));
+  border-radius: 999px;
+  padding: 8px 16px;
+  font-family: var(--cs-font-heading, 'Plus Jakarta Sans', sans-serif);
+  font-size: 13.5px;
+  font-weight: 600;
+  color: var(--cs-text-secondary, #3f3f46);
+  cursor: pointer;
+  transition: all var(--cs-transition-fast, 180ms cubic-bezier(0.16, 1, 0.3, 1));
+}
+
+.dining-filter-btn:hover {
+  background: var(--cs-bg-elevated, #ffffff);
+  border-color: var(--cs-accent, #ffc857);
+  color: var(--cs-accent-bright, #b45309);
+}
+
+/* Dining Cards Grid - 5 Columns on Desktop for <= 5 cards */
+.dining-cards-grid {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  column-gap: 20px;
+  row-gap: 96px;
+  padding-top: 84px;
+}
+
+@media (max-width: 1200px) {
+  .dining-cards-grid {
+    grid-template-columns: repeat(3, 1fr);
+    column-gap: 18px;
+    row-gap: 92px;
+  }
+}
+
+@media (max-width: 768px) {
+  .dining-cards-grid {
+    grid-template-columns: repeat(2, 1fr);
+    column-gap: 16px;
+    row-gap: 88px;
+  }
+}
+
+@media (max-width: 520px) {
+  .dining-cards-grid {
+    grid-template-columns: 1fr;
+    row-gap: 88px;
+  }
+}
+
+/* Auto-scrolling marquee for 6+ Dining Cards (no arrow buttons) */
+.dining-cards-marquee-wrapper {
+  width: 100%;
+  overflow: hidden;
+  padding: 84px 0 24px;
+  position: relative;
+}
+
+.dining-cards-marquee-track {
+  display: flex;
+  width: max-content;
+  animation: diningCardsMarquee 28s linear infinite;
+  will-change: transform;
+}
+
+.dining-cards-marquee-track:hover {
+  animation-play-state: paused;
+}
+
+.dining-cards-marquee-group {
+  display: flex;
+  align-items: stretch;
+  gap: 20px;
+  padding-right: 20px;
+  flex-shrink: 0;
+}
+
+.dining-cards-marquee-group .dining-card {
+  width: 235px;
+  flex: 0 0 235px;
+}
+
+@keyframes diningCardsMarquee {
+  0% {
+    transform: translateX(0);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
+}
+
+/* Dining Venue Card - Floating Circular Dish Card Style */
+.dining-card {
+  position: relative;
+  width: 100%;
+  max-width: 245px;
+  margin: 0 auto;
+  background: #ffffff;
+  border: 1px solid rgba(24, 24, 27, 0.06);
+  border-radius: 16px;
+  overflow: visible;
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: 96px 16px 34px;
+  min-height: 230px;
+  text-align: center;
+  box-shadow: 0 10px 30px rgba(24, 24, 27, 0.06);
+  animation: csCardFadeInUp 0.45s cubic-bezier(0.16, 1, 0.3, 1) both;
+  transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1),
+    box-shadow 0.3s ease,
+    border-color 0.3s ease;
+  box-sizing: border-box;
+  will-change: transform, box-shadow;
+}
+
+.dining-card.is-closed {
+  cursor: pointer;
+}
+
+.dining-card:hover {
+  transform: translateY(-6px);
+  border-color: rgba(239, 68, 68, 0.35);
+  box-shadow: 0 18px 40px rgba(24, 24, 27, 0.12);
+}
+
+/* Circular Overlapping Image with Rotating Dashed Ring */
+.dining-card-img-ring {
+  position: absolute;
+  top: -76px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 152px;
+  height: 152px;
+  border-radius: 50%;
+  padding: 7px;
+  background: #ffffff;
+  box-shadow: 0 8px 22px rgba(24, 24, 27, 0.08);
+  z-index: 3;
+}
+
+.dining-card-img-ring::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  border: 1.5px dashed #ef4444;
+  animation: diningRingSpin 16s linear infinite;
+  pointer-events: none;
+}
+
+.dining-card:hover .dining-card-img-ring::before {
+  animation-duration: 6s;
+}
+
+@keyframes diningRingSpin {
+  0% {
+    transform: rotate(0deg);
+  }
+  100% {
+    transform: rotate(360deg);
+  }
+}
+
+.dining-card-circle-img {
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  object-fit: cover;
+  object-position: center;
+  display: block;
+  transition: transform 0.35s ease;
+}
+
+.dining-card:hover .dining-card-circle-img {
+  transform: scale(1.05);
+}
+
+.dining-card-body {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+}
+
+.dining-card-title {
+  font-family: var(--cs-font-heading, 'Plus Jakarta Sans', sans-serif);
+  font-size: 17px;
+  font-weight: 700;
+  color: #0f172a;
+  margin: 0;
+  line-height: 1.3;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  max-width: 100%;
+}
+
+.dining-card-subtitle {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  font-size: 13.5px;
+  font-weight: 500;
+  color: #64748b;
+  margin: 0;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  max-width: 100%;
+}
+
+.dining-card-loc-icon {
+  color: #ef4444;
+  flex-shrink: 0;
+}
+
+.dining-card-desc {
+  font-size: 12.5px;
+  font-weight: 400;
+  color: #475569;
+  margin: 2px 0 0;
+  line-height: 1.45;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  max-width: 100%;
+}
+
+.dining-card-status {
+  font-size: 15px;
+  font-weight: 700;
+  color: #dc2626;
+  margin: 2px 0 0;
+}
+
+.dining-card-status.is-closed {
+  color: #b91c1c;
+}
+
+/* Badges */
+.dining-card .card-top-badges {
+  position: absolute;
+  top: 10px;
+  left: 10px;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 5px;
+  max-width: calc(100% - 56px);
+  z-index: 4;
+  pointer-events: none;
+}
+
+.dining-card .card-sport-badge {
+  background: rgba(24, 24, 27, 0.88);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  color: #ffffff;
+  font-size: 11px;
+  font-weight: 700;
+  padding: 4px 9px;
+  border-radius: 20px;
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  letter-spacing: 0.2px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  max-width: 100%;
+}
+
+.dining-card .card-custom-badge {
+  color: #ffffff;
+  font-size: 9.5px;
+  font-weight: 800;
+  padding: 3px 8px;
+  border-radius: 6px;
+  letter-spacing: 0.5px;
+  text-transform: uppercase;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.3);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  max-width: 100%;
+}
+
+.dining-card .card-slot-banner {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  background: linear-gradient(180deg, transparent 0%, rgba(24, 24, 27, 0.95) 100%);
+  color: #ffc857;
+  font-size: 11px;
+  font-weight: 700;
+  padding: 20px 12px 7px;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  z-index: 2;
+}
+
+.dining-card .slot-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: #ffc857;
+  box-shadow: 0 0 8px #ffc857;
+  flex-shrink: 0;
+  animation: slotDotPulse 2s ease-in-out infinite;
+}
+
+.dining-card .card-slot-banner.is-closed-banner {
+  background: rgba(15, 23, 42, 0.88);
+  color: #fca5a5;
+  border-color: rgba(239, 68, 68, 0.3);
+}
+
+.dining-card .slot-dot.is-closed-dot {
+  background: #ef4444;
+  box-shadow: 0 0 8px #ef4444;
+  animation: none;
+}
+
+/* Card Body */
+.dining-card .district-venue-body {
+  padding: 10px 18px 20px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  flex: 1;
+}
+
+.dining-card .district-venue-title-row {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  margin-bottom: 4px;
+  width: 100%;
+}
+
+.dining-card .district-venue-rating-row {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  margin-bottom: 12px;
+}
+
+.dining-card-status-text {
+  font-size: 13px;
+  font-weight: 700;
+  color: #dc2626;
+}
+
+.dining-card-status-text.is-closed {
+  color: #b91c1c;
+}
+
+.dining-card .card-top-badges,
+.dining-card .district-venue-features {
+  display: none !important;
+}
+
+.dining-card .district-venue-title-wrap {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  min-width: 0;
+  flex: 1;
+}
+
+.dining-card .district-venue-rating-pill {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  background: #fff8ee;
+  border: 1.2px solid #fed7aa;
+  color: #b45309;
+  font-size: 12.5px;
+  font-weight: 800;
+  padding: 3px 9px;
+  border-radius: 9999px;
+  flex-shrink: 0;
+  white-space: nowrap;
+  line-height: 1;
+  box-shadow: 0 1px 2px rgba(180, 83, 9, 0.08);
+  letter-spacing: 0.2px;
+}
+
+.dining-card .district-venue-title {
+  font-size: 16px;
+  font-weight: 700;
+  color: #18181b;
+  margin: 0;
+  line-height: 1.35;
+  height: 22px;
+  min-height: 22px;
+  max-height: 22px;
+  display: -webkit-box;
+  -webkit-line-clamp: 1;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  transition: color 0.2s ease;
+  font-family: var(--cs-font-heading, 'Plus Jakarta Sans', sans-serif);
+}
+
+.dining-card:not(.is-closed):hover .district-venue-title {
+  color: #b45309;
+}
+
+.dining-card .venue-verified-badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 16px;
+  height: 16px;
+  background: #ffc857;
+  color: #18181b;
+  border-radius: 50%;
+  font-size: 10px;
+  font-weight: 800;
+  flex-shrink: 0;
+  margin-top: 2px;
+}
+
+.dining-card .district-venue-subtitle {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 12.5px;
+  color: #71717a;
+  margin: 0 0 10px;
+  height: 18px;
+  line-height: 18px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.dining-card .venue-sub-icon {
+  width: 13px;
+  height: 13px;
+  color: #b45309;
+  flex-shrink: 0;
+}
+
+.dining-card .district-venue-features {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-bottom: 14px;
+}
+
+.dining-card .venue-feature-pill {
+  background: #ffffff;
+  border: 1px solid rgba(255, 200, 87, 0.12);
+  color: #71717a;
+  font-size: 11px;
+  font-weight: 500;
+  padding: 3px 8px;
+  border-radius: 6px;
+  white-space: nowrap;
+  transition: all 0.2s ease;
+}
+
+.dining-card:not(.is-closed):hover .venue-feature-pill {
+  border-color: rgba(255, 200, 87, 0.25);
+  color: #18181b;
+}
+
+.dining-card .district-venue-footer {
+  margin-top: auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding-top: 12px;
+  border-top: 1px solid rgba(255, 200, 87, 0.12);
+}
+
+.dining-card .district-venue-price-wrap {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  flex-shrink: 0;
+  white-space: nowrap;
+}
+
+.dining-card .price-sub-label {
+  font-size: 10.5px;
+  color: #71717a;
+  text-transform: uppercase;
+  font-weight: 700;
+  letter-spacing: 0.3px;
+  line-height: 1.2;
+  white-space: nowrap;
+}
+
+.dining-card .district-venue-price {
+  font-size: 16px;
+  font-weight: 800;
+  color: #b45309;
+  line-height: 1.25;
+  white-space: nowrap;
+  font-family: var(--cs-font-heading, 'Plus Jakarta Sans', sans-serif);
+}
+
+.dining-card .card-book-now-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  background: #ffc857;
+  color: #18181b;
+  border: none;
+  font-size: 12.5px;
+  font-weight: 700;
+  padding: 7px 14px;
+  border-radius: 10px;
+  cursor: pointer;
+  transition: all 0.18s ease;
+  line-height: 1;
+  font-family: var(--cs-font-heading, 'Plus Jakarta Sans', sans-serif);
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+.dining-card:not(.is-closed):hover .card-book-now-btn {
+  background: #ffc857;
+  transform: translateX(1px);
+  box-shadow: 0 4px 10px rgba(255, 200, 87, 0.25);
+}
+
+.dining-card .book-btn-arrow {
+  transition: transform 0.18s ease;
+}
+
+.dining-card:hover .book-btn-arrow {
+  transform: translateX(3px);
+}
+
+/* Closed status pill in card footer (when booking is unavailable) */
+.dining-card .card-closed-pill {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  background: #fff1f2;
+  border: 1.2px solid #fecdd3;
+  padding: 6px 11px;
+  border-radius: 9999px;
+  font-size: 11px;
+  line-height: 1.2;
+  flex-shrink: 0;
+  white-space: nowrap;
+  box-shadow: 0 1px 2px rgba(225, 29, 72, 0.06);
+}
+
+.dining-card .card-closed-pill-status {
+  color: #e11d48;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.35px;
+  font-size: 11px;
+}
+
+.dining-card .card-closed-pill-time {
+  color: #881337;
+  font-weight: 600;
+  font-size: 11px;
+}
+
+/* ============================================================
+   Menu Lightbox Preview Modal (Full-Screen Fast Overlay)
+   ============================================================ */
+.rd-menu-lightbox-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 99999;
+  background: rgba(24, 24, 27, 0.72);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+  animation: rdMenuFadeIn 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+@keyframes rdMenuFadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+.rd-menu-lightbox-container {
+  position: relative;
+  width: 100%;
+  max-width: 900px;
+  max-height: 94vh;
+  background: linear-gradient(180deg, #ffffff 0%, #ffffff 100%);
+  border: 1px solid rgba(24, 24, 27, 0.2);
+  border-radius: 20px;
+  box-shadow: 0 25px 60px rgba(24, 24, 27, 0.32);
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  animation: rdMenuScaleIn 0.22s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+@keyframes rdMenuScaleIn {
+  from { transform: scale(0.96); opacity: 0; }
+  to { transform: scale(1); opacity: 1; }
+}
+
+.rd-menu-lightbox-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 16px 22px;
+  background: #ffffff;
+  border-bottom: 1px solid rgba(24, 24, 27, 0.14);
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.rd-menu-lightbox-title-box {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+
+.rd-menu-lightbox-hotel-name {
+  font-family: var(--cs-font-heading, 'Plus Jakarta Sans', sans-serif);
+  font-size: 13px;
+  color: var(--cs-accent-bright, #b45309);
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.rd-menu-lightbox-title {
+  margin: 0;
+  font-family: var(--cs-font-heading, 'Plus Jakarta Sans', sans-serif);
+  font-size: 17px;
+  font-weight: 700;
+  color: var(--cs-text-primary, #18181b);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.rd-highlight-page {
+  color: var(--cs-accent-bright, #b45309);
+}
+
+.rd-menu-lightbox-top-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.rd-lightbox-ctrl-btn {
+  background: #ffffff;
+  border: 1px solid rgba(24, 24, 27, 0.2);
+  color: #18181b;
+  width: 32px;
+  height: 32px;
+  border-radius: 8px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 16px;
+  font-weight: 700;
+  transition: all 0.15s ease;
+}
+
+.rd-lightbox-ctrl-btn.reset {
+  width: auto;
+  padding: 0 10px;
+  font-size: 12px;
+}
+
+.rd-lightbox-ctrl-btn:hover {
+  background: #ffffff;
+  color: #b45309;
+  border-color: rgba(255, 200, 87, 0.45);
+}
+
+.rd-lightbox-zoom-val {
+  font-size: 13px;
+  color: #71717a;
+  font-weight: 600;
+  min-width: 44px;
+  text-align: center;
+}
+
+.rd-lightbox-close-btn {
+  background: rgba(225, 29, 72, 0.1);
+  border: 1px solid rgba(225, 29, 72, 0.25);
+  color: #be123c;
+  width: 32px;
+  height: 32px;
+  border-radius: 8px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 15px;
+  margin-left: 6px;
+  transition: all 0.15s ease;
+}
+
+.rd-lightbox-close-btn:hover {
+  background: #e11d48;
+  color: #ffffff;
+}
+
+.rd-menu-lightbox-stage {
+  position: relative;
+  flex: 1;
+  min-height: 350px;
+  max-height: calc(94vh - 145px);
+  background: #ffffff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}
+
+.rd-lightbox-nav-btn {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  z-index: 10;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background: rgba(247, 252, 250, 0.92);
+  border: 1px solid rgba(24, 24, 27, 0.22);
+  color: #18181b;
+  font-size: 24px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  backdrop-filter: blur(8px);
+}
+
+.rd-lightbox-nav-btn.prev {
+  left: 16px;
+}
+
+.rd-lightbox-nav-btn.next {
+  right: 16px;
+}
+
+.rd-lightbox-nav-btn:hover {
+  background: var(--cs-accent, #ffc857);
+  color: #18181b;
+  border-color: var(--cs-accent, #ffc857);
+  transform: translateY(-50%) scale(1.06);
+}
+
+.rd-menu-lightbox-img-scroller {
+  width: 100%;
+  height: 100%;
+  max-height: 68vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: auto;
+  padding: 16px;
+}
+
+.rd-menu-lightbox-full-img {
+  max-width: 100%;
+  max-height: 64vh;
+  width: auto;
+  height: auto;
+  object-fit: contain;
+  border-radius: 12px;
+  box-shadow: 0 10px 35px rgba(24, 24, 27, 0.22);
+  transition: transform 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+  will-change: transform;
+}
+
+.rd-menu-lightbox-footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 14px 22px;
+  background: #ffffff;
+  border-top: 1px solid rgba(24, 24, 27, 0.14);
+  gap: 14px;
+  flex-wrap: wrap;
+}
+
+.rd-menu-lightbox-pills {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+}
+
+.rd-lightbox-page-pill {
+  background: #ffffff;
+  border: 1px solid rgba(24, 24, 27, 0.18);
+  color: #3f3f46;
+  padding: 6px 14px;
+  border-radius: 18px;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+
+.rd-lightbox-page-pill:hover {
+  background: #ffffff;
+  color: #b45309;
+}
+
+.rd-lightbox-page-pill.active {
+  background: var(--cs-accent, #ffc857);
+  color: #18181b;
+  border-color: var(--cs-accent, #ffc857);
+  font-weight: 700;
+}
+
+.rd-lightbox-book-btn {
+  background: linear-gradient(135deg, var(--cs-accent, #ffc857), var(--cs-accent-hover, #e5a935));
+  border: none;
+  color: #18181b;
+  padding: 8px 18px;
+  border-radius: 20px;
+  font-family: var(--cs-font-heading, 'Plus Jakarta Sans', sans-serif);
+  font-size: 13px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all var(--cs-transition-fast, 180ms cubic-bezier(0.16, 1, 0.3, 1));
+  box-shadow: 0 4px 14px rgba(255, 200, 87, 0.32);
+}
+
+.rd-lightbox-book-btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 20px rgba(255, 200, 87, 0.45);
+}

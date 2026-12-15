@@ -1,0 +1,72 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 800" width="100%" height="100%">
+  <defs>
+    <radialGradient id="samayStage" cx="50%" cy="35%" r="65%">
+      <stop offset="0%" stop-color="#450a0a" />
+      <stop offset="35%" stop-color="#2a0505" />
+      <stop offset="75%" stop-color="#0f0202" />
+      <stop offset="100%" stop-color="#000000" />
+    </radialGradient>
+  </defs>
+
+  <rect width="600" height="800" fill="url(#samayStage)" />
+
+  <!-- Overhead String Fairy Lights / Stage Sparkles -->
+  <g fill="#fef08a" opacity="0.8">
+    <circle cx="100" cy="180" r="4" /><circle cx="180" cy="140" r="4.5" />
+    <circle cx="260" cy="160" r="4" /><circle cx="340" cy="130" r="5" />
+    <circle cx="420" cy="170" r="4" /><circle cx="500" cy="150" r="4.5" />
+  </g>
+
+  <!-- Title Text Top: ESCOPLAN PRESENTS SAMAY RAINA LIVE -->
+  <g transform="translate(300, 100)" fill="#38bdf8" font-family="'Impact', Arial Black, sans-serif">
+    <text x="0" y="0" text-anchor="middle" font-size="14" letter-spacing="3" fill="#ffffff">ESCOPLAN PRESENTS</text>
+    <text x="0" y="55" text-anchor="middle" font-size="64" letter-spacing="4">SAMAY</text>
+    <text x="0" y="115" text-anchor="middle" font-size="64" letter-spacing="4">RAINA</text>
+    <text x="0" y="165" text-anchor="middle" font-size="44" letter-spacing="6" fill="#f8fafc">LIVE</text>
+  </g>
+
+  <!-- Samay Raina Figure in Red Flannel Check Shirt on Stage -->
+  <g transform="translate(300, 520)">
+    <!-- Wooden Stool on Stage Right -->
+    <g stroke="#92400e" stroke-width="5" fill="#78350f">
+      <ellipse cx="60" cy="-30" rx="30" ry="10" />
+      <line x1="45" y1="-25" x2="35" y2="120" />
+      <line x1="75" y1="-25" x2="85" y2="120" />
+    </g>
+
+    <!-- Head & Beard / Curly Hair -->
+    <ellipse cx="0" cy="-190" rx="42" ry="50" fill="#fed7aa" />
+    <!-- Curly Hair -->
+    <path d="M-45 -180 C-45 -250 45 -250 45 -180 L40 -160 L-40 -160 Z" fill="#1c1917" />
+    <!-- Beard -->
+    <path d="M-30 -165 Q0 -130 30 -165 Q0 -145 -30 -165 Z" fill="#1c1917" />
+
+    <!-- Red Flannel Check Shirt Torso -->
+    <path d="M-45 -130 L45 -130 L55 20 L-55 20 Z" fill="#dc2626" />
+    <!-- Flannel Black Grid Lines -->
+    <g stroke="#18181b" stroke-width="4">
+      <line x1="-25" y1="-130" x2="-25" y2="20" />
+      <line x1="0" y1="-130" x2="0" y2="20" />
+      <line x1="25" y1="-130" x2="25" y2="20" />
+      <line x1="-45" y1="-95" x2="45" y2="-95" />
+      <line x1="-50" y1="-55" x2="50" y2="-55" />
+      <line x1="-52" y1="-15" x2="52" y2="-15" />
+    </g>
+
+    <!-- Arms Raised in "Rock on" / Horns Sign -->
+    <!-- Left Arm -->
+    <path d="M-45 -120 L-95 -220 L-75 -230 L-30 -130 Z" fill="#dc2626" />
+    <ellipse cx="-90" cy="-240" rx="12" ry="12" fill="#fed7aa" />
+    <line x1="-96" y1="-240" x2="-100" y2="-260" stroke="#fed7aa" stroke-width="4" stroke-linecap="round" />
+    <line x1="-84" y1="-240" x2="-80" y2="-260" stroke="#fed7aa" stroke-width="4" stroke-linecap="round" />
+
+    <!-- Right Arm -->
+    <path d="M45 -120 L95 -220 L75 -230 L30 -130 Z" fill="#dc2626" />
+    <ellipse cx="90" cy="-240" rx="12" ry="12" fill="#fed7aa" />
+    <line x1="84" y1="-240" x2="80" y2="-260" stroke="#fed7aa" stroke-width="4" stroke-linecap="round" />
+    <line x1="96" y1="-240" x2="100" y2="-260" stroke="#fed7aa" stroke-width="4" stroke-linecap="round" />
+
+    <!-- Dark Blue Jeans -->
+    <path d="M-55 20 L55 20 L65 180 L-65 180 Z" fill="#1e293b" />
+  </g>
+</svg>

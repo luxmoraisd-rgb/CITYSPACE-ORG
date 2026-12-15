@@ -1,0 +1,191 @@
+/* ============================================================
+   AllActivities.css  –  Grid section styles
+   ============================================================ */
+
+.aa-section {
+  padding: 1rem 1rem 1.5rem;
+}
+
+/* ── Section header with filter count ────────────────────── */
+.aa-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 0.85rem;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+}
+
+.aa-title-group {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+  flex-wrap: wrap;
+}
+
+.aa-header-actions {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+  flex-wrap: wrap;
+}
+
+.aa-title {
+  font-size: 1.15rem;
+  font-weight: 700;
+  color: #18181b;
+  margin: 0;
+  text-shadow: none;
+}
+
+.aa-active-cat-pill {
+  font-size: 0.72rem;
+  font-weight: 600;
+  color: #b45309;
+  background: rgba(255, 200, 87, 0.14);
+  border: 1px solid rgba(255, 200, 87, 0.4);
+  padding: 2px 8px;
+  border-radius: 999px;
+  letter-spacing: 0.01em;
+}
+
+.aa-view-category-link {
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: #b45309;
+  text-decoration: none;
+  background: rgba(255, 200, 87, 0.14);
+  border: 1px solid rgba(255, 200, 87, 0.4);
+  padding: 4px 10px;
+  border-radius: 8px;
+  transition: all 0.2s ease;
+}
+
+.aa-view-category-link:hover {
+  background: #ffc857;
+  color: #18181b;
+  border-color: #ffc857;
+}
+
+.aa-count {
+  font-size: 0.8rem;
+  color: #18181b;
+  background: #ffffff;
+  border: 1px solid rgba(24, 24, 27, 0.16);
+  padding: 3px 10px;
+  border-radius: 20px;
+  font-weight: 500;
+}
+
+/* ── Responsive grid ──────────────────────────────────────── */
+.aa-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 1rem;
+  margin-top: 10px;
+}
+
+@media (max-width: 1024px) {
+  .aa-grid { grid-template-columns: repeat(2, 1fr); gap: 0.75rem; }
+}
+
+@media (max-width: 480px) {
+  .aa-grid { grid-template-columns: 1fr 1fr; gap: 0.6rem; }
+}
+
+/* ── Loading skeleton ─────────────────────────────────────── */
+.aa-skeleton {
+  border-radius: 14px;
+  overflow: hidden;
+  background: #ffffff;
+  box-shadow: 0 2px 10px rgba(24, 24, 27, 0.08);
+}
+
+.aa-skeleton-img {
+  width: 100%;
+  padding-top: 62%;
+  background: linear-gradient(90deg, #ffffff 25%, #ffffff 50%, #ffffff 75%);
+  background-size: 200% 100%;
+  animation: aa-shimmer 1.4s infinite;
+}
+
+.aa-skeleton-body {
+  padding: 0.65rem 0.75rem 0.75rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+}
+
+.aa-skeleton-line {
+  height: 12px;
+  border-radius: 6px;
+  background: linear-gradient(90deg, #ffffff 25%, #ffffff 50%, #ffffff 75%);
+  background-size: 200% 100%;
+  animation: aa-shimmer 1.4s infinite;
+}
+
+.aa-skeleton-line.short { width: 60%; }
+.aa-skeleton-line.medium { width: 80%; }
+
+@keyframes aa-shimmer {
+  0%   { background-position: 200% 0; }
+  100% { background-position: -200% 0; }
+}
+
+/* ── Empty / error state ──────────────────────────────────── */
+.aa-empty {
+  grid-column: 1 / -1;
+  text-align: center;
+  padding: 3rem 1rem;
+  color: #71717a;
+}
+
+.aa-empty-icon {
+  font-size: 2.5rem;
+  margin-bottom: 0.75rem;
+}
+
+.aa-empty-text {
+  font-size: 0.95rem;
+  font-weight: 600;
+  color: #18181b;
+  margin: 0 0 0.35rem;
+}
+
+.aa-empty-sub {
+  font-size: 0.82rem;
+  color: #71717a;
+  margin: 0;
+}
+
+/* ── Clear filter chip ────────────────────────────────────── */
+.aa-clear-btn {
+  background: rgba(255, 200, 87, 0.12);
+  border: 1.5px solid #ffc857;
+  color: #b45309;
+  border-radius: 20px;
+  padding: 4px 14px;
+  font-size: 0.78rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.2s, color 0.2s;
+}
+.aa-clear-btn:hover {
+  background: #ffc857;
+  color: #18181b;
+}
+
+/* --- CitySpace Unified Typography & Motion --- */
+.ap-page-title,
+.ea-section-title,
+.aa-title,
+.ac-title,
+.acp-banner-title,
+.adp-title,
+.adp-sec-title,
+.abp-title,
+.ac-success-title,
+.afm-title,
+.ea-cat-name {
+  font-family: var(--cs-font-heading, 'Plus Jakarta Sans', sans-serif);
+}

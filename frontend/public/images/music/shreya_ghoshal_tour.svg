@@ -1,0 +1,90 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 800" width="100%" height="100%">
+  <defs>
+    <linearGradient id="arenaNight" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#1c0a00" />
+      <stop offset="25%" stop-color="#2a1205" />
+      <stop offset="60%" stop-color="#0a0503" />
+      <stop offset="100%" stop-color="#020101" />
+    </linearGradient>
+    <radialGradient id="fireBurst" cx="50%" cy="15%" r="45%">
+      <stop offset="0%" stop-color="#fef08a" />
+      <stop offset="25%" stop-color="#f97316" stop-opacity="0.8" />
+      <stop offset="65%" stop-color="#dc2626" stop-opacity="0.3" />
+      <stop offset="100%" stop-color="#000000" stop-opacity="0" />
+    </radialGradient>
+    <filter id="flameBlur" x="-20%" y="-20%" width="140%" height="140%">
+      <feGaussianBlur stdDeviation="6" result="blur" />
+      <feMerge>
+        <feMergeNode in="blur" />
+        <feMergeNode in="SourceGraphic" />
+      </feMerge>
+    </filter>
+  </defs>
+
+  <rect width="600" height="800" fill="url(#arenaNight)" />
+  <rect width="600" height="800" fill="url(#fireBurst)" />
+
+  <!-- Stage Pyrotechnics / Fire Flares at Top -->
+  <g transform="translate(300, 100)" filter="url(#flameBlur)">
+    <!-- Central flame column -->
+    <path d="M-30 40 Q-10 -70 0 -90 Q10 -70 30 40 Z" fill="#fbbf24" />
+    <path d="M-15 40 Q-5 -50 0 -70 Q5 -50 15 40 Z" fill="#fef08a" />
+    <!-- Sparks flying upwards -->
+    <circle cx="-60" cy="-30" r="4" fill="#fef08a" /><circle cx="50" cy="-40" r="4.5" fill="#fef08a" />
+    <circle cx="-20" cy="-100" r="3" fill="#fde047" /><circle cx="20" cy="-85" r="3.5" fill="#fde047" />
+    <circle cx="80" cy="-20" r="3" fill="#fb923c" /><circle cx="-70" cy="-70" r="2.5" fill="#f97316" />
+  </g>
+
+  <!-- Left flame burst -->
+  <g transform="translate(140, 140)" filter="url(#flameBlur)" opacity="0.85">
+    <path d="M-20 30 Q-5 -40 0 -55 Q5 -40 20 30 Z" fill="#f97316" />
+    <circle cx="10" cy="-60" r="3" fill="#fef08a" />
+  </g>
+
+  <!-- Right flame burst -->
+  <g transform="translate(460, 140)" filter="url(#flameBlur)" opacity="0.85">
+    <path d="M-20 30 Q-5 -40 0 -55 Q5 -40 20 30 Z" fill="#f97316" />
+    <circle cx="-10" cy="-60" r="3" fill="#fef08a" />
+  </g>
+
+  <!-- Distant Stage Glow in Midground -->
+  <ellipse cx="300" cy="460" rx="280" ry="120" fill="#f97316" opacity="0.15" />
+  <rect x="180" y="440" width="240" height="40" fill="#fde047" opacity="0.3" filter="url(#flameBlur)" />
+
+  <!-- Stadium Crowd Silhouettes & Phone Torch Lights -->
+  <!-- Back row crowd -->
+  <g fill="#0c0705">
+    <ellipse cx="50" cy="540" rx="35" ry="45" /><ellipse cx="120" cy="530" rx="35" ry="45" />
+    <ellipse cx="190" cy="545" rx="35" ry="45" /><ellipse cx="260" cy="535" rx="35" ry="45" />
+    <ellipse cx="330" cy="540" rx="35" ry="45" /><ellipse cx="400" cy="530" rx="35" ry="45" />
+    <ellipse cx="470" cy="545" rx="35" ry="45" /><ellipse cx="540" cy="535" rx="35" ry="45" />
+  </g>
+
+  <!-- Middle row crowd -->
+  <g fill="#070302">
+    <ellipse cx="80" cy="620" rx="45" ry="60" /><ellipse cx="170" cy="610" rx="45" ry="60" />
+    <ellipse cx="250" cy="625" rx="45" ry="60" /><ellipse cx="340" cy="615" rx="45" ry="60" />
+    <ellipse cx="430" cy="620" rx="45" ry="60" /><ellipse cx="510" cy="610" rx="45" ry="60" />
+  </g>
+
+  <!-- Front foreground crowd silhouettes with raised hands -->
+  <g fill="#000000">
+    <ellipse cx="60" cy="730" rx="70" ry="90" /><ellipse cx="200" cy="720" rx="70" ry="90" />
+    <ellipse cx="340" cy="735" rx="70" ry="90" /><ellipse cx="480" cy="725" rx="70" ry="90" />
+    <ellipse cx="580" cy="730" rx="60" ry="90" />
+    <!-- Raised hands -->
+    <path d="M120 720 L135 620 L150 620 L145 720 Z" />
+    <path d="M280 730 L295 610 L310 610 L305 730 Z" />
+    <path d="M420 720 L405 630 L420 630 L435 720 Z" />
+  </g>
+
+  <!-- Bright phone torch lights in crowd -->
+  <g fill="#ffffff">
+    <circle cx="138" cy="615" r="5" filter="url(#flameBlur)" /><circle cx="138" cy="615" r="3" />
+    <circle cx="298" cy="605" r="5" filter="url(#flameBlur)" /><circle cx="298" cy="605" r="3" />
+    <circle cx="220" cy="560" r="4" filter="url(#flameBlur)" /><circle cx="220" cy="560" r="2.5" />
+    <circle cx="380" cy="570" r="4" filter="url(#flameBlur)" /><circle cx="380" cy="570" r="2.5" />
+    <circle cx="480" cy="580" r="4" filter="url(#flameBlur)" /><circle cx="480" cy="580" r="2.5" />
+    <circle cx="90" cy="590" r="4" filter="url(#flameBlur)" /><circle cx="90" cy="590" r="2.5" />
+  </g>
+</svg>

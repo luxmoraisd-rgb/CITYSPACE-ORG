@@ -1,0 +1,102 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 800" width="100%" height="100%">
+  <defs>
+    <radialGradient id="garbaBg" cx="50%" cy="50%" r="65%">
+      <stop offset="0%" stop-color="#2a0845" />
+      <stop offset="40%" stop-color="#19042b" />
+      <stop offset="80%" stop-color="#0d0217" />
+      <stop offset="100%" stop-color="#05010a" />
+    </radialGradient>
+    <linearGradient id="goldGradient" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#fef08a" />
+      <stop offset="30%" stop-color="#facc15" />
+      <stop offset="70%" stop-color="#eab308" />
+      <stop offset="100%" stop-color="#a16207" />
+    </linearGradient>
+  </defs>
+
+  <rect width="600" height="800" fill="url(#garbaBg)" />
+
+  <!-- Top Hubo Events Badge -->
+  <g transform="translate(300, 50)">
+    <rect x="-35" y="-15" width="70" height="30" rx="4" fill="#dc2626" />
+    <text x="0" y="4" text-anchor="middle" fill="#ffffff" font-family="sans-serif" font-size="10" font-weight="900" letter-spacing="1">
+      HUBO
+    </text>
+    <text x="0" y="24" text-anchor="middle" fill="#eab308" font-family="sans-serif" font-size="8" letter-spacing="2">
+      EVENTS | ARTISTS | EXPERIENCES
+    </text>
+    <text x="0" y="38" text-anchor="middle" fill="#facc15" font-family="'Times New Roman', serif" font-size="12" font-style="italic" letter-spacing="3">
+      PRESENTS
+    </text>
+  </g>
+
+  <!-- Big Title: GARBA GROOVE -->
+  <g transform="translate(300, 160)">
+    <text x="0" y="0" text-anchor="middle" fill="url(#goldGradient)" font-family="'Impact', Arial Black, sans-serif" font-size="52" letter-spacing="4">
+      GARBA
+    </text>
+    <text x="0" y="55" text-anchor="middle" fill="url(#goldGradient)" font-family="'Impact', Arial Black, sans-serif" font-size="52" letter-spacing="4">
+      GROOVE
+    </text>
+
+    <!-- Subtitle -->
+    <text x="0" y="85" text-anchor="middle" fill="#f87171" font-family="sans-serif" font-size="10" font-weight="800" letter-spacing="3">
+      SOMETHING BIG IS COMING
+    </text>
+    <text x="0" y="98" text-anchor="middle" fill="#f87171" font-family="sans-serif" font-size="10" font-weight="800" letter-spacing="3">
+      THIS NAVRATRI
+    </text>
+  </g>
+
+  <!-- Dhol Drums on left and right -->
+  <!-- Left Dhol -->
+  <g transform="translate(130, 230) rotate(-25)">
+    <ellipse cx="0" cy="0" rx="30" ry="40" fill="#92400e" stroke="#facc15" stroke-width="2" />
+    <path d="M0 -40 L70 -30 L70 30 L0 40 Z" fill="#b45309" stroke="#facc15" stroke-width="1.5" />
+    <!-- Straps -->
+    <line x1="0" y1="-40" x2="70" y2="30" stroke="#fef08a" stroke-width="1.5" />
+    <line x1="0" y1="40" x2="70" y2="-30" stroke="#fef08a" stroke-width="1.5" />
+  </g>
+
+  <!-- Right Dhol -->
+  <g transform="translate(470, 230) rotate(25)">
+    <ellipse cx="0" cy="0" rx="30" ry="40" fill="#92400e" stroke="#facc15" stroke-width="2" />
+    <path d="M0 -40 L-70 -30 L-70 30 L0 40 Z" fill="#b45309" stroke="#facc15" stroke-width="1.5" />
+    <!-- Straps -->
+    <line x1="0" y1="-40" x2="-70" y2="30" stroke="#fef08a" stroke-width="1.5" />
+    <line x1="0" y1="40" x2="-70" y2="-30" stroke="#fef08a" stroke-width="1.5" />
+  </g>
+
+  <!-- Crossed Dandiya Sticks -->
+  <g stroke="#ef4444" stroke-width="6" stroke-linecap="round">
+    <line x1="120" y1="90" x2="160" y2="170" stroke="#f59e0b" />
+    <line x1="160" y1="90" x2="120" y2="170" stroke="#ef4444" />
+    <line x1="440" y1="90" x2="480" y2="170" stroke="#f59e0b" />
+    <line x1="480" y1="90" x2="440" y2="170" stroke="#ef4444" />
+  </g>
+
+  <!-- Mandala Pattern & Dancer Silhouette in Center/Bottom -->
+  <g transform="translate(300, 520)">
+    <!-- Ornate Mandala Rings -->
+    <circle cx="0" cy="0" r="140" fill="none" stroke="#facc15" stroke-width="2" stroke-dasharray="8 6" opacity="0.6" />
+    <circle cx="0" cy="0" r="110" fill="none" stroke="#ef4444" stroke-width="1.5" opacity="0.5" />
+    <circle cx="0" cy="0" r="80" fill="none" stroke="#f59e0b" stroke-width="2" opacity="0.5" />
+
+    <!-- Dancing Woman Silhouette in Colorful Garba Chaniya Choli -->
+    <ellipse cx="0" cy="-60" r="16" fill="#fde68a" />
+    <!-- Torso -->
+    <path d="M-15 -40 L15 -40 L20 10 L-20 10 Z" fill="#dc2626" />
+    <!-- Flared Multicolored Chaniya Skirt -->
+    <path d="M-20 10 Q0 5 20 10 L110 160 Q0 190 -110 160 Z" fill="#b91c1c" stroke="#facc15" stroke-width="2" />
+    <!-- Golden Geometric Borders -->
+    <path d="M-100 145 Q0 175 100 145" stroke="#fde047" stroke-width="5" fill="none" />
+    <path d="M-85 125 Q0 155 85 125" stroke="#10b981" stroke-width="4" fill="none" />
+    <path d="M-70 105 Q0 135 70 105" stroke="#f59e0b" stroke-width="4" fill="none" />
+
+    <!-- Arms dancing with dandiya sticks -->
+    <path d="M-15 -35 L-65 -15 L-55 10 Z" fill="#dc2626" />
+    <path d="M15 -35 L65 -15 L55 10 Z" fill="#dc2626" />
+    <line x1="-80" y1="-30" x2="-45" y2="20" stroke="#facc15" stroke-width="4" stroke-linecap="round" />
+    <line x1="80" y1="-30" x2="45" y2="20" stroke="#facc15" stroke-width="4" stroke-linecap="round" />
+  </g>
+</svg>

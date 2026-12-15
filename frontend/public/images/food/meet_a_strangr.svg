@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 800" width="100%" height="100%">
+  <defs>
+    <linearGradient id="artPaper" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#fdfcf9" />
+      <stop offset="60%" stop-color="#f7f5ed" />
+      <stop offset="100%" stop-color="#eeebe0" />
+    </linearGradient>
+  </defs>
+
+  <rect width="600" height="800" fill="url(#artPaper)" />
+
+  <!-- Top Brand: meet a strangr -->
+  <g transform="translate(60, 60)" fill="#1c1917" font-family="'Times New Roman', Georgia, serif">
+    <text x="0" y="20" font-size="26" font-weight="700">meet a</text>
+    <text x="0" y="46" font-size="28" font-style="italic">strangr</text>
+  </g>
+
+  <!-- Reclining Floating Figure Above (Minimal Fine Line Outline) -->
+  <g transform="translate(140, 190)" stroke="#78716c" stroke-width="1.8" fill="none" opacity="0.65">
+    <!-- Head & neck -->
+    <ellipse cx="260" cy="80" rx="18" ry="14" />
+    <!-- Reclining body curve floating horizontally -->
+    <path d="M245 85 C220 70 180 75 140 60 C100 45 60 70 20 110" />
+    <!-- Arms reaching down -->
+    <path d="M190 75 L180 140 L195 180" />
+    <path d="M210 75 L220 130 L210 170" />
+    <!-- Legs floating up left -->
+    <path d="M20 110 L-10 140 L-25 125" />
+    <path d="M30 110 L10 150 L-5 145" />
+  </g>
+
+  <!-- Solid Black Reclining Figure Below -->
+  <g transform="translate(100, 390)">
+    <!-- Head -->
+    <ellipse cx="360" cy="85" rx="22" ry="18" fill="#1c1917" />
+    <!-- Torso and hips reclining on side -->
+    <path d="M340 90 C310 70 260 65 210 75 C160 85 120 70 70 85 C40 95 20 115 15 130 C10 145 35 150 70 145 C120 140 180 155 240 145 C300 135 330 120 345 105 Z" fill="#1c1917" />
+    <!-- Arm tucked under head -->
+    <path d="M340 95 L370 105 L360 115 Z" fill="#1c1917" />
+    <!-- Legs folded -->
+    <path d="M70 85 C40 100 10 120 0 150 L20 160 C35 135 60 115 80 100 Z" fill="#1c1917" />
+  </g>
+
+  <!-- Bottom Literary Subtitles -->
+  <g transform="translate(60, 600)" font-family="'Times New Roman', Georgia, serif">
+    <text x="0" y="0" fill="#78716c" font-size="12" letter-spacing="2">EP - 04</text>
+    <text x="0" y="30" fill="#1c1917" font-size="24" font-weight="700">Death — Grief Rituals and Stories</text>
+    
+    <g font-family="sans-serif" font-size="9" font-weight="700" fill="#78716c" letter-spacing="1">
+      <text x="0" y="55">A STRANGR BAITHAK WITH THE DOOKSHOP INC</text>
+      <text x="0" y="70">AND LITERARY CURATOR SWATI DAFTEAR</text>
+    </g>
+  </g>
+</svg>

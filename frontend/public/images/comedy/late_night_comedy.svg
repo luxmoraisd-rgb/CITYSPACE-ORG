@@ -1,0 +1,57 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 800" width="100%" height="100%">
+  <defs>
+    <radialGradient id="guftaguBlue" cx="50%" cy="40%" r="65%">
+      <stop offset="0%" stop-color="#1d4ed8" />
+      <stop offset="45%" stop-color="#1e3a8a" />
+      <stop offset="85%" stop-color="#0f172a" />
+      <stop offset="100%" stop-color="#020617" />
+    </radialGradient>
+  </defs>
+
+  <rect width="600" height="800" fill="url(#guftaguBlue)" />
+
+  <!-- GUFTAGU COMEDY CLUB Logo Top -->
+  <g transform="translate(300, 75)">
+    <circle cx="0" cy="0" r="28" fill="#e11d48" stroke="#f8fafc" stroke-width="2" />
+    <text x="0" y="-4" text-anchor="middle" fill="#ffffff" font-family="sans-serif" font-size="8" font-weight="900">GUFTAGU</text>
+    <text x="0" y="8" text-anchor="middle" fill="#facc15" font-family="sans-serif" font-size="8" font-weight="900">COMEDY CLUB</text>
+  </g>
+
+  <!-- Big Yellow 3D Title: THE LATE NIGHT COMEDY SHOW -->
+  <g transform="translate(300, 160)">
+    <text x="0" y="0" text-anchor="middle" fill="#f8fafc" font-family="'Impact', Arial Black, sans-serif" font-size="28" letter-spacing="3">
+      THE LATE NIGHT
+    </text>
+    <text x="0" y="55" text-anchor="middle" fill="#fde047" stroke="#0f172a" stroke-width="6" font-family="'Impact', Arial Black, sans-serif" font-size="54" letter-spacing="3">
+      COMEDY SHOW
+    </text>
+    <text x="0" y="85" text-anchor="middle" fill="#ffffff" font-family="sans-serif" font-size="12" font-weight="800" letter-spacing="2">
+      ( SURPRISE LINE UP EVERYDAY )
+    </text>
+  </g>
+
+  <!-- Comedians Lineup with Red Question Mark Comic Silhouette -->
+  <g transform="translate(300, 560)">
+    <!-- Comedians array -->
+    <circle cx="-160" cy="-100" r="32" fill="#fed7aa" /><rect x="-185" y="-70" width="50" height="70" fill="#3b82f6" rx="6" />
+    <circle cx="-70" cy="-120" r="34" fill="#fde68a" /><rect x="-95" y="-90" width="50" height="80" fill="#15803d" rx="6" />
+    <circle cx="70" cy="-120" r="34" fill="#fed7aa" /><rect x="45" y="-90" width="50" height="80" fill="#ea580c" rx="6" />
+    <circle cx="160" cy="-100" r="32" fill="#fde68a" /><rect x="135" y="-70" width="50" height="70" fill="#6366f1" rx="6" />
+
+    <!-- Center Host with Microphone -->
+    <circle cx="0" cy="-140" r="36" fill="#fed7aa" /><rect x="-30" y="-105" width="60" height="90" fill="#18181b" rx="8" />
+
+    <!-- Front Row with Mystery ? Silhouette -->
+    <g transform="translate(0, 0)">
+      <!-- Black Silhouette with bold Red ? -->
+      <ellipse cx="0" cy="20" rx="48" ry="60" fill="#020617" />
+      <text x="0" y="45" text-anchor="middle" fill="#dc2626" font-family="'Impact', Arial Black, sans-serif" font-size="70" font-weight="900">
+        ?
+      </text>
+      <!-- Woman Comic on Left -->
+      <circle cx="-90" cy="0" r="32" fill="#fed7aa" /><rect x="-115" y="30" width="50" height="80" fill="#e11d48" rx="6" />
+      <!-- Comic on Right -->
+      <circle cx="90" cy="0" r="32" fill="#fde68a" /><rect x="65" y="30" width="50" height="80" fill="#0284c7" rx="6" />
+    </g>
+  </g>
+</svg>

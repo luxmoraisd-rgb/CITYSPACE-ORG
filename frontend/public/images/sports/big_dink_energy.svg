@@ -1,0 +1,82 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 800" width="100%" height="100%">
+  <defs>
+    <radialGradient id="nightCourt" cx="50%" cy="30%" r="65%">
+      <stop offset="0%" stop-color="#1e293b" />
+      <stop offset="45%" stop-color="#0f172a" />
+      <stop offset="85%" stop-color="#020617" />
+      <stop offset="100%" stop-color="#000000" />
+    </radialGradient>
+  </defs>
+
+  <rect width="600" height="800" fill="url(#nightCourt)" />
+
+  <!-- Stadium Floodlights in Background -->
+  <g fill="#ffffff" opacity="0.8">
+    <circle cx="480" cy="140" r="14" /><circle cx="510" cy="150" r="16" />
+    <circle cx="540" cy="170" r="14" />
+  </g>
+
+  <!-- Big 3D Title: BIG DINK ENERGY -->
+  <g transform="translate(360, 260)">
+    <text x="0" y="0" text-anchor="middle" fill="#ffffff" stroke="#000000" stroke-width="8" font-family="'Impact', Arial Black, sans-serif" font-size="76" letter-spacing="4">
+      BIG
+    </text>
+    <text x="0" y="80" text-anchor="middle" fill="#ffffff" stroke="#000000" stroke-width="10" font-family="'Impact', Arial Black, sans-serif" font-size="88" letter-spacing="4">
+      DINK
+    </text>
+    <text x="0" y="150" text-anchor="middle" fill="#ffffff" stroke="#000000" stroke-width="10" font-family="'Impact', Arial Black, sans-serif" font-size="70" letter-spacing="4">
+      ENERGY
+    </text>
+    <text x="0" y="185" text-anchor="middle" fill="#94a3b8" font-family="sans-serif" font-size="12" font-weight="900" letter-spacing="3">
+      PICKLEBALL TOURNAMENT
+    </text>
+  </g>
+
+  <!-- Tennis/Pickleball Net on Right -->
+  <g stroke="#ffffff" stroke-width="2" opacity="0.4">
+    <line x1="420" y1="360" x2="600" y2="440" stroke-width="4" />
+    <line x1="420" y1="420" x2="600" y2="500" />
+    <line x1="420" y1="480" x2="600" y2="560" />
+    <line x1="440" y1="360" x2="440" y2="560" /><line x1="480" y1="380" x2="480" y2="580" />
+    <line x1="520" y1="400" x2="520" y2="600" /><line x1="560" y1="420" x2="560" y2="620" />
+  </g>
+
+  <!-- Player Holding Paddle & Neon Ball on Wet Blue/Dark Court -->
+  <g transform="translate(140, 480)">
+    <!-- Arm with black wristband holding pickleball paddle -->
+    <path d="M-50 -180 L-10 -70 L35 -85 L5 -190 Z" fill="#fed7aa" />
+    <!-- Wristband -->
+    <rect x="-18" y="-95" width="45" height="28" rx="4" fill="#0f172a" />
+    <!-- Hand -->
+    <ellipse cx="5" cy="-45" rx="20" ry="16" fill="#fed7aa" />
+
+    <!-- Pickleball Paddle -->
+    <g transform="translate(15, 20) rotate(-15)">
+      <!-- Handle -->
+      <rect x="-8" y="-70" width="16" height="60" rx="3" fill="#334155" stroke="#f8fafc" stroke-width="1.5" />
+      <!-- Paddle Face -->
+      <rect x="-65" y="-10" width="130" height="150" rx="30" fill="#090d16" stroke="#38bdf8" stroke-width="3" />
+      <ellipse cx="0" cy="65" rx="55" ry="65" fill="#020617" />
+    </g>
+
+    <!-- Athletic Shoe in background -->
+    <polygon points="-80,20 -10,35 -5,75 -90,75" fill="#f8fafc" stroke="#334155" stroke-width="2" />
+  </g>
+
+  <!-- Bright Neon Yellow Pickleball in Foreground -->
+  <g transform="translate(410, 670)">
+    <circle cx="0" cy="0" r="42" fill="#bef264" stroke="#a3e635" stroke-width="3" />
+    <!-- Holes on pickleball -->
+    <g fill="#4d7c0f">
+      <circle cx="-16" cy="-14" r="5" /><circle cx="10" cy="-18" r="5" /><circle cx="22" cy="-2" r="5" />
+      <circle cx="-2" cy="6" r="6" /><circle cx="-20" cy="14" r="5" /><circle cx="14" cy="22" r="5" />
+    </g>
+  </g>
+
+  <!-- Logo at bottom: Gridlocked -->
+  <g transform="translate(300, 755)">
+    <text x="0" y="0" text-anchor="middle" fill="#ffffff" font-family="'Brush Script MT', cursive, sans-serif" font-size="28">
+      Gridlocked
+    </text>
+  </g>
+</svg>

@@ -1,0 +1,595 @@
+/* ============================================
+   Artist Detail Page - Cyber Violet Obsidian Glow
+   ============================================ */
+
+.artist-page-root {
+  width: 100%;
+  min-height: 100vh;
+  background: var(--cs-bg-gradient, linear-gradient(180deg, #ffffff 0%, #ffffff 26%, #ffffff 60%, #ffffff 100%));
+  background-image: var(--cs-bg-gradient, linear-gradient(180deg, #ffffff 0%, #ffffff 26%, #ffffff 60%, #ffffff 100%));
+  color: #18181b;
+  position: relative;
+  overflow-x: hidden;
+}
+
+.artist-page-container {
+  width: 100%;
+  max-width: 100%;
+  min-height: 100vh;
+  margin: 0;
+  padding: 32px 20px 96px;
+  color: #18181b;
+  font-family: inherit;
+  box-sizing: border-box;
+}
+
+/* Breadcrumb Navigation */
+.artist-nav-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 28px;
+  flex-wrap: wrap;
+  gap: 16px;
+}
+
+.artist-back-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: rgba(255, 255, 255, 0.92);
+  border: 1px solid rgba(255, 200, 87, 0.2);
+  color: #3f3f46;
+  font-size: 15px;
+  font-weight: 650;
+  cursor: pointer;
+  padding: 8px 18px;
+  border-radius: 999px;
+  backdrop-filter: blur(8px);
+  transition: all 0.2s ease;
+}
+
+.artist-back-btn:hover {
+  color: #b45309;
+  background: #fef3c7;
+  border-color: #ffc857;
+  box-shadow: 0 10px 26px rgba(24, 24, 27, 0.1);
+  transform: translateX(-4px);
+}
+
+.artist-breadcrumbs {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 14px;
+  color: #71717a;
+}
+
+.artist-breadcrumbs a {
+  color: #18181b;
+  font-weight: 600;
+  text-decoration: none;
+  transition: color 0.2s ease;
+}
+
+.artist-breadcrumbs a:hover {
+  color: #b45309;
+}
+
+.crumb-sep {
+  color: #71717a;
+}
+
+.crumb-active {
+  color: #b45309;
+  font-weight: 700;
+}
+
+/* Two-Column Layout */
+.artist-main-layout {
+  display: grid;
+  grid-template-columns: 1fr 420px;
+  gap: 48px;
+  align-items: start;
+}
+
+.artist-left-column {
+  display: flex;
+  flex-direction: column;
+  gap: 32px;
+}
+
+/* Artist Hero Block */
+.artist-hero-card {
+  display: flex;
+  align-items: center;
+  gap: 36px;
+  background: linear-gradient(160deg, #ffffff 0%, #ffffff 52%, #ffffff 100%);
+  border: 1.5px solid rgba(255, 200, 87, 0.2);
+  border-radius: 26px;
+  padding: 36px;
+  box-shadow: 0 8px 32px rgba(24, 24, 27, 0.1);
+  backdrop-filter: blur(12px);
+}
+
+.artist-portrait-box {
+  width: 220px;
+  height: 220px;
+  flex-shrink: 0;
+  border-radius: 24px;
+  overflow: hidden;
+  background: #ffffff;
+  border: 1.5px solid rgba(255, 200, 87, 0.2);
+  box-shadow: 0 4px 20px rgba(24, 24, 27, 0.1);
+  box-sizing: border-box;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.artist-portrait-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.artist-hero-details {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+}
+
+.artist-genre-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background: #fff8e6;
+  color: #3f3f46;
+  border: 1px solid rgba(255, 200, 87, 0.2);
+  padding: 6px 14px;
+  border-radius: 999px;
+  font-size: 13px;
+  font-weight: 700;
+  width: fit-content;
+  margin-bottom: 12px;
+}
+
+.artist-name-title {
+  margin: 0 0 8px;
+  font-size: clamp(32px, 3.5vw, 44px);
+  font-weight: 850;
+  color: #18181b;
+  letter-spacing: -0.02em;
+}
+
+.artist-stats-meta {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 0 0 16px;
+  font-size: 15px;
+  color: #3f3f46;
+  font-weight: 600;
+}
+
+.meta-sep {
+  color: #71717a;
+}
+
+.artist-rating-star {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  color: #d97706;
+}
+
+.artist-bio-text {
+  margin: 0;
+  font-size: 16px;
+  line-height: 1.65;
+  color: #3f3f46;
+}
+
+/* Section Box */
+.artist-section-box {
+  background: linear-gradient(160deg, #ffffff 0%, #ffffff 52%, #ffffff 100%);
+  border: 1.5px solid rgba(255, 200, 87, 0.2);
+  border-radius: 24px;
+  padding: 32px;
+  box-shadow: 0 8px 32px rgba(24, 24, 27, 0.1);
+  backdrop-filter: blur(12px);
+}
+
+.artist-section-heading {
+  margin: 0 0 20px;
+  font-size: 24px;
+  font-weight: 750;
+  color: #18181b;
+}
+
+.artist-highlights-grid {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.artist-highlight-item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-size: 16px;
+  color: #27272a;
+  font-weight: 550;
+}
+
+.artist-highlight-item svg {
+  color: #b45309;
+  font-size: 20px;
+  flex-shrink: 0;
+}
+
+/* Event Spotlight */
+.artist-event-spotlight {
+  border-left: 4px solid rgba(255, 200, 87, 0.2);
+}
+
+.spotlight-header-tag {
+  font-size: 12px;
+  font-weight: 750;
+  letter-spacing: 0.06em;
+  color: #b45309;
+  text-transform: uppercase;
+  margin-bottom: 8px;
+}
+
+.spotlight-event-title {
+  margin: 0 0 24px;
+  font-size: 26px;
+  font-weight: 800;
+  color: #18181b;
+}
+
+.artist-event-tiles {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 16px;
+  margin-bottom: 24px;
+}
+
+.artist-event-tile {
+  background: rgba(255, 255, 255, 0.88);
+  border: 1.5px solid rgba(255, 200, 87, 0.2);
+  border-radius: 16px;
+  padding: 16px 20px;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.artist-event-tile svg {
+  color: #b45309;
+  font-size: 24px;
+  flex-shrink: 0;
+}
+
+.tile-label {
+  display: block;
+  font-size: 12px;
+  color: #71717a;
+  text-transform: uppercase;
+  font-weight: 650;
+  margin-bottom: 2px;
+}
+
+.tile-value {
+  font-size: 15px;
+  color: #18181b;
+  font-weight: 700;
+}
+
+.spotlight-notes {
+  background: #fff8e6;
+  border-radius: 12px;
+  padding: 16px 20px;
+  border: 1px solid rgba(255, 200, 87, 0.2);
+}
+
+.spotlight-notes p {
+  margin: 0;
+  font-size: 14px;
+  line-height: 1.6;
+  color: #b45309;
+}
+
+/* Right Column: Sticky Booking Card */
+.artist-right-column {
+  position: relative;
+}
+
+.artist-sticky-booking-card {
+  position: sticky;
+  top: 96px;
+  background: linear-gradient(160deg, #ffffff 0%, #ffffff 52%, #ffffff 100%);
+  border: 1.5px solid rgba(255, 200, 87, 0.2);
+  border-radius: 26px;
+  padding: 32px;
+  box-shadow: 0 16px 48px rgba(24, 24, 27, 0.1);
+  backdrop-filter: blur(16px);
+}
+
+.booking-card-header {
+  margin-bottom: 24px;
+  padding-bottom: 20px;
+  border-bottom: 1px solid rgba(255, 200, 87, 0.2);
+}
+
+.booking-card-label {
+  font-size: 12px;
+  text-transform: uppercase;
+  font-weight: 700;
+  color: #b45309;
+  letter-spacing: 0.04em;
+  display: block;
+  margin-bottom: 4px;
+}
+
+.booking-card-artist {
+  margin: 0 0 4px;
+  font-size: 24px;
+  font-weight: 800;
+  color: #18181b;
+}
+
+.booking-card-date {
+  margin: 0;
+  font-size: 14px;
+  color: #b45309;
+  font-weight: 600;
+}
+
+.booking-group-label {
+  display: block;
+  font-size: 14px;
+  font-weight: 700;
+  color: #18181b;
+  margin-bottom: 10px;
+}
+
+.booking-tier-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-bottom: 20px;
+}
+
+.booking-tier-btn {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 14px 16px;
+  border-radius: 14px;
+  border: 1.5px solid rgba(255, 200, 87, 0.2);
+  background: rgba(255, 255, 255, 0.88);
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.booking-tier-btn:hover {
+  border-color: #b45309;
+  background: rgba(255, 200, 87, 0.14);
+}
+
+.booking-tier-btn.is-active {
+  background: rgba(255, 200, 87, 0.18);
+  border-color: #b45309;
+  box-shadow: 0 10px 26px rgba(24, 24, 27, 0.1);
+}
+
+.tier-btn-info {
+  display: flex;
+  flex-direction: column;
+  text-align: left;
+}
+
+.tier-btn-title {
+  font-size: 14px;
+  font-weight: 700;
+  color: #18181b;
+}
+
+.tier-btn-sub {
+  font-size: 12px;
+  color: #71717a;
+}
+
+.tier-btn-price {
+  font-size: 16px;
+  font-weight: 800;
+  color: #b45309;
+}
+
+/* Quantity Stepper */
+.booking-qty-group {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 22px;
+  padding: 14px 18px;
+  background: rgba(255, 255, 255, 0.88);
+  border-radius: 14px;
+  border: 1.5px solid rgba(255, 200, 87, 0.2);
+}
+
+.booking-qty-stepper {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.booking-step-btn {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  border: 1px solid rgba(255, 200, 87, 0.2);
+  background: #fff8e6;
+  color: #18181b;
+  font-size: 17px;
+  font-weight: 700;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.15s ease;
+}
+
+.booking-step-btn:hover:not(:disabled) {
+  background: #ffd479;
+  color: #18181b;
+  border-color: #b45309;
+  box-shadow: 0 10px 26px rgba(24, 24, 27, 0.1);
+}
+
+.booking-step-btn:disabled {
+  opacity: 0.3;
+  cursor: not-allowed;
+}
+
+.booking-qty-number {
+  font-size: 16px;
+  font-weight: 800;
+  min-width: 20px;
+  text-align: center;
+  color: #18181b;
+}
+
+/* Pricing Breakdown */
+.booking-summary-box {
+  margin-bottom: 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  background: rgba(255, 255, 255, 0.88);
+  border: 1px solid rgba(255, 200, 87, 0.2);
+  border-radius: 14px;
+  padding: 16px;
+}
+
+.summary-line {
+  display: flex;
+  justify-content: space-between;
+  font-size: 14px;
+  color: #3f3f46;
+}
+
+.fee-waived {
+  color: #b45309;
+  font-weight: 750;
+}
+
+.summary-hr {
+  height: 1px;
+  background: rgba(255, 200, 87, 0.14);
+  margin: 4px 0;
+}
+
+.total-line {
+  font-size: 17px;
+  color: #18181b;
+  font-weight: 800;
+}
+
+/* Book Now CTA */
+.artist-book-submit-btn {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  padding: 16px 28px;
+  background: #ffc857;
+  color: #18181b;
+  border: none;
+  border-radius: 14px;
+  font-size: 17px;
+  font-weight: 750;
+  cursor: pointer;
+  box-shadow: 0 10px 26px rgba(24, 24, 27, 0.1);
+  transition: all 0.25s cubic-bezier(0.2, 0, 0, 1);
+  margin-bottom: 24px;
+}
+
+.artist-book-submit-btn:hover {
+  background: #ffd479;
+  color: #18181b;
+  transform: translateY(-2px);
+  box-shadow: 0 10px 26px rgba(24, 24, 27, 0.1);
+}
+
+.booking-trust-block {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding-top: 16px;
+  border-top: 1px solid rgba(255, 200, 87, 0.2);
+}
+
+.trust-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 13px;
+  color: #3f3f46;
+  font-weight: 550;
+}
+
+.trust-row svg {
+  color: #b45309;
+  font-size: 17px;
+  flex-shrink: 0;
+}
+
+.artist-loading-state {
+  min-height: 50vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 18px;
+  color: #b45309;
+}
+
+@media (max-width: 1100px) {
+  .artist-main-layout {
+    grid-template-columns: 1fr;
+    gap: 36px;
+  }
+
+  .artist-right-column {
+    order: -1;
+  }
+
+  .artist-sticky-booking-card {
+    position: static;
+  }
+}
+
+@media (max-width: 700px) {
+  .artist-hero-card {
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    padding: 24px;
+  }
+
+  .artist-genre-pill {
+    margin: 0 auto 12px;
+  }
+
+  .artist-stats-meta {
+    justify-content: center;
+  }
+
+  .artist-event-tiles {
+    grid-template-columns: 1fr;
+  }
+}

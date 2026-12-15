@@ -1,0 +1,129 @@
+/* ============================================================
+   ProfileCard.css  –  Profile section styles
+   ============================================================ */
+
+.sp-profile-body {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+
+.sp-avatar {
+  width: 62px;
+  height: 62px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 2.5px solid var(--cs-border-accent, rgba(255, 200, 87, 0.48));
+  flex-shrink: 0;
+}
+
+.sp-avatar-placeholder {
+  width: 62px;
+  height: 62px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, var(--cs-accent, #ffc857), var(--cs-accent-bright, #b45309));
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #18181b;
+  font-size: 1.4rem;
+  font-weight: 700;
+  flex-shrink: 0;
+}
+
+.sp-avatar-upload {
+  cursor: pointer;
+}
+
+.sp-profile-info {
+  flex: 1;
+}
+
+.sp-profile-name {
+  font-family: var(--cs-font-heading, 'Plus Jakarta Sans', sans-serif);
+  font-size: 1rem;
+  font-weight: 700;
+  color: var(--cs-text-primary, #18181b);
+  margin: 0 0 0.15rem;
+}
+
+.sp-profile-email,
+.sp-profile-phone {
+  font-size: 0.8rem;
+  color: var(--cs-text-muted, #71717a);
+  margin: 0;
+  line-height: 1.5;
+}
+
+.sp-profile-status,
+.sp-profile-error {
+  margin: 0.45rem 0 0;
+  font-size: 0.75rem;
+  line-height: 1.4;
+}
+
+.sp-profile-status {
+  color: var(--cs-text-muted, #71717a);
+}
+
+.sp-profile-error {
+  color: #b91c1c;
+}
+
+.sp-profile-edit-input {
+  display: block;
+  width: min(100%, 260px);
+  box-sizing: border-box;
+  border: 1px solid var(--cs-border-strong, rgba(24, 24, 27, 0.25));
+  border-radius: 8px;
+  background: var(--cs-bg-surface, #ffffff);
+  color: var(--cs-text-primary, #18181b);
+  font-family: inherit;
+  line-height: 1.5;
+  padding: 0.15rem 0.45rem;
+  outline: none;
+}
+.sp-profile-edit-input:focus {
+  border-color: var(--cs-accent, #ffc857);
+  box-shadow: 0 0 0 3px var(--cs-accent-soft, rgba(255, 200, 87, 0.14));
+}
+.sp-profile-edit-input.sp-profile-name {
+  margin-bottom: 0.15rem;
+}
+.sp-profile-edit-input.sp-profile-email,
+.sp-profile-edit-input.sp-profile-phone {
+  margin: 0;
+}
+
+.sp-profile-edit-actions {
+  display: flex;
+  gap: 0.5rem;
+}
+
+.sp-edit-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  margin-top: 0.6rem;
+  padding: 0.35rem 0.9rem;
+  border: 1.5px solid var(--cs-accent, #ffc857);
+  border-radius: 20px;
+  background: var(--cs-bg-surface, #ffffff);
+  color: var(--cs-accent-bright, #b45309);
+  font-size: 0.78rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.2s, color 0.2s;
+}
+.sp-edit-btn:hover {
+  background: var(--cs-accent, #ffc857);
+  color: #18181b;
+}
+.sp-cancel-edit-btn {
+  border-color: var(--cs-border-strong, rgba(24, 24, 27, 0.25));
+  color: var(--cs-text-secondary, #3f3f46);
+}
+.sp-cancel-edit-btn:hover {
+  background: var(--cs-bg-elevated, #ffffff);
+  color: var(--cs-text-primary, #18181b);
+}

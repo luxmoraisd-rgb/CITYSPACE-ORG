@@ -1,0 +1,90 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 800" width="100%" height="100%">
+  <defs>
+    <linearGradient id="hallBg" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#fdfbf7" />
+      <stop offset="35%" stop-color="#f5efe6" />
+      <stop offset="45%" stop-color="#1a0f0a" />
+      <stop offset="100%" stop-color="#0a0503" />
+    </linearGradient>
+    <radialGradient id="lampGlow" cx="50%" cy="55%" r="40%">
+      <stop offset="0%" stop-color="#f59e0b" stop-opacity="0.4" />
+      <stop offset="100%" stop-color="#000000" stop-opacity="0" />
+    </radialGradient>
+  </defs>
+
+  <rect width="600" height="800" fill="url(#hallBg)" />
+
+  <!-- Top Brand: SCC GOURMET CINEMA -->
+  <g transform="translate(0, 35)">
+    <!-- Small Camera logo -->
+    <g transform="translate(285, 10)" fill="#f97316">
+      <circle cx="15" cy="15" r="8" />
+      <rect x="25" y="10" width="8" height="10" />
+    </g>
+    <text x="300" y="65" text-anchor="middle" fill="#d97706" font-family="'Times New Roman', Georgia, serif" font-size="28" font-weight="900" letter-spacing="4">
+      SCC
+    </text>
+    <text x="300" y="95" text-anchor="middle" fill="#b45309" font-family="'Times New Roman', Georgia, serif" font-size="24" font-weight="700" letter-spacing="6">
+      GOURMET CINEMA
+    </text>
+  </g>
+
+  <!-- Title: RATATOUILLE -->
+  <g transform="translate(0, 190)">
+    <!-- Tiny Chef hat icon -->
+    <path d="M290 5 C285 0 315 0 310 5 C318 2 322 10 316 16 L284 16 C278 10 282 2 290 5 Z" fill="#1e3a8a" />
+    <text x="300" y="42" text-anchor="middle" fill="#1e3a8a" font-family="'Times New Roman', Georgia, serif" font-size="44" font-weight="900" letter-spacing="3">
+      RATATOUILLE
+    </text>
+  </g>
+
+  <!-- Arch separating top parchment and bottom luxury theater hall -->
+  <path d="M0 270 Q300 240 600 270 L600 800 L0 800 Z" fill="#140a05" />
+  <rect y="270" width="600" height="530" fill="url(#lampGlow)" />
+
+  <!-- Chandelier Illustration -->
+  <g transform="translate(270, 270)" stroke="#f59e0b" stroke-width="2" fill="none">
+    <path d="M30 0 L30 40 M10 40 Q30 55 50 40 M0 30 Q30 65 60 30" />
+    <!-- Lights -->
+    <circle cx="0" cy="25" r="4" fill="#fef3c7" stroke="none" />
+    <circle cx="30" cy="55" r="5" fill="#fef3c7" stroke="none" />
+    <circle cx="60" cy="25" r="4" fill="#fef3c7" stroke="none" />
+  </g>
+
+  <!-- Movie Screen on Stage Left -->
+  <g transform="translate(60, 360)">
+    <rect x="0" y="0" width="160" height="110" rx="4" fill="#ffffff" stroke="#f59e0b" stroke-width="3" />
+    <rect x="5" y="5" width="150" height="100" fill="#38bdf8" fill-opacity="0.5" />
+    <!-- Screen projection beam -->
+    <polygon points="5,5 155,5 300,500 50,500" fill="#ffffff" fill-opacity="0.05" />
+  </g>
+
+  <!-- Persian Carpet on Floor -->
+  <g transform="translate(180, 480)">
+    <polygon points="60,0 240,0 280,140 20,140" fill="#991b1b" stroke="#f59e0b" stroke-width="1.5" />
+    <polygon points="80,10 220,10 250,130 50,130" fill="#7f1d1d" />
+  </g>
+
+  <!-- Luxury Dining Seating Tables with Candles -->
+  <g fill="#451a03" stroke="#f59e0b" stroke-width="1">
+    <!-- Table 1 -->
+    <ellipse cx="440" cy="450" rx="35" ry="18" fill="#78350f" />
+    <circle cx="440" cy="445" r="4" fill="#fef08a" stroke="none" />
+    <!-- Table 2 -->
+    <ellipse cx="480" cy="520" rx="42" ry="22" fill="#78350f" />
+    <circle cx="480" cy="514" r="5" fill="#fef08a" stroke="none" />
+    <!-- Table 3 -->
+    <ellipse cx="380" cy="560" rx="48" ry="24" fill="#78350f" />
+    <circle cx="380" cy="553" r="5" fill="#fef08a" stroke="none" />
+  </g>
+
+  <!-- Audience Silhouette -->
+  <g fill="#0a0503" opacity="0.8">
+    <circle cx="420" cy="435" r="12" />
+    <circle cx="460" cy="438" r="11" />
+    <circle cx="455" cy="505" r="14" />
+    <circle cx="510" cy="510" r="13" />
+    <circle cx="350" cy="545" r="15" />
+    <circle cx="410" cy="550" r="15" />
+  </g>
+</svg>

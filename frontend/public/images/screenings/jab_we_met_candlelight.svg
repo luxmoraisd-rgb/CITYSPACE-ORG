@@ -1,0 +1,90 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 800" width="100%" height="100%">
+  <defs>
+    <linearGradient id="warmBrownBg" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#3d261d" />
+      <stop offset="35%" stop-color="#4a2e23" />
+      <stop offset="70%" stop-color="#2a1810" />
+      <stop offset="100%" stop-color="#190e09" />
+    </linearGradient>
+    <radialGradient id="candleGlow" cx="50%" cy="65%" r="45%">
+      <stop offset="0%" stop-color="#fbbf24" stop-opacity="0.35" />
+      <stop offset="100%" stop-color="#2a1810" stop-opacity="0" />
+    </radialGradient>
+  </defs>
+
+  <rect width="600" height="800" fill="url(#warmBrownBg)" />
+  <rect width="600" height="800" fill="url(#candleGlow)" />
+
+  <!-- Outer Film Border Frame with Sparkles -->
+  <rect x="25" y="25" width="550" height="750" rx="8" fill="none" stroke="#a16207" stroke-width="1.2" stroke-dasharray="10 6" opacity="0.6" />
+  
+  <!-- Corner Sparkles -->
+  <g fill="#fef08a" opacity="0.8">
+    <path d="M45 45 Q55 45 55 35 Q55 45 65 45 Q55 45 55 55 Q55 45 45 45 Z" />
+    <path d="M535 45 Q545 45 545 35 Q545 45 555 45 Q545 45 545 55 Q545 45 535 45 Z" />
+    <path d="M45 745 Q55 745 55 735 Q55 745 65 745 Q55 745 55 755 Q55 745 45 745 Z" />
+    <path d="M535 745 Q545 745 545 735 Q545 745 555 745 Q545 745 545 755 Q545 745 535 745 Z" />
+  </g>
+
+  <!-- Top Camera Logo -->
+  <g transform="translate(285, 45)" fill="#f97316">
+    <circle cx="15" cy="15" r="8" />
+    <rect x="25" y="10" width="8" height="10" />
+  </g>
+
+  <!-- Title: SCC CANDLELIGHT CINEMA -->
+  <text x="300" y="150" text-anchor="middle" fill="#fed7aa" font-family="'Times New Roman', Georgia, serif" font-size="38" font-weight="900" letter-spacing="4">
+    SCC
+  </text>
+  <text x="300" y="195" text-anchor="middle" fill="#ffedd5" font-family="'Times New Roman', Georgia, serif" font-size="28" font-weight="700" letter-spacing="5">
+    CANDLELIGHT CINEMA
+  </text>
+
+  <!-- Candlelit Rooftop Setup in Center -->
+  <g transform="translate(50, 240)">
+    <rect x="0" y="0" width="500" height="390" rx="12" fill="#1f130c" stroke="#78350f" stroke-width="2" />
+    
+    <!-- Rooftop Gazebo Canopy Pillars & String Lights -->
+    <path d="M40 0 L40 180 M250 0 L250 180 M460 0 L460 180" stroke="#78350f" stroke-width="3" />
+    <path d="M40 40 Q145 70 250 40 Q355 70 460 40" stroke="#fef08a" stroke-width="1.5" stroke-dasharray="8 12" fill="none" />
+    
+    <!-- Glowing Screen Playing Movie -->
+    <rect x="150" y="80" width="200" height="115" rx="4" fill="#ffffff" stroke="#fbbf24" stroke-width="2.5" />
+    <rect x="156" y="85" width="188" height="105" fill="#38bdf8" />
+    <!-- Blue/yellow romantic movie screen -->
+    <circle cx="230" cy="135" r="14" fill="#0369a1" />
+    <circle cx="265" cy="138" r="13" fill="#ea580c" />
+
+    <!-- Romantic Candlelit Tables with Guests -->
+    <g fill="#451a03">
+      <!-- Left Table -->
+      <ellipse cx="100" cy="270" rx="45" ry="20" fill="#78350f" stroke="#fbbf24" stroke-width="1" />
+      <circle cx="100" cy="265" r="5" fill="#fef08a" />
+      <!-- Middle Table -->
+      <ellipse cx="250" cy="285" rx="55" ry="24" fill="#78350f" stroke="#fbbf24" stroke-width="1" />
+      <circle cx="250" cy="280" r="6" fill="#fef08a" />
+      <!-- Right Table -->
+      <ellipse cx="400" cy="270" rx="45" ry="20" fill="#78350f" stroke="#fbbf24" stroke-width="1" />
+      <circle cx="400" cy="265" r="5" fill="#fef08a" />
+    </g>
+
+    <!-- Candle flames glow -->
+    <g fill="#f59e0b" opacity="0.6">
+      <circle cx="100" cy="265" r="14" />
+      <circle cx="250" cy="280" r="18" />
+      <circle cx="400" cy="265" r="14" />
+    </g>
+
+    <!-- Sitting audience silhouettes -->
+    <g fill="#0c0704" opacity="0.85">
+      <circle cx="75" cy="255" r="14" /><circle cx="125" cy="255" r="14" />
+      <circle cx="215" cy="268" r="16" /><circle cx="285" cy="268" r="16" />
+      <circle cx="375" cy="255" r="14" /><circle cx="425" cy="255" r="14" />
+    </g>
+  </g>
+
+  <!-- Bottom Title: JAB WE MET -->
+  <text x="300" y="690" text-anchor="middle" fill="#fef08a" font-family="'Times New Roman', Georgia, serif" font-size="28" font-weight="900" letter-spacing="8">
+    JAB WE MET
+  </text>
+</svg>

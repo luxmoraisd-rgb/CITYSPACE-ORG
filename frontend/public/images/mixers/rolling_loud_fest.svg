@@ -1,0 +1,67 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 800" width="100%" height="100%">
+  <defs>
+    <linearGradient id="festivalDark" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#18181b" />
+      <stop offset="45%" stop-color="#09090b" />
+      <stop offset="100%" stop-color="#000000" />
+    </linearGradient>
+  </defs>
+
+  <rect width="600" height="800" fill="url(#festivalDark)" />
+
+  <!-- Top Rolling Loud Cursive Brand Logo -->
+  <g transform="translate(300, 110)">
+    <text x="0" y="0" text-anchor="middle" fill="#ffffff" font-family="'Brush Script MT', 'Segoe Script', cursive, sans-serif" font-size="52" font-weight="900" font-style="italic" letter-spacing="1">
+      Rolling Loud
+    </text>
+    <text x="0" y="30" text-anchor="middle" fill="#94a3b8" font-family="sans-serif" font-size="12" font-weight="900" letter-spacing="4">
+      INDIA
+    </text>
+  </g>
+
+  <!-- Giant Headline: THE WORLD'S LARGEST HIP-HOP FESTIVAL IS BACK -->
+  <g transform="translate(300, 220)">
+    <text x="0" y="0" text-anchor="middle" fill="#4ade80" font-family="'Impact', Arial Black, sans-serif" font-size="34" letter-spacing="1.5">
+      THE WORLD'S LARGEST
+    </text>
+    <text x="0" y="44" text-anchor="middle" fill="#4ade80" font-family="'Impact', Arial Black, sans-serif" font-size="34" letter-spacing="1.5">
+      HIP-HOP FESTIVAL IS BACK
+    </text>
+  </g>
+
+  <!-- Massive Festival Stage with Crowd & Laser Beams -->
+  <g transform="translate(40, 320)">
+    <!-- Stage structure frame -->
+    <rect x="20" y="90" width="480" height="230" rx="8" fill="#18181b" stroke="#334155" stroke-width="1.5" />
+    
+    <!-- Giant LED stage screens on festival stage -->
+    <rect x="70" y="120" width="380" height="150" fill="#facc15" fill-opacity="0.2" />
+    <polygon points="120,130 400,130 440,260 80,260" fill="#f59e0b" fill-opacity="0.4" />
+    <rect x="210" y="160" width="100" height="60" fill="#ffffff" fill-opacity="0.8" />
+
+    <!-- Lasers & Beams shooting up into night sky -->
+    <line x1="260" y1="120" x2="60" y2="0" stroke="#4ade80" stroke-width="3" opacity="0.8" />
+    <line x1="260" y1="120" x2="160" y2="0" stroke="#38bdf8" stroke-width="3" opacity="0.8" />
+    <line x1="260" y1="120" x2="360" y2="0" stroke="#f43f5e" stroke-width="3" opacity="0.8" />
+    <line x1="260" y1="120" x2="460" y2="0" stroke="#a855f7" stroke-width="3" opacity="0.8" />
+
+    <!-- Fireworks Bursts -->
+    <circle cx="100" cy="50" r="4" fill="#fef08a" /><circle cx="420" cy="40" r="4" fill="#fef08a" />
+    <circle cx="260" cy="20" r="5" fill="#f87171" />
+
+    <!-- Massive Crowd Sea of People / Confetti -->
+    <g fill="#475569" opacity="0.7">
+      <ellipse cx="260" cy="290" rx="240" ry="40" />
+      <!-- Hands in the air -->
+      <path d="M100 280 L95 250 M140 285 L145 245 M220 280 L220 240 M300 280 L305 240 M380 285 L375 245 M430 280 L435 250" stroke="#94a3b8" stroke-width="2.5" stroke-linecap="round" />
+    </g>
+  </g>
+
+  <!-- Bottom Brand Partners Row -->
+  <g transform="translate(60, 720)" fill="#64748b" font-family="sans-serif" font-size="10" font-weight="800">
+    <text x="50" y="20">BREEZER</text>
+    <text x="170" y="20">SHEIN</text>
+    <text x="280" y="20">LIVE NATION</text>
+    <text x="420" y="20">BOOKMYSHOW</text>
+  </g>
+</svg>

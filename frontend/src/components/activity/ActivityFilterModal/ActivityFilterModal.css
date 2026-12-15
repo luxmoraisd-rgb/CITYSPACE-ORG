@@ -1,0 +1,290 @@
+/* ============================================================
+   ActivityFilterModal.css  –  Dropdown / Modal for "Filters"
+   ============================================================ */
+
+@keyframes afm-backdrop-blink {
+  0% {
+    opacity: 0;
+    backdrop-filter: blur(0px);
+  }
+  30% {
+    opacity: 0.95;
+    background: rgba(24, 24, 27, 0.55);
+  }
+  60% {
+    opacity: 0.45;
+    background: rgba(255, 200, 87, 0.35);
+  }
+  100% {
+    opacity: 1;
+    background: rgba(24, 24, 27, 0.42);
+    backdrop-filter: blur(3px);
+  }
+}
+
+.afm-backdrop {
+  position: fixed;
+  inset: 0;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  width: 100vw;
+  height: 100vh;
+  height: 100dvh;
+  background: rgba(24, 24, 27, 0.55);
+  backdrop-filter: blur(4px);
+  -webkit-backdrop-filter: blur(4px);
+  z-index: 99999;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+  box-sizing: border-box;
+  animation: csFadeIn 0.2s ease both;
+}
+
+.afm-modal {
+  background: #ffffff;
+  width: min(580px, 100%);
+  max-height: min(88vh, 680px);
+  max-height: min(88dvh, 680px);
+  border-radius: 20px;
+  border: 1.5px solid rgba(255, 200, 87, 0.22);
+  box-shadow: 0 24px 60px rgba(24, 24, 27, 0.22);
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  animation: csModalScaleIn 0.24s cubic-bezier(0.16, 1, 0.3, 1) both;
+  box-sizing: border-box;
+}
+
+@keyframes afm-scaleUp {
+  from {
+    opacity: 0;
+    transform: scale(0.95) translateY(12px);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+  }
+}
+
+.afm-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 18px 22px;
+  border-bottom: 1px solid rgba(24, 24, 27, 0.14);
+  background: #ffffff;
+}
+
+.afm-title-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.afm-title {
+  margin: 0;
+  font-size: 1.15rem;
+  font-weight: 700;
+  color: #18181b;
+}
+
+.afm-active-count-badge {
+  background: rgba(255, 200, 87, 0.14);
+  color: #b45309;
+  border: 1px solid rgba(255, 200, 87, 0.4);
+  font-size: 0.75rem;
+  font-weight: 700;
+  padding: 2px 8px;
+  border-radius: 999px;
+}
+
+.afm-close-btn {
+  background: #ffffff;
+  border: none;
+  font-size: 1.25rem;
+  color: #3f3f46;
+  cursor: pointer;
+  padding: 6px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  transition: all 0.15s ease;
+}
+
+.afm-close-btn:hover {
+  background: #ffffff;
+  color: #b45309;
+}
+
+.afm-body {
+  padding: 20px 22px;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 22px;
+  flex: 1;
+}
+
+.afm-group-title {
+  font-size: 0.9rem;
+  font-weight: 700;
+  color: #18181b;
+  margin: 0 0 10px;
+  letter-spacing: -0.01em;
+}
+
+.afm-options-grid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.afm-option-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 8px 14px;
+  border-radius: 20px;
+  border: 1px solid rgba(24, 24, 27, 0.14);
+  background: #ffffff;
+  color: #3f3f46;
+  font-size: 0.84rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.18s ease;
+  user-select: none;
+  font-family: inherit;
+}
+
+.afm-option-chip:hover {
+  border-color: rgba(24, 24, 27, 0.2);
+  background: #ffffff;
+  color: #18181b;
+}
+
+.afm-option-chip.is-active {
+  border-color: #ffc857;
+  background: rgba(255, 200, 87, 0.14);
+  color: #b45309;
+  font-weight: 600;
+  box-shadow: 0 1px 3px rgba(255, 200, 87, 0.15);
+}
+
+.afm-chip-check {
+  font-size: 0.88rem;
+  color: #b45309;
+  stroke-width: 3;
+}
+
+.afm-footer {
+  padding: 16px 22px;
+  border-top: 1px solid rgba(24, 24, 27, 0.14);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background: #ffffff;
+}
+
+.afm-reset-btn {
+  background: none;
+  border: none;
+  color: #71717a;
+  font-size: 0.88rem;
+  font-weight: 600;
+  cursor: pointer;
+  padding: 8px 14px;
+  border-radius: 8px;
+  transition: all 0.15s;
+}
+
+.afm-reset-btn:hover {
+  color: #be123c;
+  background: rgba(244, 63, 94, 0.14);
+}
+
+.afm-apply-btn {
+  background: #ffc857;
+  border: none;
+  color: #18181b;
+  font-size: 0.92rem;
+  font-weight: 600;
+  padding: 10px 22px;
+  border-radius: 10px;
+  cursor: pointer;
+  transition: all 0.15s ease;
+  box-shadow: 0 2px 8px rgba(255, 200, 87, 0.25);
+}
+
+.afm-apply-btn:hover {
+  background: #ffc857;
+  transform: translateY(-1px);
+  box-shadow: 0 4px 12px rgba(255, 200, 87, 0.35);
+}
+
+/* ── Mobile Sheet Responsiveness ────────────────────────────── */
+@media (max-width: 640px) {
+  .afm-backdrop {
+    padding: 0;
+    align-items: flex-end;
+  }
+
+  .afm-modal {
+    width: 100%;
+    max-width: 100%;
+    max-height: 85vh;
+    max-height: 85dvh;
+    border-radius: 24px 24px 0 0;
+    border-bottom: none;
+    animation: afmSlideUpMobile 0.26s cubic-bezier(0.16, 1, 0.3, 1) both;
+  }
+
+  .afm-header {
+    padding: 16px 20px;
+  }
+
+  .afm-body {
+    padding: 16px 18px;
+    gap: 18px;
+  }
+
+  .afm-footer {
+    padding: 14px 18px;
+    padding-bottom: calc(14px + env(safe-area-inset-bottom, 0px));
+  }
+
+  .afm-option-chip {
+    padding: 8px 12px;
+    font-size: 0.82rem;
+  }
+}
+
+@keyframes afmSlideUpMobile {
+  from {
+    opacity: 0;
+    transform: translateY(100%);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* --- CitySpace Unified Typography & Motion --- */
+.ap-page-title,
+.ea-section-title,
+.aa-title,
+.ac-title,
+.acp-banner-title,
+.adp-title,
+.adp-sec-title,
+.abp-title,
+.ac-success-title,
+.afm-title,
+.ea-cat-name {
+  font-family: var(--cs-font-heading, 'Plus Jakarta Sans', sans-serif);
+}

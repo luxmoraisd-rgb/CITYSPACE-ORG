@@ -1,0 +1,87 @@
+/* ============================================================
+   ActivityPage.css  –  Page wrapper & header
+   ============================================================ */
+
+.ap-wrapper {
+  min-height: 100vh;
+  background: var(--cs-bg-gradient, linear-gradient(180deg, #ffffff 0%, #ffffff 26%, #ffffff 60%, #ffffff 100%));
+  font-family: var(--cs-font-body, 'Inter', sans-serif);
+  padding-bottom: 2.5rem;
+}
+
+.ap-wrapper .common-hero-root .featured-banner {
+  height: calc(100vh - 68px);
+  height: calc(100svh - 68px);
+  min-height: 500px;
+  animation: none !important;
+}
+
+.ap-wrapper .common-hero-root img.featured-banner-media,
+.ap-wrapper .common-hero-root .featured-banner-media {
+  animation: none !important;
+  transform: none !important;
+  transition: none !important;
+  will-change: auto;
+}
+
+.ap-wrapper .common-hero-root .featured-banner-overlay {
+  display: none;
+}
+
+/* ── Page header above Explore Activities ─────────────────── */
+.ap-page-header {
+  background: transparent;
+  padding: 1.5rem 1.25rem 1.25rem;
+  color: var(--cs-text-primary, #18181b);
+  border-bottom: 1px solid rgba(24, 24, 27, 0.14);
+}
+
+.ap-page-title {
+  font-size: 1.6rem;
+  font-weight: 800;
+  color: var(--cs-text-primary, #18181b);
+  margin: 0 0 0.25rem;
+  line-height: 1.2;
+  text-shadow: none;
+}
+
+.ap-page-subtitle {
+  font-size: 0.85rem;
+  color: var(--cs-text-secondary, #3f3f46);
+  margin: 0;
+  text-shadow: none;
+}
+
+/* ── Content area ─────────────────────────────────────────── */
+.ap-content {
+  background: transparent;
+  border-radius: 20px 20px 0 0;
+  position: relative;
+  z-index: 3;
+  padding-top: 0.25rem;
+}
+
+/* ── Divider between sections ─────────────────────────────── */
+.ap-divider {
+  height: 8px;
+  background: transparent;
+  margin: 0.5rem 0;
+}
+
+/* --- CitySpace Unified Typography & Motion --- */
+.ap-page-title,
+.ea-section-title,
+.aa-title,
+.ac-title,
+.acp-banner-title,
+.adp-title,
+.adp-sec-title,
+.abp-title,
+.ac-success-title,
+.afm-title,
+.ea-cat-name {
+  font-family: var(--cs-font-heading, 'Plus Jakarta Sans', sans-serif);
+}
+.ap-wrapper {
+  animation: none;
+}

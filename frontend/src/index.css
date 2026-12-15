@@ -1,0 +1,663 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap');
+
+:root {
+  /* CitySpace Unified Pure White & Logo Amber (#FFC857) Design Tokens */
+  --cs-bg-gradient: #ffffff;
+  --cs-card-gradient: #ffffff;
+  --cs-bg-base: #ffffff;
+  --cs-bg-surface: #ffffff;
+  --cs-bg-elevated: #ffffff;
+  --cs-bg-muted: #f4f4f5;
+  --cs-bg-glass: rgba(255, 255, 255, 0.94);
+  --cs-border: rgba(24, 24, 27, 0.14);
+  --cs-border-strong: rgba(24, 24, 27, 0.25);
+  --cs-border-accent: rgba(255, 200, 87, 0.48);
+
+  --cs-text-primary: #18181b;
+  --cs-text-secondary: #3f3f46;
+  --cs-text-muted: #71717a;
+
+  --cs-accent: #ffc857;
+  --cs-accent-hover: #e5a935;
+  --cs-accent-bright: #b45309;
+  --cs-accent-soft: rgba(255, 200, 87, 0.14);
+  --cs-accent-glow: 0 8px 24px rgba(255, 200, 87, 0.22);
+
+  --cs-shadow-sm: 0 4px 14px rgba(24, 24, 27, 0.08);
+  --cs-shadow-md: 0 12px 30px rgba(24, 24, 27, 0.12);
+  --cs-shadow-lg: 0 22px 50px rgba(24, 24, 27, 0.16);
+  --cs-ease: cubic-bezier(0.16, 1, 0.3, 1);
+
+  /* Unified Typography */
+  --cs-font-body: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  --cs-font-heading: 'Plus Jakarta Sans', 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+  --cs-font-mono: ui-monospace, 'SFMono-Regular', Menlo, Consolas, monospace;
+
+  /* Compatibility Tokens */
+  --activity-page-background: #ffffff;
+  --text: var(--cs-text-secondary);
+  --text-h: var(--cs-text-primary);
+  --bg: var(--cs-bg-base);
+  --border: var(--cs-border);
+  --code-bg: var(--cs-bg-elevated);
+  --accent: var(--cs-accent);
+  --accent-bg: var(--cs-accent-soft);
+  --accent-border: var(--cs-border-accent);
+  --social-bg: var(--cs-bg-elevated);
+  --shadow: var(--cs-shadow-md);
+  --sans: var(--cs-font-body);
+  --heading: var(--cs-font-heading);
+  --mono: var(--cs-font-mono);
+
+  font-family: var(--cs-font-body);
+  font-size: 16px;
+  line-height: 1.5;
+  color-scheme: light;
+  color: var(--cs-text-primary);
+  background: var(--cs-bg-gradient);
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* Shared CitySpace Executive Animations */
+@keyframes csPageFadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes csModalScaleIn {
+  from {
+    opacity: 0;
+    transform: scale(0.97) translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+  }
+}
+
+@keyframes csFadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes csCardFadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes venueSheenSweep {
+  0% {
+    left: -130%;
+    opacity: 0;
+  }
+  20% {
+    opacity: 1;
+  }
+  40% {
+    left: 200%;
+    opacity: 0;
+  }
+  100% {
+    left: 200%;
+    opacity: 0;
+  }
+}
+
+@keyframes slotDotPulse {
+  0%, 100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.35;
+    transform: scale(0.8);
+  }
+}
+
+html {
+  scroll-behavior: smooth;
+  font-family: var(--cs-font-body);
+  background-color: var(--cs-bg-base);
+  background: var(--cs-bg-gradient);
+  color: var(--cs-text-primary);
+}
+
+html, body {
+  margin: 0;
+  padding: 0;
+  width: 100%;
+  min-height: 100%;
+}
+
+body {
+  overflow-x: clip;
+  -webkit-overflow-scrolling: touch;
+  font-family: var(--cs-font-body);
+  background-color: var(--cs-bg-base);
+  background: var(--cs-bg-gradient);
+  color: var(--cs-text-primary);
+}
+
+#root {
+  width: 100%;
+  margin: 0;
+  text-align: left;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  box-sizing: border-box;
+  overflow-x: clip;
+  overflow-y: visible;
+  background-color: var(--cs-bg-base);
+  background: var(--cs-bg-gradient);
+  color: var(--cs-text-primary);
+  font-family: var(--cs-font-body);
+}
+
+#root > * {
+  flex-shrink: 0;
+}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  font-family: var(--cs-font-heading);
+  letter-spacing: -0.02em;
+}
+
+button,
+input,
+select,
+textarea {
+  font-family: var(--cs-font-body);
+}
+
+p {
+  margin: 0;
+}
+
+code,
+.counter {
+  font-family: var(--cs-font-mono);
+  display: inline-flex;
+  border-radius: 4px;
+  color: var(--cs-text-primary);
+}
+
+code {
+  font-size: 14px;
+  line-height: 1.4;
+  padding: 4px 8px;
+  background: var(--cs-bg-elevated);
+}
+
+.app-container {
+  display: flex;
+  min-height: 100vh;
+  overflow: visible;
+  flex: 1;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+.print-header {
+  display: none;
+}
+
+@media print {
+  @page {
+    margin: 0;
+  }
+  * {
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+  }
+  body, #root, .app-container {
+    height: auto !important;
+    min-height: auto !important;
+    overflow: visible !important;
+    display: block !important;
+  }
+  .print-header {
+    display: block !important;
+    font-size: 32px;
+    font-weight: 800;
+    text-align: center;
+    color: #27272a;
+    padding-top: 15mm;
+    margin-bottom: 20px;
+    letter-spacing: -0.01em;
+  }
+  .sidebar, .order-topbar {
+    display: none !important;
+  }
+  .hide-on-print {
+    display: none !important;
+  }
+  .order-page {
+    height: auto !important;
+    overflow: visible !important;
+    background: #fff !important;
+    display: block !important;
+    padding: 0 10mm 10mm 10mm !important;
+  }
+  .order-card {
+    break-inside: avoid !important;
+    box-shadow: none !important;
+    border: 1px solid #ddd !important;
+  }
+}
+
+/* ============================================================
+   🌟 UNIVERSAL DISTRICT VENUE CARD STYLES (Used across all categories)
+   ============================================================ */
+.district-venue-card {
+  position: relative;
+  background: linear-gradient(155deg, #ffffff 0%, #ffffff 52%, #ffffff 100%);
+  border: 1.5px solid rgba(255, 200, 87, 0.12);
+  border-radius: 20px;
+  overflow: hidden;
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  box-shadow: 0 4px 18px rgba(24, 24, 27, 0.1);
+  animation: csCardFadeInUp 0.45s cubic-bezier(0.16, 1, 0.3, 1) both;
+  transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1),
+    box-shadow 0.35s ease,
+    border-color 0.35s ease;
+  box-sizing: border-box;
+  will-change: transform, box-shadow;
+  min-height: 380px;
+  text-align: left;
+}
+
+.district-venue-card:hover {
+  transform: translateY(-6px);
+  border-color: #ffc857;
+  box-shadow: 0 20px 42px rgba(24, 24, 27, 0.18), 0 0 16px rgba(255, 200, 87, 0.22);
+}
+
+.district-venue-card.is-closed {
+  border-color: rgba(239, 68, 68, 0.22);
+}
+
+/* Card Image Wrap with sheen */
+.district-venue-card .district-venue-img-wrap {
+  width: 100%;
+  height: 195px;
+  position: relative;
+  background: #ffffff;
+  overflow: hidden;
+}
+
+.district-venue-card .district-venue-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+  filter: contrast(1.06) saturate(1.12);
+  transition: transform 0.4s ease, filter 0.3s ease;
+  will-change: transform;
+  display: block;
+}
+
+.district-venue-card:not(.is-closed):hover .district-venue-img {
+  transform: scale(1.04);
+  filter: contrast(1.1) saturate(1.22);
+}
+
+.district-venue-card .district-venue-img-wrap::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: -130%;
+  width: 70%;
+  height: 100%;
+  background: linear-gradient(
+    115deg,
+    transparent 0%,
+    rgba(255, 255, 255, 0.03) 30%,
+    rgba(255, 255, 255, 0.18) 50%,
+    rgba(255, 255, 255, 0.03) 70%,
+    transparent 100%
+  );
+  transform: skewX(-25deg);
+  pointer-events: none;
+  z-index: 3;
+  animation: venueSheenSweep 6s ease-in-out infinite;
+}
+
+/* Badges */
+.district-venue-card .card-top-badges {
+  position: absolute;
+  top: 10px;
+  left: 10px;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 5px;
+  max-width: calc(100% - 56px);
+  z-index: 4;
+  pointer-events: none;
+}
+
+.district-venue-card .card-sport-badge {
+  background: rgba(24, 24, 27, 0.88);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  color: #ffffff;
+  font-size: 11px;
+  font-weight: 700;
+  padding: 4px 9px;
+  border-radius: 20px;
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  letter-spacing: 0.2px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  max-width: 100%;
+}
+
+.district-venue-card .card-custom-badge {
+  color: #ffffff;
+  font-size: 9.5px;
+  font-weight: 800;
+  padding: 3px 8px;
+  border-radius: 6px;
+  letter-spacing: 0.5px;
+  text-transform: uppercase;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.3);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  max-width: 100%;
+}
+
+.district-venue-card .card-slot-banner {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  background: linear-gradient(180deg, transparent 0%, rgba(24, 24, 27, 0.95) 100%);
+  color: #ffc857;
+  font-size: 11px;
+  font-weight: 700;
+  padding: 20px 12px 7px;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  z-index: 2;
+}
+
+.district-venue-card .slot-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: #ffc857;
+  box-shadow: 0 0 8px #ffc857;
+  flex-shrink: 0;
+  animation: slotDotPulse 2s ease-in-out infinite;
+}
+
+.district-venue-card .card-slot-banner.is-closed-banner {
+  background: rgba(15, 23, 42, 0.88);
+  color: #fca5a5;
+  border-color: rgba(239, 68, 68, 0.3);
+}
+
+.district-venue-card .slot-dot.is-closed-dot {
+  background: #ef4444;
+  box-shadow: 0 0 8px #ef4444;
+  animation: none;
+}
+
+/* Card Body */
+.district-venue-card .district-venue-body {
+  padding: 15px 16px 16px;
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+}
+
+.district-venue-card .district-venue-title-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 5px;
+}
+
+.district-venue-card .district-venue-rating-row {
+  display: flex;
+  align-items: center;
+  margin-bottom: 6px;
+}
+
+.district-venue-card .card-top-badges,
+.district-venue-card .district-venue-features {
+  display: none !important;
+}
+
+.district-venue-card .district-venue-title-wrap {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  min-width: 0;
+  flex: 1;
+}
+
+.district-venue-card .district-venue-title {
+  font-size: 16px;
+  font-weight: 700;
+  color: #18181b;
+  margin: 0;
+  line-height: 1.35;
+  height: 22px;
+  min-height: 22px;
+  max-height: 22px;
+  display: -webkit-box;
+  -webkit-line-clamp: 1;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  transition: color 0.2s ease;
+  font-family: var(--cs-font-heading, 'Plus Jakarta Sans', sans-serif);
+}
+
+.district-venue-card:not(.is-closed):hover .district-venue-title {
+  color: #b45309;
+}
+
+.district-venue-card .venue-verified-badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  background: #ffc857;
+  color: #18181b;
+  font-size: 9.5px;
+  font-weight: 800;
+  flex-shrink: 0;
+  margin-top: 1px;
+}
+
+.district-venue-card .district-venue-rating-pill {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  background: #fff8ee;
+  border: 1.2px solid #fed7aa;
+  color: #b45309;
+  font-size: 12.5px;
+  font-weight: 800;
+  padding: 3px 9px;
+  border-radius: 9999px;
+  flex-shrink: 0;
+  white-space: nowrap;
+  line-height: 1;
+  box-shadow: 0 1px 2px rgba(180, 83, 9, 0.08);
+  letter-spacing: 0.2px;
+}
+
+.district-venue-card .district-venue-subtitle {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 12.5px;
+  color: #71717a;
+  margin: 0 0 10px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.district-venue-card .venue-sub-icon {
+  width: 13px;
+  height: 13px;
+  color: #b45309;
+  flex-shrink: 0;
+}
+
+.district-venue-card .district-venue-features {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-bottom: 14px;
+  min-height: 24px;
+}
+
+.district-venue-card .venue-feature-pill {
+  background: #fff8e6;
+  color: #27272a;
+  font-size: 11px;
+  font-weight: 600;
+  padding: 3px 8px;
+  border-radius: 6px;
+  border: 1px solid rgba(255, 200, 87, 0.15);
+  white-space: nowrap;
+  line-height: 1.3;
+}
+
+.district-venue-card:not(.is-closed):hover .venue-feature-pill {
+  border-color: rgba(255, 200, 87, 0.25);
+  color: #18181b;
+}
+
+.district-venue-card .district-venue-footer {
+  margin-top: auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding-top: 12px;
+  border-top: 1px solid rgba(255, 200, 87, 0.12);
+}
+
+.district-venue-card .district-venue-price-wrap {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  flex-shrink: 0;
+  white-space: nowrap;
+}
+
+.district-venue-card .price-sub-label {
+  font-size: 9.5px;
+  font-weight: 800;
+  text-transform: uppercase;
+  color: #71717a;
+  letter-spacing: 0.3px;
+  line-height: 1.2;
+  white-space: nowrap;
+}
+
+.district-venue-card .district-venue-price {
+  font-size: 16px;
+  font-weight: 800;
+  color: #b45309;
+  line-height: 1.25;
+  white-space: nowrap;
+  font-family: var(--cs-font-heading, 'Plus Jakarta Sans', sans-serif);
+}
+
+.district-venue-card .card-book-now-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  background: #ffc857;
+  color: #18181b;
+  border: none;
+  font-size: 12.5px;
+  font-weight: 700;
+  padding: 7px 14px;
+  border-radius: 10px;
+  cursor: pointer;
+  transition: all 0.18s ease;
+  line-height: 1;
+  font-family: var(--cs-font-heading, 'Plus Jakarta Sans', sans-serif);
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+.district-venue-card:not(.is-closed):hover .card-book-now-btn {
+  background: #e5a935;
+  color: #18181b;
+  transform: translateX(1px);
+  box-shadow: 0 4px 10px rgba(255, 200, 87, 0.25);
+}
+
+.district-venue-card .book-btn-arrow {
+  transition: transform 0.18s ease;
+}
+
+.district-venue-card:hover .book-btn-arrow {
+  transform: translateX(2px);
+}
+
+.district-venue-card .card-closed-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  background: rgba(239, 68, 68, 0.1);
+  border: 1px solid rgba(239, 68, 68, 0.25);
+  color: #dc2626;
+  font-size: 11px;
+  font-weight: 700;
+  padding: 6px 12px;
+  border-radius: 8px;
+  white-space: nowrap;
+  flex-shrink: 0;
+}

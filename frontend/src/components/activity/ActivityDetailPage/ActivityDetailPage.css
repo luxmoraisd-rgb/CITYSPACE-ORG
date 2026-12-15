@@ -1,0 +1,1212 @@
+/* ============================================================
+   ActivityDetailPage.css  –  Complete Event/Activity Detail Page UI
+   ============================================================ */
+
+.adp-page {
+  min-height: 100vh;
+  background-color: var(--activity-page-background);
+  font-family: var(--cs-font-body, 'Inter', sans-serif);
+  color: #18181b;
+  padding: 1.5rem 2rem 4rem;
+  box-sizing: border-box;
+}
+
+/* ── Top Header: Back Link + Breadcrumb ───────────────────── */
+.adp-top-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 1.5rem;
+  max-width: 1240px;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.adp-back-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  background: transparent;
+  border: none;
+  color: #b45309;
+  font-size: 0.95rem;
+  font-weight: 600;
+  cursor: pointer;
+  padding: 0;
+  transition: opacity 0.2s, transform 0.15s;
+}
+
+.adp-back-link:hover {
+  opacity: 0.85;
+  transform: translateX(-3px);
+}
+
+.adp-back-icon {
+  font-size: 1.1rem;
+}
+
+.adp-breadcrumb {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 0.85rem;
+  color: #3f3f46;
+}
+
+.adp-breadcrumb a {
+  color: #3f3f46;
+  text-decoration: none;
+  transition: color 0.2s;
+}
+
+.adp-breadcrumb a:hover {
+  color: #b45309;
+}
+
+.adp-bc-sep {
+  color: #b45309;
+}
+
+.adp-bc-current {
+  color: #b45309;
+  font-weight: 700;
+  max-width: 250px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* ── Main Two-Column Layout ───────────────────────────────── */
+.adp-main-layout {
+  display: grid;
+  grid-template-columns: 1fr 370px;
+  gap: 2.25rem;
+  max-width: 1240px;
+  margin-left: auto;
+  margin-right: auto;
+  align-items: flex-start;
+}
+
+/* ══════════════════════════════════════════════════════════════
+   LEFT COLUMN
+   ══════════════════════════════════════════════════════════════ */
+.adp-left-content {
+  display: flex;
+  flex-direction: column;
+}
+
+/* ── Hero Image Banner (Image 1) ──────────────────────────── */
+.adp-hero-banner {
+  position: relative;
+  width: 100%;
+  height: 420px;
+  border-radius: 20px;
+  overflow: hidden;
+  background-color: #18181b;
+  box-shadow: 0 4px 20px rgba(24, 24, 27, 0.09);
+}
+
+.adp-banner-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+/* Overlay Badges */
+.adp-banner-badges {
+  position: absolute;
+  top: 1.25rem;
+  left: 1.25rem;
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  z-index: 2;
+}
+
+.adp-badge-category {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  background-color: #ffc857;
+  color: #18181b;
+  padding: 0.45rem 0.9rem;
+  border-radius: 9999px;
+  font-size: 0.82rem;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+}
+
+.adp-badge-icon {
+  font-size: 0.9rem;
+}
+
+.adp-badge-rating {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  background-color: rgba(24, 24, 27, 0.82);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  color: #ffffff;
+  padding: 0.45rem 0.85rem;
+  border-radius: 9999px;
+  font-size: 0.82rem;
+  font-weight: 600;
+}
+
+.adp-star-icon {
+  color: #fbbf24;
+  fill: #fbbf24;
+}
+
+/* ── Main Title Section ───────────────────────────────────── */
+.adp-title-section {
+  margin-top: 1.5rem;
+  margin-bottom: 1.5rem;
+}
+
+.adp-main-title {
+  font-size: 2.15rem;
+  font-weight: 800;
+  color: #18181b;
+  line-height: 1.25;
+  margin: 0 0 0.5rem;
+  letter-spacing: -0.02em;
+}
+
+.adp-verified-row {
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+  color: #b45309;
+  font-size: 0.95rem;
+  font-weight: 600;
+}
+
+.adp-verified-icon {
+  font-size: 1.15rem;
+  color: #b45309;
+}
+
+/* ── 2x2 Quick Info Grid (Image 2) ────────────────────────── */
+.adp-info-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 1rem;
+  margin-bottom: 1.5rem;
+}
+
+.adp-info-card {
+  background: #ffffff;
+  border: 1px solid rgba(24, 24, 27, 0.14);
+  border-radius: 16px;
+  padding: 1.15rem 1.25rem;
+  display: flex;
+  align-items: flex-start;
+  gap: 1rem;
+  box-shadow: 0 2px 8px rgba(24, 24, 27, 0.04);
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.adp-info-card:hover {
+  box-shadow: 0 4px 14px rgba(24, 24, 27, 0.07);
+}
+
+.adp-icon-wrap {
+  width: 44px;
+  height: 44px;
+  border-radius: 12px;
+  background-color: rgba(255, 200, 87, 0.14);
+  color: #b45309;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.3rem;
+  flex-shrink: 0;
+}
+
+.adp-card-body {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+  width: 100%;
+}
+
+.adp-card-label-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+}
+
+.adp-card-label {
+  font-size: 0.72rem;
+  font-weight: 700;
+  color: #71717a;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+}
+
+.adp-directions-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
+  font-size: 0.72rem;
+  font-weight: 600;
+  color: #b45309;
+  background: rgba(255, 200, 87, 0.14);
+  padding: 0.2rem 0.55rem;
+  border-radius: 6px;
+  text-decoration: none;
+  white-space: nowrap;
+  transition: background 0.2s;
+}
+
+.adp-directions-link:hover {
+  background: rgba(255, 200, 87, 0.24);
+}
+
+.adp-direct-map-pill:hover {
+  background: rgba(255, 200, 87, 0.24);
+}
+
+.adp-card-value {
+  font-size: 0.95rem;
+  font-weight: 700;
+  color: #18181b;
+  line-height: 1.35;
+}
+
+.adp-card-subtext {
+  font-size: 0.8rem;
+  color: #71717a;
+  line-height: 1.3;
+}
+
+.adp-change-btn {
+  align-self: flex-start;
+  margin-top: 0.35rem;
+  background: rgba(255, 200, 87, 0.14);
+  color: #b45309;
+  border: none;
+  border-radius: 6px;
+  font-size: 0.76rem;
+  font-weight: 600;
+  padding: 0.25rem 0.65rem;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+
+.adp-change-btn:hover {
+  background: rgba(255, 200, 87, 0.24);
+}
+
+.adp-map-sublink {
+  font-size: 0.78rem;
+  font-weight: 500;
+  color: #b45309;
+  text-decoration: none;
+  margin-top: 0.15rem;
+  transition: opacity 0.2s;
+}
+
+.adp-map-sublink:hover {
+  text-decoration: underline;
+}
+
+/* ── Standard White Section Cards (Images 2, 3, 4) ────────── */
+.adp-section-card {
+  background: #ffffff;
+  border: 1px solid rgba(24, 24, 27, 0.14);
+  border-radius: 16px;
+  padding: 1.75rem;
+  margin-bottom: 1.5rem;
+  box-shadow: 0 2px 8px rgba(24, 24, 27, 0.04);
+}
+
+.adp-section-heading {
+  font-size: 1.25rem;
+  font-weight: 700;
+  color: #18181b;
+  margin: 0 0 1rem;
+}
+
+.adp-about-desc {
+  font-size: 0.95rem;
+  line-height: 1.65;
+  color: #3f3f46;
+  margin: 0;
+}
+
+/* ── What to Expect & Inclusions (Image 3) ─────────────────── */
+.adp-inclusions-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.85rem;
+}
+
+.adp-inclusion-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.75rem;
+  font-size: 0.95rem;
+  color: #3f3f46;
+  line-height: 1.45;
+}
+
+.adp-check-icon {
+  font-size: 1.15rem;
+  color: #b45309;
+  flex-shrink: 0;
+  margin-top: 2px;
+}
+
+/* ── Venue & Directions (Image 3) ─────────────────────────── */
+.adp-venue-title {
+  font-size: 1rem;
+  font-weight: 700;
+  color: #18181b;
+  margin: 0 0 0.45rem;
+}
+
+.adp-venue-desc {
+  font-size: 0.92rem;
+  color: #71717a;
+  line-height: 1.55;
+  margin: 0 0 0.85rem;
+}
+
+.adp-maps-arrow-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  color: #b45309;
+  font-size: 0.9rem;
+  font-weight: 600;
+  text-decoration: none;
+  transition: transform 0.2s;
+}
+
+.adp-maps-arrow-link:hover {
+  transform: translateX(3px);
+  text-decoration: underline;
+}
+
+/* ── Important Guidelines & FAQs (Image 4) ────────────────── */
+.adp-faqs-list {
+  margin: 0;
+  padding-left: 1.25rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  color: #3f3f46;
+  font-size: 0.92rem;
+  line-height: 1.55;
+}
+
+/* ══════════════════════════════════════════════════════════════
+   RIGHT COLUMN: STICKY BOOKING SIDEBAR (Images 1 & 2)
+   ══════════════════════════════════════════════════════════════ */
+.adp-right-sidebar {
+  position: sticky;
+  top: 90px;
+}
+
+.adp-booking-box {
+  background: #ffffff;
+  border: 1px solid rgba(24, 24, 27, 0.14);
+  border-radius: 20px;
+  padding: 1.65rem;
+  box-shadow: 0 10px 25px rgba(24, 24, 27, 0.06);
+  display: flex;
+  flex-direction: column;
+}
+
+@media (min-width: 1025px) and (min-height: 901px) {
+  .adp-booking-box {
+    box-sizing: border-box;
+    max-height: calc(100vh - 110px);
+    overflow-y: auto;
+  }
+}
+
+/* Price Header */
+.adp-price-header {
+  margin-bottom: 1.15rem;
+}
+
+.adp-starting-price-label {
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  color: #71717a;
+  text-transform: uppercase;
+  display: block;
+  margin-bottom: 0.25rem;
+}
+
+.adp-price-val-row {
+  display: flex;
+  align-items: baseline;
+  gap: 0.25rem;
+}
+
+.adp-currency-symbol {
+  font-size: 1.85rem;
+  font-weight: 800;
+  color: #b45309;
+}
+
+.adp-price-number {
+  font-size: 2.2rem;
+  font-weight: 800;
+  color: #b45309;
+  line-height: 1;
+}
+
+.adp-price-unit {
+  font-size: 0.95rem;
+  font-weight: 500;
+  color: #71717a;
+  margin-left: 0.2rem;
+}
+
+.adp-taxes-tag {
+  display: inline-block;
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: #b45309;
+  margin-top: 0.35rem;
+}
+
+/* Date Badge Inside Booking Box */
+.adp-date-badge-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background-color: #ffffff;
+  border: 1px solid rgba(24, 24, 27, 0.14);
+  border-radius: 10px;
+  padding: 0.65rem 0.85rem;
+  margin-bottom: 1.25rem;
+}
+
+.adp-date-badge {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: #3f3f46;
+}
+
+.adp-db-icon {
+  color: #b45309;
+  font-size: 0.95rem;
+}
+
+.adp-db-edit-btn {
+  background: none;
+  border: none;
+  color: #b45309;
+  font-size: 0.78rem;
+  font-weight: 700;
+  cursor: pointer;
+  padding: 0;
+  text-decoration: underline;
+}
+
+/* Choose Ticket Type */
+.adp-ticket-type-sec {
+  margin-bottom: 1.25rem;
+}
+
+.adp-field-label {
+  font-size: 0.88rem;
+  font-weight: 700;
+  color: #18181b;
+  display: block;
+  margin-bottom: 0.65rem;
+}
+
+.adp-ticket-options-row {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(128px, 1fr));
+  gap: 0.65rem;
+}
+
+.adp-ticket-options-row.is-single {
+  grid-template-columns: 1fr;
+}
+
+.adp-ticket-chip {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  padding: 0.75rem 0.85rem;
+  border-radius: 12px;
+  border: 1.5px solid rgba(24, 24, 27, 0.14);
+  background: #ffffff;
+  cursor: pointer;
+  transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+  text-align: left;
+  outline: none;
+}
+
+.adp-ticket-chip:hover {
+  border-color: rgba(24, 24, 27, 0.2);
+}
+
+.adp-ticket-chip:disabled {
+  cursor: not-allowed;
+  opacity: 0.55;
+}
+
+.adp-ticket-chip.is-selected {
+  border-color: #ffc857;
+  background: rgba(255, 200, 87, 0.14);
+}
+
+.adp-chip-name {
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: #18181b;
+  margin-bottom: 0.2rem;
+}
+
+.adp-chip-price {
+  font-size: 0.95rem;
+  font-weight: 800;
+  color: #b45309;
+}
+
+.adp-chip-availability {
+  margin-top: 0.2rem;
+  color: #166534;
+  font-size: 0.72rem;
+  font-weight: 600;
+}
+
+.adp-selected-slot-availability {
+  margin-top: 0.55rem;
+  color: #166534;
+  font-size: 0.75rem;
+  font-weight: 600;
+}
+
+.adp-chip-perks {
+  font-size: 0.72rem;
+  color: #52525b;
+  margin-top: 0.2rem;
+  line-height: 1.3;
+}
+
+/* Number of Tickets Stepper */
+.adp-stepper-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.adp-availability-note {
+  margin-top: 0.35rem;
+  color: #71717a;
+  font-size: 0.75rem;
+  margin-bottom: 1.25rem;
+}
+
+.adp-stepper-label {
+  font-size: 0.88rem;
+  font-weight: 700;
+  color: #18181b;
+}
+
+.adp-stepper-ctrl {
+  display: flex;
+  align-items: center;
+  background-color: #ffffff;
+  border: 1.5px solid rgba(24, 24, 27, 0.14);
+  border-radius: 12px;
+  padding: 0.2rem;
+  gap: 0.5rem;
+}
+
+.adp-step-btn {
+  width: 30px;
+  height: 30px;
+  border-radius: 8px;
+  background: #ffffff;
+  border: 1px solid rgba(24, 24, 27, 0.14);
+  font-size: 1.1rem;
+  font-weight: 700;
+  color: #18181b;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: background 0.2s;
+}
+
+.adp-step-btn:hover:not(:disabled) {
+  background: #ffffff;
+}
+
+.adp-step-btn:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+.adp-step-count {
+  font-size: 0.95rem;
+  font-weight: 700;
+  min-width: 20px;
+  text-align: center;
+  color: #18181b;
+}
+
+/* Price Breakdown */
+.adp-breakdown {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  font-size: 0.85rem;
+  color: #71717a;
+  margin-bottom: 1rem;
+}
+
+.adp-breakdown-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.adp-fee-free-badge {
+  background: rgba(255, 200, 87, 0.14);
+  color: #b45309;
+  font-size: 0.72rem;
+  font-weight: 700;
+  padding: 0.15rem 0.45rem;
+  border-radius: 4px;
+  letter-spacing: 0.05em;
+}
+
+.adp-divider-line {
+  height: 1px;
+  background-color: #ffffff;
+  margin-bottom: 1rem;
+}
+
+/* Total Amount */
+.adp-total-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  margin-bottom: 1.25rem;
+}
+
+.adp-total-label {
+  font-size: 0.95rem;
+  font-weight: 700;
+  color: #18181b;
+}
+
+.adp-total-price {
+  font-size: 1.35rem;
+  font-weight: 800;
+  color: #18181b;
+}
+
+/* Buttons */
+.adp-primary-book-btn {
+  width: 100%;
+  background-color: #ffc857;
+  color: #18181b;
+  border: none;
+  border-radius: 12px;
+  padding: 0.9rem;
+  font-size: 1rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background 0.2s, transform 0.1s;
+  display: flex;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 4px 12px rgba(255, 200, 87, 0.25);
+}
+
+.adp-primary-book-btn:hover {
+  background-color: #ffc857;
+  transform: translateY(-1px);
+}
+
+.adp-primary-book-btn:active {
+  transform: translateY(0);
+}
+
+.adp-express-btn {
+  width: 100%;
+  background-color: rgba(255, 200, 87, 0.14);
+  color: #b45309;
+  border: 1px solid rgba(255, 200, 87, 0.4);
+  border-radius: 12px;
+  padding: 0.75rem;
+  font-size: 0.92rem;
+  font-weight: 700;
+  cursor: pointer;
+  margin-top: 0.65rem;
+  transition: background 0.2s, border-color 0.2s;
+}
+
+.adp-express-btn:hover {
+  background-color: rgba(255, 200, 87, 0.24);
+  border-color: rgba(255, 200, 87, 0.4);
+}
+
+/* Policy Note */
+.adp-policy-row {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.45rem;
+  font-size: 0.78rem;
+  color: #71717a;
+  margin-top: 1.15rem;
+  text-align: center;
+}
+
+.adp-policy-shield-icon {
+  color: #b45309;
+  font-size: 0.9rem;
+}
+
+.adp-policy-link {
+  background: none;
+  border: none;
+  color: #b45309;
+  font-size: 0.78rem;
+  font-weight: 600;
+  cursor: pointer;
+  padding: 0;
+  text-decoration: underline;
+}
+
+/* Trust Badges */
+.adp-trust-badges {
+  margin-top: 1.5rem;
+  padding-top: 1.25rem;
+  border-top: 1px solid rgba(24, 24, 27, 0.14);
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.adp-trust-item {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+  font-size: 0.85rem;
+  color: #3f3f46;
+  font-weight: 500;
+}
+
+.adp-trust-icon {
+  font-size: 1.1rem;
+  color: #b45309;
+}
+
+/* ══════════════════════════════════════════════════════════════
+   MODAL DIALOGS (Date Picker & Cancellation Policy)
+   ══════════════════════════════════════════════════════════════ */
+.adp-modal-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  width: 100vw;
+  height: 100vh;
+  background-color: rgba(24, 24, 27, 0.55);
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+  z-index: 999999;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1.25rem;
+  margin: 0;
+  box-sizing: border-box;
+  overflow-y: auto;
+}
+
+.adp-modal-content {
+  background: #ffffff;
+  border-radius: 20px;
+  width: 100%;
+  max-width: 480px;
+  box-shadow: 0 20px 40px rgba(24, 24, 27, 0.12);
+  overflow: hidden;
+  animation: csModalScaleIn 0.24s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+@keyframes adp-fade-in {
+  from {
+    opacity: 0;
+    transform: scale(0.96) translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+  }
+}
+
+.adp-modal-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 1.25rem 1.5rem;
+  border-bottom: 1px solid rgba(24, 24, 27, 0.14);
+}
+
+.adp-modal-header h3 {
+  margin: 0;
+  font-size: 1.15rem;
+  font-weight: 700;
+  color: #18181b;
+}
+
+.adp-modal-close {
+  background: none;
+  border: none;
+  font-size: 1.25rem;
+  color: #71717a;
+  cursor: pointer;
+  padding: 4px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 6px;
+  transition: background 0.2s;
+}
+
+.adp-modal-close:hover {
+  background-color: #ffffff;
+}
+
+.adp-modal-body {
+  padding: 1.5rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+  max-height: 70vh;
+  overflow-y: auto;
+}
+
+.adp-modal-sec {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.adp-modal-label {
+  font-size: 0.85rem;
+  font-weight: 700;
+  color: #18181b;
+}
+
+.adp-date-chips-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 0.5rem;
+}
+
+.adp-date-chip {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 0.6rem 0.4rem;
+  border: 1.5px solid rgba(24, 24, 27, 0.14);
+  border-radius: 10px;
+  background: #ffffff;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.adp-date-chip:hover {
+  border-color: #ffc857;
+}
+
+.adp-date-chip.is-active {
+  border-color: #ffc857;
+  background-color: rgba(255, 200, 87, 0.14);
+  color: #b45309;
+}
+
+.adp-date-chip.no-slots {
+  opacity: 0.52;
+}
+
+.adp-dc-slots {
+  font-size: 0.65rem;
+  font-weight: 600;
+  color: #059669;
+  margin-top: 2px;
+}
+
+.adp-no-slots-box {
+  padding: 0.85rem 1rem;
+  border-radius: 10px;
+  background: #fafafa;
+  border: 1px dashed rgba(24, 24, 27, 0.16);
+  color: #52525b;
+  font-size: 0.84rem;
+}
+
+.adp-no-slots-dates {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+  margin-top: 0.55rem;
+}
+
+.adp-quick-slot-date-btn {
+  padding: 0.35rem 0.65rem;
+  border-radius: 8px;
+  border: 1px solid #f59e0b;
+  background: rgba(255, 200, 87, 0.14);
+  color: #92400e;
+  font-size: 0.78rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.adp-dc-day {
+  font-size: 0.72rem;
+  font-weight: 600;
+  color: #71717a;
+}
+
+.adp-date-chip.is-active .adp-dc-day {
+  color: #b45309;
+}
+
+.adp-dc-num {
+  font-size: 1rem;
+  font-weight: 800;
+  color: #18181b;
+  margin-top: 2px;
+}
+
+.adp-date-chip.is-active .adp-dc-num {
+  color: #b45309;
+}
+
+.adp-date-input {
+  width: 100%;
+  padding: 0.65rem 0.85rem;
+  border: 1.5px solid rgba(24, 24, 27, 0.14);
+  border-radius: 10px;
+  background: #fff !important;
+  font-size: 0.95rem;
+  color: #18181b;
+  color-scheme: light;
+  outline: none;
+  box-sizing: border-box;
+}
+
+.adp-date-input:focus {
+  border-color: #ffc857;
+}
+
+.adp-time-slots-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 0.65rem;
+}
+
+.adp-time-slot-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.4rem;
+  padding: 0.65rem;
+  border: 1.5px solid rgba(24, 24, 27, 0.14);
+  border-radius: 10px;
+  background: #ffffff;
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: #18181b;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.adp-time-slot-btn:hover {
+  border-color: #ffc857;
+}
+
+.adp-time-slot-btn.is-active {
+  border-color: #ffc857;
+  background-color: rgba(255, 200, 87, 0.14);
+  color: #b45309;
+}
+
+.adp-slot-clock-icon {
+  font-size: 0.9rem;
+}
+
+.adp-modal-footer {
+  padding: 1.15rem 1.5rem;
+  border-top: 1px solid rgba(24, 24, 27, 0.14);
+  background-color: #ffffff;
+}
+
+.adp-modal-done-btn {
+  width: 100%;
+  background-color: #ffc857;
+  color: #18181b;
+  border: none;
+  border-radius: 10px;
+  padding: 0.85rem;
+  font-size: 0.95rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+
+.adp-modal-done-btn:hover:not(:disabled) {
+  background-color: #ffc857;
+}
+
+.adp-modal-done-btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+/* ── Fixed Timing styles for ActivityDetailPage ────────── */
+.adp-fixed-badge-tag {
+  display: inline-block;
+  background: rgba(255, 200, 87, 0.14);
+  color: #b45309;
+  font-size: 0.72rem;
+  font-weight: 700;
+  padding: 3px 9px;
+  border-radius: 6px;
+  margin-top: 4px;
+  width: fit-content;
+  border: 1px solid rgba(255, 200, 87, 0.4);
+}
+
+.adp-fixed-timing-box {
+  background: linear-gradient(135deg, rgba(255, 200, 87, 0.14) 0%, rgba(255, 200, 87, 0.14) 100%);
+  border: 1.5px solid rgba(255, 200, 87, 0.4);
+  border-radius: 12px;
+  padding: 1rem 1.15rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.adp-ftb-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  font-size: 0.75rem;
+  font-weight: 700;
+  color: #b45309;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.adp-ftb-title {
+  font-size: 1.15rem;
+  font-weight: 800;
+  color: #b45309;
+}
+
+.adp-ftb-desc {
+  font-size: 0.82rem;
+  color: #3f3f46;
+  line-height: 1.45;
+  margin: 0;
+}
+
+/* ══════════════════════════════════════════════════════════════
+   RESPONSIVE MEDIA QUERIES
+   ══════════════════════════════════════════════════════════════ */
+@media (max-width: 1024px) {
+  .adp-main-layout {
+    grid-template-columns: 1fr;
+    gap: 2rem;
+  }
+
+  .adp-right-sidebar {
+    position: static;
+    order: -1;
+  }
+}
+
+@media (max-height: 900px) {
+  .adp-right-sidebar {
+    position: static;
+  }
+}
+
+@media (max-width: 640px) {
+  .adp-page {
+    padding: 1rem 1rem 3rem;
+  }
+
+  .adp-hero-banner {
+    height: 260px;
+    border-radius: 14px;
+  }
+
+  .adp-main-title {
+    font-size: 1.5rem;
+  }
+
+  .adp-info-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .adp-section-card {
+    padding: 1.25rem;
+  }
+
+  .adp-date-chips-grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+/* --- CitySpace Unified Typography & Motion --- */
+.ap-page-title,
+.ea-section-title,
+.aa-title,
+.ac-title,
+.acp-banner-title,
+.adp-title,
+.adp-sec-title,
+.abp-title,
+.ac-success-title,
+.afm-title,
+.ea-cat-name {
+  font-family: var(--cs-font-heading, 'Plus Jakarta Sans', sans-serif);
+}
+.adp-page {
+  animation: csPageFadeIn 0.38s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+.adp-bc-current {
+  color: #b45309;
+}
+.adp-back-link {
+  color: #b45309;
+}
+.adp-modal-body p[style],
+.adp-wrapper p[style] {
+  color: #3f3f46 !important;
+}

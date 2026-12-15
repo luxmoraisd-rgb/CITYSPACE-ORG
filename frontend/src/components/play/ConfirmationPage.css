@@ -1,0 +1,823 @@
+/* ===================================================
+   Confirmation Page & Cancel Booking Modal Styles
+   Matching Design Mockup (media_1791454503709_dc34382c.png)
+   =================================================== */
+
+.confirmation-page-main {
+  min-height: 100vh;
+  background: var(--cs-bg-gradient, linear-gradient(180deg, #ffffff 0%, #ffffff 26%, #ffffff 60%, #ffffff 100%));
+  padding: 36px 20px 60px;
+  font-family: var(--cs-font-body, 'Inter', sans-serif);
+  color: #18181b;
+  box-sizing: border-box;
+}
+
+.confirmation-page-container {
+  max-width: 800px;
+  margin: 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.confirmation-card {
+  width: 100%;
+  background: linear-gradient(155deg, #ffffff 0%, #ffffff 52%, #ffffff 100%);
+  border: 1px solid rgba(255, 200, 87, 0.12);
+  border-radius: 28px;
+  box-shadow: 0 10px 40px rgba(0, 0, 0, 0.04);
+  padding: 40px 48px 44px;
+  text-align: center;
+  box-sizing: border-box;
+  position: relative;
+}
+
+/* Badge pill */
+.confirmation-step-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 16px;
+  border-radius: 9999px;
+  background: rgba(255, 200, 87, 0.14);
+  color: #b45309;
+  font-weight: 700;
+  font-size: 12.5px;
+  letter-spacing: 0.2px;
+  margin-bottom: 16px;
+}
+
+.confirmation-step-pill.cancelled {
+  background: rgba(225, 29, 72, 0.09);
+  color: #be123c;
+}
+
+/* Heading & Subtitle */
+.confirmation-title {
+  font-size: clamp(26px, 3.2vw, 32px);
+  font-weight: 800;
+  color: #b45309;
+  margin: 0 0 10px;
+  letter-spacing: -0.4px;
+}
+
+.confirmation-subtitle {
+  max-width: 520px;
+  margin: 0 auto 28px;
+  color: #3f3f46;
+  line-height: 1.5;
+  font-size: 14.5px;
+}
+
+/* Cancelled Alert Banner */
+.confirmation-cancelled-banner {
+  max-width: 680px;
+  margin: 0 auto 24px;
+  padding: 14px 18px;
+  border-radius: 12px;
+  background: rgba(225, 29, 72, 0.09);
+  border: 1px solid rgba(225, 29, 72, 0.28);
+  color: #be123c;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  text-align: left;
+  font-size: 13.5px;
+  line-height: 1.45;
+}
+
+.cancelled-banner-icon {
+  font-size: 20px;
+  flex-shrink: 0;
+}
+
+/* Booking Details Grid */
+.confirmation-details-grid {
+  margin: 0 auto 22px;
+  max-width: 680px;
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 1px;
+  background: #fff8e6;
+  border: 1px solid rgba(255, 200, 87, 0.12);
+  border-radius: 16px;
+  overflow: hidden;
+  text-align: left;
+}
+
+.confirmation-grid-cell {
+  background: #fff8e6;
+  padding: 14px 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.confirmation-cell-label {
+  color: #71717a;
+  font-size: 11px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.confirmation-cell-value {
+  color: #18181b;
+  font-size: 14px;
+  font-weight: 700;
+  line-height: 1.35;
+  word-break: break-word;
+}
+
+/* Notice / Info box */
+.confirmation-info-box {
+  max-width: 680px;
+  margin: 0 auto 28px;
+  padding: 12px 18px;
+  border-radius: 12px;
+  background: rgba(255, 200, 87, 0.14);
+  border: none;
+  color: #b45309;
+  line-height: 1.45;
+  text-align: left;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-size: 13px;
+  font-weight: 500;
+}
+
+.confirmation-info-icon-badge {
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  background: #ffc857;
+  color: #18181b;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 12px;
+  font-weight: 800;
+  font-family: serif;
+  font-style: italic;
+  flex-shrink: 0;
+}
+
+/* Actions Row */
+.confirmation-actions-row {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+/* 1. Cancel Booking Button (Matching exact pale mint/green style in image) */
+.btn-cancel-booking {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  border: 1.5px solid #ffc857;
+  background: rgba(255, 200, 87, 0.14);
+  color: #b45309;
+  padding: 11px 22px;
+  border-radius: 9999px;
+  font-size: 13.5px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.18s ease;
+  line-height: 1;
+}
+
+.btn-cancel-booking:hover {
+  background: rgba(255, 200, 87, 0.24);
+  border-color: #ffc857;
+  transform: translateY(-1px);
+  box-shadow: 0 4px 12px rgba(255, 200, 87, 0.15);
+}
+
+.btn-cancel-booking-icon {
+  color: #b45309;
+  display: flex;
+  align-items: center;
+}
+
+/* 2. Book another experience Button (Matching solid dark green in image) */
+.btn-book-another {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  border: none;
+  background: #ffc857;
+  color: #18181b;
+  padding: 12px 24px;
+  border-radius: 9999px;
+  font-size: 13.5px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.18s ease;
+  line-height: 1;
+  box-shadow: 0 4px 14px rgba(255, 200, 87, 0.2);
+}
+
+.btn-book-another:hover {
+  background: #ffd479;
+  transform: translateY(-1px);
+  box-shadow: 0 6px 18px rgba(255, 200, 87, 0.3);
+}
+
+/* 3. Print confirmation Button (Matching solid dark green in image) */
+.btn-print-confirmation {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  border: none;
+  background: #ffc857;
+  color: #18181b;
+  padding: 12px 24px;
+  border-radius: 9999px;
+  font-size: 13.5px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.18s ease;
+  line-height: 1;
+  box-shadow: 0 4px 14px rgba(255, 200, 87, 0.25);
+}
+
+.btn-print-confirmation:hover {
+  background: #ffd479;
+  transform: translateY(-1px);
+  box-shadow: 0 6px 18px rgba(255, 200, 87, 0.3);
+}
+
+/* ===================================================
+   Cancel Confirmation Modal (Right side of screenshot)
+   =================================================== */
+.cancel-modal-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(24, 24, 27, 0.56);
+  backdrop-filter: blur(4px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 9999;
+  padding: 20px;
+  animation: modalFadeIn 0.2s ease-out;
+}
+
+@keyframes modalFadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+.cancel-modal-card {
+  background: #ffffff;
+  border-radius: 22px;
+  padding: 28px 32px;
+  max-width: 490px;
+  width: 100%;
+  box-shadow: 0 25px 60px rgba(24, 24, 27, 0.09);
+  text-align: left;
+  position: relative;
+  animation: csModalScaleIn 0.24s cubic-bezier(0.16, 1, 0.3, 1) both;
+  box-sizing: border-box;
+}
+
+@keyframes modalSlideUp {
+  from {
+    opacity: 0;
+    transform: translateY(16px) scale(0.98);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.cancel-modal-top-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 16px;
+}
+
+.cancel-modal-trash-icon {
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  background: rgba(225, 29, 72, 0.09);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #ef4444;
+}
+
+.cancel-modal-close-btn {
+  background: transparent;
+  border: none;
+  font-size: 20px;
+  color: #71717a;
+  cursor: pointer;
+  padding: 6px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.15s ease;
+  line-height: 1;
+}
+
+.cancel-modal-close-btn:hover {
+  color: #18181b;
+  background: #ffffff;
+}
+
+.cancel-modal-title {
+  font-size: 23px;
+  font-weight: 800;
+  color: #18181b;
+  margin: 0 0 6px;
+  letter-spacing: -0.3px;
+}
+
+.cancel-modal-question {
+  font-size: 14.5px;
+  font-weight: 600;
+  color: #3f3f46;
+  margin: 0 0 8px;
+}
+
+.cancel-modal-desc {
+  font-size: 13px;
+  color: #71717a;
+  line-height: 1.5;
+  margin: 0 0 20px;
+}
+
+/* Alert Note Box */
+.cancel-modal-alert-box {
+  background: rgba(225, 29, 72, 0.09);
+  border: 1px solid rgba(225, 29, 72, 0.28);
+  border-radius: 12px;
+  padding: 14px 16px;
+  margin-bottom: 24px;
+}
+
+.cancel-modal-alert-header {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: #be123c;
+  font-weight: 700;
+  font-size: 13.5px;
+  margin-bottom: 8px;
+}
+
+.cancel-modal-alert-list {
+  margin: 0;
+  padding-left: 20px;
+  color: #3f3f46;
+  font-size: 13px;
+  line-height: 1.6;
+}
+
+.cancel-modal-alert-list li {
+  margin-bottom: 3px;
+}
+
+.cancel-modal-alert-list li:last-child {
+  margin-bottom: 0;
+}
+
+/* Modal Actions */
+.cancel-modal-actions {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.btn-keep-booking {
+  flex: 1;
+  background: #ffffff;
+  border: 1.5px solid #ffc857;
+  color: #b45309;
+  padding: 11px 20px;
+  border-radius: 9999px;
+  font-size: 13.5px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.18s ease;
+  text-align: center;
+}
+
+.btn-keep-booking:hover {
+  background: rgba(255, 200, 87, 0.14);
+  border-color: #b45309;
+}
+
+.btn-confirm-cancel {
+  flex: 1;
+  background: #ffc857;
+  border: none;
+  color: #18181b;
+  padding: 11px 20px;
+  border-radius: 9999px;
+  font-size: 13.5px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.18s ease;
+  text-align: center;
+  box-shadow: 0 4px 14px rgba(255, 200, 87, 0.25);
+}
+
+.btn-confirm-cancel:hover {
+  background: #ffd479;
+  transform: translateY(-1px);
+  box-shadow: 0 6px 18px rgba(255, 200, 87, 0.35);
+}
+
+/* Print styles */
+@media print {
+  .confirmation-page-main {
+    background: var(--cs-bg-gradient, linear-gradient(180deg, #ffffff 0%, #ffffff 26%, #ffffff 60%, #ffffff 100%));
+    padding: 0;
+  }
+
+  .confirmation-actions-row,
+  .cancel-modal-overlay {
+    display: none !important;
+  }
+
+  .confirmation-card {
+    box-shadow: none;
+    border: none;
+    padding: 20px;
+  }
+}
+
+/* Responsive adjustments */
+@media (max-width: 640px) {
+  .confirmation-card {
+    padding: 30px 20px;
+  }
+
+  .confirmation-details-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .confirmation-actions-row {
+    flex-direction: column;
+    width: 100%;
+  }
+
+  .btn-cancel-booking,
+  .btn-book-another,
+  .btn-print-confirmation {
+    width: 100%;
+    justify-content: center;
+  }
+
+  .cancel-modal-actions {
+    flex-direction: column;
+  }
+
+  .btn-keep-booking,
+  .btn-confirm-cancel {
+    width: 100%;
+  }
+}
+
+/* --- CitySpace Unified Typography & Motion --- */
+.play-hero-main-title,
+.explore-sports-title,
+.section-main-title,
+.play-steps-heading,
+.venue-hero-title,
+.reviews-page-title,
+.sporting-title,
+.ticket-category-name,
+.invoice-event-title,
+.confirmation-title,
+.cancel-modal-title,
+.filter-modal-title,
+.district-venue-title,
+.sporting-event-title,
+.sport-name {
+  font-family: var(--cs-font-heading, 'Plus Jakarta Sans', sans-serif);
+}
+.play-confirmation-page {
+  min-height: 100vh;
+  padding: 1.25rem 1.5rem 4rem;
+  background: #f8f8f7;
+  color: #18181b;
+  font-family: var(--cs-font-body, 'Inter', sans-serif);
+  animation: csPageFadeIn 0.38s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.pc-top-bar,
+.pc-main-card {
+  max-width: 940px;
+  margin-right: auto;
+  margin-left: auto;
+}
+
+.pc-top-bar {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  margin-bottom: 1.5rem;
+}
+
+.pc-breadcrumb {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  color: #3f3f46;
+  font-size: 0.9rem;
+  font-weight: 500;
+}
+
+.pc-bc-link {
+  color: #3f3f46;
+  text-decoration: none;
+}
+
+.pc-bc-link:hover {
+  color: #b45309;
+}
+
+.pc-bc-sep {
+  color: #71717a;
+}
+
+.pc-bc-current {
+  color: #18181b;
+  font-weight: 700;
+}
+
+.pc-main-card {
+  padding: 2.75rem 3rem;
+  border: 1px solid rgba(24, 24, 27, 0.14);
+  border-radius: 28px;
+  background: #fff;
+  box-shadow: 0 10px 40px rgba(24, 24, 27, 0.06);
+}
+
+.pc-header-sec {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  margin-bottom: 2rem;
+  text-align: center;
+}
+
+.pc-success-circle {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 68px;
+  height: 68px;
+  margin-bottom: 1.15rem;
+  border-radius: 50%;
+  background: #ffc857;
+  color: #18181b;
+  box-shadow: 0 8px 24px rgba(255, 200, 87, 0.25);
+}
+
+.pc-check-icon {
+  font-size: 2.2rem;
+  stroke-width: 3;
+}
+
+.pc-success-circle.cancelled {
+  background: #fee2e2;
+  color: #be123c;
+  box-shadow: 0 8px 24px rgba(225, 29, 72, 0.12);
+}
+
+.pc-confirmed-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  margin-bottom: 0.85rem;
+  padding: 4px 14px;
+  border: 1px solid rgba(255, 200, 87, 0.4);
+  border-radius: 999px;
+  background: rgba(255, 200, 87, 0.14);
+  color: #b45309;
+  font-size: 0.78rem;
+  font-weight: 700;
+}
+
+.pc-confirmed-pill.cancelled {
+  background: rgba(225, 29, 72, 0.09);
+  border-color: rgba(225, 29, 72, 0.28);
+  color: #be123c;
+}
+
+.pc-shield-icon {
+  font-size: 0.9rem;
+}
+
+.pc-success-title {
+  margin: 0 0 0.6rem;
+  color: #18181b;
+  font-family: var(--cs-font-heading, 'Plus Jakarta Sans', sans-serif);
+  font-size: 2.1rem;
+  font-weight: 900;
+  letter-spacing: -0.025em;
+  line-height: 1.25;
+}
+
+.pc-success-title.cancelled {
+  color: #be123c;
+}
+
+.pc-success-desc {
+  max-width: 650px;
+  margin: 0;
+  color: #71717a;
+  font-size: 0.96rem;
+  line-height: 1.5;
+}
+
+.pc-details-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  margin-bottom: 1.5rem;
+  overflow: hidden;
+  border: 1px solid rgba(24, 24, 27, 0.14);
+  border-radius: 16px;
+}
+
+.pc-grid-cell {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+  padding: 1rem 1.4rem;
+  border-bottom: 1px solid rgba(24, 24, 27, 0.14);
+}
+
+.pc-grid-cell:nth-child(odd) {
+  border-right: 1px solid rgba(24, 24, 27, 0.14);
+}
+
+.pc-grid-cell:nth-last-child(-n + 2) {
+  border-bottom: 0;
+}
+
+.pc-cell-label {
+  color: #71717a;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+}
+
+.pc-cell-value {
+  color: #18181b;
+  font-size: 0.95rem;
+  font-weight: 700;
+  overflow-wrap: anywhere;
+}
+
+.pc-cell-value.cancelled {
+  color: #ef4444;
+}
+
+.pc-cell-value.total-val {
+  font-size: 1.3rem;
+  font-weight: 900;
+}
+
+.pc-checkin-alert-box {
+  margin-bottom: 1.75rem;
+  padding: 1rem 1.35rem;
+  border: 1px solid rgba(255, 200, 87, 0.4);
+  border-radius: 14px;
+  background: rgba(255, 200, 87, 0.14);
+}
+
+.pc-checkin-text {
+  margin: 0;
+  color: #b45309;
+  font-size: 0.88rem;
+  line-height: 1.5;
+}
+
+.pc-actions-row {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 0.85rem;
+}
+
+.pc-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  min-height: 48px;
+  padding: 0.5rem;
+  border-radius: 12px;
+  font: inherit;
+  font-size: 0.92rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.pc-btn-bookings,
+.pc-btn-explore {
+  border: 0;
+  background: #ffc857;
+  color: #18181b;
+}
+
+.pc-btn-bookings:hover,
+.pc-btn-explore:hover {
+  background: #ffd479;
+  transform: translateY(-1px);
+}
+
+.pc-btn-print {
+  border: 1px solid rgba(24, 24, 27, 0.2);
+  background: #fff;
+  color: #18181b;
+}
+
+.pc-btn-print:hover {
+  transform: translateY(-1px);
+}
+
+.pc-btn-cancel {
+  border: 1px solid rgba(244, 63, 94, 0.35);
+  background: rgba(244, 63, 94, 0.14);
+  color: #be123c;
+}
+
+.pc-btn-cancel:disabled {
+  cursor: not-allowed;
+  opacity: 0.6;
+}
+
+.pc-btn-icon {
+  font-size: 1rem;
+}
+
+@media (max-width: 700px) {
+  .play-confirmation-page {
+    padding: 1rem;
+  }
+
+  .pc-main-card {
+    padding: 2rem 1.25rem;
+    border-radius: 20px;
+  }
+
+  .pc-success-title {
+    font-size: 1.75rem;
+  }
+
+  .pc-details-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .pc-grid-cell:nth-child(odd) {
+    border-right: 0;
+  }
+
+  .pc-grid-cell.shaded-empty {
+    display: none;
+  }
+
+  .pc-actions-row {
+    grid-template-columns: 1fr;
+  }
+
+  .pc-btn {
+    white-space: normal;
+  }
+}
+
+@media print {
+  .play-confirmation-page {
+    padding: 0;
+    background: #fff;
+  }
+
+  .pc-top-bar,
+  .pc-actions-row,
+  .cancel-modal-overlay {
+    display: none !important;
+  }
+
+  .pc-main-card {
+    padding: 0;
+    border: 0;
+    box-shadow: none;
+  }
+}

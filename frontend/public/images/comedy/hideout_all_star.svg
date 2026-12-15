@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 800" width="100%" height="100%">
+  <defs>
+    <radialGradient id="redSpot" cx="50%" cy="40%" r="65%">
+      <stop offset="0%" stop-color="#b91c1c" />
+      <stop offset="40%" stop-color="#991b1b" />
+      <stop offset="80%" stop-color="#450a0a" />
+      <stop offset="100%" stop-color="#1c0404" />
+    </radialGradient>
+  </defs>
+
+  <rect width="600" height="800" fill="url(#redSpot)" />
+
+  <text x="300" y="70" text-anchor="middle" fill="#ffffff" font-family="sans-serif" font-size="12" font-weight="800" letter-spacing="4">
+    STAND UP LINEUP SHOW
+  </text>
+
+  <!-- ALL STAR 3D Title -->
+  <g transform="translate(300, 190)">
+    <text x="0" y="0" text-anchor="middle" fill="#ffffff" stroke="#000000" stroke-width="10" font-family="'Impact', Arial Black, sans-serif" font-size="90" letter-spacing="4">
+      ALL
+    </text>
+    <text x="0" y="80" text-anchor="middle" fill="#facc15" stroke="#000000" stroke-width="12" font-family="'Impact', Arial Black, sans-serif" font-size="100" letter-spacing="4">
+      STAR
+    </text>
+    <text x="0" y="125" text-anchor="middle" fill="#f8fafc" stroke="#000000" stroke-width="6" font-family="'Impact', Arial Black, sans-serif" font-size="32" letter-spacing="2">
+      COMEDY SHOW
+    </text>
+  </g>
+
+  <!-- Lineup Comics headshots frame -->
+  <g transform="translate(300, 490)">
+    <rect x="-240" y="-80" width="480" height="220" rx="20" fill="#ffffff" stroke="#e2e8f0" stroke-width="4" />
+    <!-- 4 comedians silhouettes / sketches -->
+    <circle cx="-160" cy="10" r="45" fill="#fde68a" /><rect x="-185" y="45" width="50" height="65" rx="6" fill="#0284c7" />
+    <circle cx="-55" cy="15" r="48" fill="#fed7aa" /><rect x="-85" y="55" width="60" height="55" rx="6" fill="#dc2626" />
+    <circle cx="55" cy="15" r="45" fill="#fde68a" /><rect x="30" y="50" width="50" height="60" rx="6" fill="#ea580c" />
+    <circle cx="160" cy="10" r="45" fill="#fed7aa" /><rect x="135" y="45" width="50" height="65" rx="6" fill="#15803d" />
+  </g>
+
+  <!-- Green Badge: VIRAL COMICS ONLY -->
+  <g transform="translate(300, 690)">
+    <rect x="-150" y="-30" width="300" height="60" rx="12" fill="#15803d" stroke="#facc15" stroke-width="4" />
+    <text x="0" y="8" text-anchor="middle" fill="#fef08a" font-family="'Impact', Arial Black, sans-serif" font-size="34" letter-spacing="2">
+      VIRAL
+    </text>
+    <text x="0" y="24" text-anchor="middle" fill="#ffffff" font-family="sans-serif" font-size="10" font-weight="900" letter-spacing="1">
+      COMICS ONLY
+    </text>
+  </g>
+</svg>

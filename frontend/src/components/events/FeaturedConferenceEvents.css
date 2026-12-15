@@ -1,0 +1,398 @@
+/* ============================================
+   Featured Conference Events Page - Cyber Violet Glow
+   ============================================ */
+
+.featured-category-page-root {
+  width: 100%;
+  min-height: 100vh;
+  position: relative;
+  overflow-x: hidden;
+}
+
+.featured-conference-page {
+  width: 100%;
+  max-width: 100%;
+  min-height: 100vh;
+  margin: 0;
+  padding: 32px 20px 84px;
+  color: #18181b;
+  font-family: inherit;
+  box-sizing: border-box;
+  position: relative;
+  z-index: 1;
+}
+
+/* Breadcrumb */
+.featured-conference-breadcrumb {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 28px;
+  color: #3f3f46;
+  background: #fff8e6;
+  border: 1px solid rgba(255, 200, 87, 0.2);
+  padding: 8px 18px;
+  border-radius: 999px;
+  backdrop-filter: blur(8px);
+  text-decoration: none;
+  font-size: 15px;
+  font-weight: 650;
+  transition: all 0.2s ease;
+}
+
+.featured-conference-breadcrumb:hover {
+  color: #b45309;
+  background: #fef3c7;
+  border-color: #ffc857;
+  box-shadow: 0 10px 26px rgba(24, 24, 27, 0.1);
+  transform: translateX(-3px);
+}
+
+.featured-conference-section {
+  width: 100%;
+}
+
+.featured-conference-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 24px;
+}
+
+.featured-conference-heading {
+  margin: 0;
+  font-size: 32px;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  color: #18181b;
+  line-height: 1.2;
+}
+
+.featured-conference-track-wrapper {
+  position: relative;
+  width: 100%;
+}
+
+.featured-conference-track {
+  position: relative;
+  display: flex;
+  flex-direction: row;
+  flex-wrap: nowrap;
+  align-items: stretch;
+  gap: 24px;
+  width: 100%;
+  overflow-x: auto;
+  overflow-y: hidden;
+  overscroll-behavior-x: contain;
+  scroll-behavior: smooth;
+  scroll-snap-type: x mandatory;
+  padding: 12px 4px 24px;
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+  box-sizing: border-box;
+}
+
+.featured-conference-track::-webkit-scrollbar {
+  display: none;
+}
+
+.featured-conference-track > .event-card,
+.featured-conference-track > .cyber-event-card {
+  flex: 0 0 310px;
+  min-width: 310px;
+  max-width: 310px;
+  scroll-snap-align: start;
+  box-sizing: border-box;
+}
+
+.featured-conference-message {
+  padding: 40px 0;
+  color: #3f3f46;
+  font-size: 16px;
+}
+
+/* Pagination */
+.featured-conference-pagination {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+  margin-top: 14px;
+}
+
+.featured-conference-arrow {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  border: 1.5px solid rgba(255, 200, 87, 0.2);
+  background: rgba(255, 255, 255, 0.92);
+  color: #b45309;
+  cursor: pointer;
+  font-size: 20px;
+  transition: all 0.2s ease;
+  box-shadow: 0 4px 15px rgba(24, 24, 27, 0.1);
+  backdrop-filter: blur(8px);
+}
+
+.featured-conference-arrow:hover {
+  background: #fef3c7;
+  border-color: #ffc857;
+  color: #b45309;
+  box-shadow: 0 10px 26px rgba(24, 24, 27, 0.1);
+  transform: scale(1.06);
+}
+
+.featured-conference-dots {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+}
+
+.featured-conference-dot {
+  width: 8px;
+  height: 8px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: rgba(255, 200, 87, 0.2);
+  cursor: pointer;
+  transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.featured-conference-dot:hover {
+  background: rgba(255, 255, 255, 0.55);
+}
+
+.featured-conference-dot.is-active {
+  width: 10px;
+  height: 10px;
+  background: #ffc857;
+  box-shadow: none;
+  transform: scale(1.1);
+}
+
+/* All Conferences Section */
+.all-conferences-section {
+  margin-top: 64px;
+  width: 100%;
+}
+
+.all-conferences-heading {
+  margin: 0 0 28px;
+  font-size: 32px;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  color: #18181b;
+  line-height: 1.2;
+}
+
+.all-conferences-toolbar {
+  position: relative;
+  z-index: 10;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 34px;
+}
+
+.all-conferences-filter-wrap {
+  position: relative;
+}
+
+.all-conferences-filter-btn,
+.all-conferences-chip {
+  display: inline-flex;
+  min-height: 38px;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 0 18px;
+  border: 1.5px solid rgba(255, 200, 87, 0.2);
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.92);
+  color: #3f3f46;
+  cursor: pointer;
+  font-family: inherit;
+  font-size: 14px;
+  font-weight: 600;
+  white-space: nowrap;
+  backdrop-filter: blur(8px);
+  transition: all 0.2s ease;
+}
+
+.all-conferences-filter-btn:hover,
+.all-conferences-chip:hover {
+  background: rgba(255, 200, 87, 0.14);
+  border-color: #3f3f46;
+  color: #18181b;
+}
+
+.all-conferences-chip.is-active {
+  background: #ffc857;
+  color: #18181b;
+  border-color: #e5a935;
+  box-shadow: 0 10px 26px rgba(24, 24, 27, 0.1);
+}
+
+.all-conferences-filter-btn svg {
+  font-size: 16px;
+  color: #b45309;
+}
+
+.all-conferences-dropdown {
+  position: absolute;
+  top: calc(100% + 8px);
+  left: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  width: 230px;
+  padding: 16px;
+  background: #ffffff;
+  border: 1.5px solid rgba(255, 200, 87, 0.2);
+  border-radius: 14px;
+  box-shadow: 0 12px 32px rgba(24, 24, 27, 0.1);
+  backdrop-filter: blur(12px);
+}
+
+.all-conferences-dropdown label {
+  color: #3f3f46;
+  font-size: 13px;
+  font-weight: 650;
+}
+
+.all-conferences-dropdown select {
+  min-height: 36px;
+  padding: 0 10px;
+  border: 1px solid rgba(255, 200, 87, 0.2);
+  border-radius: 8px;
+  background: #ffffff;
+  color: #18181b;
+  font: inherit;
+  font-size: 14px;
+  outline: none;
+}
+
+/* All Conferences Cards Grid */
+.all-conferences-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+  gap: 28px;
+}
+
+.all-conference-card {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  color: inherit;
+  text-decoration: none;
+  background: linear-gradient(160deg, #ffffff 0%, #ffffff 52%, #ffffff 100%);
+  border: 1.5px solid rgba(255, 200, 87, 0.2);
+  border-radius: 20px;
+  overflow: hidden;
+  box-shadow: 0 8px 30px rgba(24, 24, 27, 0.1);
+  backdrop-filter: blur(12px);
+  transition: transform 0.25s cubic-bezier(0.2, 0, 0, 1), border-color 0.25s ease, box-shadow 0.25s ease;
+}
+
+.all-conference-card:hover {
+  transform: translateY(-6px);
+  border-color: #b45309;
+  box-shadow: 0 16px 40px rgba(24, 24, 27, 0.1);
+}
+
+.all-conference-poster {
+  width: 100%;
+  aspect-ratio: 16 / 10;
+  overflow: hidden;
+  border-radius: 0;
+  background: #ffffff;
+  border: none;
+  border-bottom: 1px solid rgba(255, 200, 87, 0.2);
+  position: relative;
+}
+
+.all-conference-poster img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.35s ease;
+}
+
+.all-conference-card:hover .all-conference-poster img {
+  transform: scale(1.06);
+}
+
+.all-conference-info {
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+}
+
+.all-conference-date {
+  margin: 0 0 6px;
+  color: #b45309;
+  font-size: 13.5px;
+  line-height: 1.35;
+  font-weight: 700;
+}
+
+.all-conference-title {
+  margin: 0 0 8px;
+  color: #18181b;
+  font-size: 17.5px;
+  font-weight: 750;
+  line-height: 1.3;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  min-height: 42px;
+}
+
+.all-conference-location {
+  margin: 0 0 10px;
+  color: #3f3f46;
+  font-size: 14px;
+  line-height: 1.35;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.all-conference-price {
+  margin-top: auto;
+  color: #18181b;
+  font-size: 16px;
+  font-weight: 800;
+  line-height: 1.35;
+}
+
+@media (max-width: 1024px) {
+  .all-conferences-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 20px;
+  }
+}
+
+@media (max-width: 768px) {
+  .featured-conference-page {
+    padding: 18px 16px 48px;
+  }
+
+  .featured-conference-heading,
+  .all-conferences-heading {
+    font-size: 26px;
+  }
+
+  .all-conferences-grid {
+    grid-template-columns: 1fr;
+  }
+}

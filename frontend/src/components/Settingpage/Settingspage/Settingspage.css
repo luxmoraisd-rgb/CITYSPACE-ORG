@@ -1,0 +1,162 @@
+/* ============================================================
+   Settingspage.css  –  Shared / Layout styles
+   ============================================================ */
+
+/* ── Page wrapper ─────────────────────────────────────────── */
+.sp-wrapper {
+  min-height: 100vh;
+  background: var(--cs-bg-gradient, linear-gradient(180deg, #ffffff 0%, #ffffff 26%, #ffffff 60%, #ffffff 100%));
+  font-family: var(--cs-font-body, 'Inter', sans-serif);
+  color: var(--cs-text-primary, #18181b);
+  padding-bottom: 2rem;
+}
+
+/* ── Sticky header ────────────────────────────────────────── */
+.sp-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 1rem 1.25rem 0.75rem;
+  background: var(--cs-bg-glass, rgba(255, 255, 255, 0.88));
+  backdrop-filter: blur(12px);
+  border-bottom: 1px solid var(--cs-border, rgba(24, 24, 27, 0.14));
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  box-shadow: var(--cs-shadow-sm, 0 4px 14px rgba(24, 24, 27, 0.08));
+}
+
+.sp-header-left {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.sp-back-btn {
+  background: var(--cs-bg-surface, #ffffff);
+  border: 1px solid var(--cs-border, rgba(24, 24, 27, 0.14));
+  cursor: pointer;
+  color: var(--cs-text-primary, #18181b);
+  padding: 0.4rem;
+  display: flex;
+  align-items: center;
+  border-radius: 50%;
+  transition: background 0.2s, border-color 0.2s;
+}
+.sp-back-btn:hover {
+  background: var(--cs-bg-elevated, #ffffff);
+  border-color: var(--cs-border-accent, rgba(255, 200, 87, 0.48));
+}
+
+/* ── 2-column grid ────────────────────────────────────────── */
+.sp-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.85rem;
+  padding: 1rem;
+}
+
+.sp-card-full {
+  grid-column: 1 / -1;
+}
+
+/* ── Card base ────────────────────────────────────────────── */
+.sp-card {
+  background: var(--cs-card-gradient, linear-gradient(180deg, #ffffff 0%, #ffffff 100%));
+  border: 1px solid var(--cs-border, rgba(24, 24, 27, 0.14));
+  border-radius: 16px;
+  padding: 1rem 1rem 0.75rem;
+  box-shadow: var(--cs-shadow-sm, 0 4px 14px rgba(24, 24, 27, 0.08));
+}
+
+/* ── Section heading inside every card ───────────────────── */
+.sp-section-head {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  margin-bottom: 1rem;
+}
+
+.sp-section-icon {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.sp-section-title {
+  font-family: var(--cs-font-heading, 'Plus Jakarta Sans', sans-serif);
+  font-size: 0.95rem;
+  font-weight: 700;
+  color: var(--cs-text-primary, #18181b);
+  margin: 0;
+}
+
+/* ── Row (shared by all cards) ────────────────────────────── */
+.sp-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0.6rem 0.25rem;
+  border-bottom: 1px solid var(--cs-border, rgba(24, 24, 27, 0.14));
+  cursor: pointer;
+  border-radius: 8px;
+  transition: background 0.15s;
+}
+.sp-row:last-child { border-bottom: none; }
+.sp-row:hover { background: var(--cs-bg-elevated, #ffffff); }
+
+.sp-row-left {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+}
+
+.sp-row-icon {
+  color: var(--cs-accent-bright, #b45309);
+  display: flex;
+  align-items: center;
+  flex-shrink: 0;
+}
+
+.sp-row-label {
+  font-size: 0.85rem;
+  color: var(--cs-text-secondary, #3f3f46);
+  font-weight: 500;
+}
+
+.sp-row-right {
+  display: flex;
+  align-items: center;
+  gap: 0.3rem;
+  color: var(--cs-text-muted, #71717a);
+}
+
+.sp-row-value {
+  font-size: 0.82rem;
+  color: var(--cs-text-muted, #71717a);
+}
+
+.sp-chevron {
+  color: var(--cs-text-muted, #71717a);
+}
+
+/* ── Section icon colour tokens ───────────────────────────── */
+.sp-icon-profile  { background: var(--cs-bg-muted, #ffffff); color: var(--cs-accent-bright, #b45309); }
+.sp-icon-account  { background: var(--cs-bg-muted, #ffffff); color: var(--cs-accent-hover, #e5a935); }
+.sp-icon-notif    { background: var(--cs-bg-muted, #ffffff); color: var(--cs-accent-bright, #b45309); }
+.sp-icon-location { background: #fef3c7; color: #e5a935; }
+.sp-icon-prefs    { background: var(--cs-bg-muted, #ffffff); color: var(--cs-accent-bright, #b45309); }
+.sp-icon-bookings { background: #fef3c7; color: #b45309; }
+.sp-icon-privacy  { background: #fef3c7; color: #e5a935; }
+.sp-icon-help     { background: var(--cs-bg-muted, #ffffff); color: var(--cs-accent-bright, #b45309); }
+.sp-icon-about    { background: var(--cs-bg-muted, #ffffff); color: var(--cs-accent-hover, #e5a935); }
+
+/* ── Responsive – single column on very small screens ─────── */
+@media (max-width: 400px) {
+  .sp-grid { grid-template-columns: 1fr; }
+  .sp-card-full { grid-column: 1; }
+}

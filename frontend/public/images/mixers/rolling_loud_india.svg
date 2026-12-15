@@ -1,0 +1,66 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 800" width="100%" height="100%">
+  <defs>
+    <linearGradient id="hiphopBg" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#3d2c1d" />
+      <stop offset="35%" stop-color="#5c4428" />
+      <stop offset="65%" stop-color="#2d2013" />
+      <stop offset="100%" stop-color="#140d07" />
+    </linearGradient>
+    <radialGradient id="stageWarmGlow" cx="50%" cy="30%" r="55%">
+      <stop offset="0%" stop-color="#fef08a" stop-opacity="0.35" />
+      <stop offset="100%" stop-color="#000000" stop-opacity="0" />
+    </radialGradient>
+  </defs>
+
+  <rect width="600" height="800" fill="url(#hiphopBg)" />
+  <rect width="600" height="800" fill="url(#stageWarmGlow)" />
+
+  <!-- Rapper on Stage -->
+  <g transform="translate(140, 90)">
+    <!-- Head tilted up singing into mic -->
+    <ellipse cx="160" cy="95" rx="55" ry="65" fill="#fde68a" />
+    <!-- Hair fade / dreads / buzz cut -->
+    <path d="M110 80 C110 30 210 30 210 80 L205 95 L115 95 Z" fill="#261a0f" />
+    
+    <!-- Arm holding microphone -->
+    <!-- Arm coming up right side -->
+    <path d="M190 200 L180 320 L230 320 L240 200 Z" fill="#fde68a" />
+    <path d="M190 200 L160 145 L135 155 L165 210 Z" fill="#fde68a" />
+    
+    <!-- Microphone in hand right in front of mouth -->
+    <!-- Hand -->
+    <ellipse cx="150" cy="145" rx="18" ry="14" fill="#fde68a" />
+    <!-- Mic handle (cyan / green ring) -->
+    <rect x="140" y="145" width="16" height="55" rx="4" fill="#0284c7" />
+    <circle cx="148" cy="138" r="14" fill="#1e293b" stroke="#64748b" stroke-width="1.5" />
+
+    <!-- Open singing mouth & face features -->
+    <ellipse cx="140" cy="115" rx="14" ry="10" fill="#7f1d1d" />
+    <ellipse cx="168" cy="85" rx="8" ry="5" fill="#1e1e1e" />
+    <path d="M158 75 Q170 70 182 78" stroke="#1e1e1e" stroke-width="3" fill="none" />
+
+    <!-- Ear & Neck Tattoos -->
+    <ellipse cx="205" cy="105" rx="10" ry="16" fill="#fde68a" />
+    <path d="M185 140 Q210 160 195 185" stroke="#451a03" stroke-width="2" stroke-dasharray="3 2" fill="none" />
+
+    <!-- Light yellow / mint green Oversized T-shirt -->
+    <path d="M60 210 L260 210 L300 480 L20 480 Z" fill="#fef9c3" stroke="#fef08a" stroke-width="2" />
+    
+    <!-- T-shirt print / graphics -->
+    <g transform="translate(100, 270)" opacity="0.65">
+      <ellipse cx="60" cy="70" rx="45" ry="35" fill="#0284c7" />
+      <circle cx="60" cy="55" r="22" fill="#0f172a" />
+    </g>
+  </g>
+
+  <!-- Big Overlay Glow Text: IS BACK -->
+  <g transform="translate(300, 395)">
+    <!-- Shadow -->
+    <text x="3" y="3" text-anchor="middle" fill="#581c87" font-family="'Impact', Arial Black, sans-serif" font-size="44" letter-spacing="4">
+      IS BACK
+    </text>
+    <text x="0" y="0" text-anchor="middle" fill="#c084fc" font-family="'Impact', Arial Black, sans-serif" font-size="44" letter-spacing="4">
+      IS BACK
+    </text>
+  </g>
+</svg>

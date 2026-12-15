@@ -1,0 +1,76 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 800" width="100%" height="100%">
+  <defs>
+    <linearGradient id="hallGothic" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#1c130d" />
+      <stop offset="40%" stop-color="#2a1a11" />
+      <stop offset="75%" stop-color="#140c08" />
+      <stop offset="100%" stop-color="#080402" />
+    </linearGradient>
+  </defs>
+
+  <rect width="600" height="800" fill="url(#hallGothic)" />
+
+  <!-- Top Title: THE UNSTOPPABLE TOUR - SHREYA GHOSHAL -->
+  <g transform="translate(300, 70)">
+    <text x="0" y="0" text-anchor="middle" fill="#d97706" font-family="'Times New Roman', Georgia, serif" font-size="16" font-weight="700" letter-spacing="6">
+      THE TOUR
+    </text>
+    <text x="0" y="55" text-anchor="middle" fill="#fef3c7" font-family="'Impact', Arial Black, sans-serif" font-size="52" letter-spacing="3">
+      UNSTOPPABLE
+    </text>
+    <text x="0" y="85" text-anchor="middle" fill="#d97706" font-family="'Times New Roman', Georgia, serif" font-size="20" font-weight="800" letter-spacing="4">
+      SHREYA GHOSHAL
+    </text>
+  </g>
+
+  <!-- Gothic Arched Windows in Background with Sunset Glow -->
+  <g transform="translate(140, 220)" fill="none" stroke="#78350f" stroke-width="3">
+    <!-- Window 1 Left -->
+    <path d="M40 280 L40 80 C40 20 120 20 120 80 L120 280" />
+    <path d="M80 30 L80 280" stroke-width="1.5" />
+    <ellipse cx="80" cy="180" rx="40" ry="100" fill="#ea580c" fill-opacity="0.15" stroke="none" />
+
+    <!-- Window 2 Right -->
+    <path d="M200 280 L200 80 C200 20 280 20 280 80 L280 280" />
+    <path d="M240 30 L240 280" stroke-width="1.5" />
+    <ellipse cx="240" cy="180" rx="40" ry="100" fill="#ea580c" fill-opacity="0.15" stroke="none" />
+  </g>
+
+  <!-- Shreya Ghoshal Center Portrait in Terracotta/Orange Gown -->
+  <g transform="translate(210, 310)">
+    <!-- Head -->
+    <ellipse cx="90" cy="70" rx="36" ry="46" fill="#fde68a" />
+    <!-- Hair cascading down shoulders -->
+    <path d="M52 60 C45 120 48 190 58 240 L70 240 C60 190 62 130 65 80 Z" fill="#1c1917" />
+    <path d="M128 60 C135 120 132 190 122 240 L110 240 C120 190 118 130 115 80 Z" fill="#1c1917" />
+    <path d="M52 60 Q90 20 128 60 Q90 40 52 60 Z" fill="#1c1917" />
+
+    <!-- Smiling face features -->
+    <ellipse cx="78" cy="68" rx="6" ry="4" fill="#292524" />
+    <ellipse cx="102" cy="68" rx="6" ry="4" fill="#292524" />
+    <path d="M80 92 Q90 102 100 92" stroke="#dc2626" stroke-width="2.5" fill="none" />
+
+    <!-- Earring / Jewelry -->
+    <circle cx="50" cy="78" r="4" fill="#fef08a" />
+    <circle cx="130" cy="78" r="4" fill="#fef08a" />
+
+    <!-- Terracotta / Rust Orange Gown with Flowing Cape/Sleeves -->
+    <path d="M60 110 L120 110 L140 220 L40 220 Z" fill="#ea580c" stroke="#c2410c" stroke-width="1.5" />
+    <!-- Cape drapes on sides -->
+    <path d="M50 115 C20 180 15 280 10 380 L55 380 C50 280 50 180 60 120 Z" fill="#c2410c" opacity="0.85" />
+    <path d="M130 115 C160 180 165 280 170 380 L125 380 C130 280 130 180 120 120 Z" fill="#c2410c" opacity="0.85" />
+    <!-- Main Skirt -->
+    <path d="M40 220 L140 220 L155 420 L25 420 Z" fill="#ea580c" />
+  </g>
+
+  <!-- Bottom Brand: INDIA TOUR / BAE -->
+  <g transform="translate(300, 715)">
+    <text x="0" y="0" text-anchor="middle" fill="#ffffff" font-family="'Impact', Arial Black, sans-serif" font-size="44" letter-spacing="3">
+      INDIA TOUR
+    </text>
+    <rect x="-35" y="14" width="70" height="24" rx="4" fill="#3b82f6" />
+    <text x="0" y="31" text-anchor="middle" fill="#ffffff" font-family="sans-serif" font-size="12" font-weight="900" letter-spacing="2">
+      BAE
+    </text>
+  </g>
+</svg>

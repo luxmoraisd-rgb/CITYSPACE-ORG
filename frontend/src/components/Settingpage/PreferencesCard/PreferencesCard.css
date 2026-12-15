@@ -1,0 +1,10 @@
+/* ============================================================
+   PreferencesCard.css  –  Preferences section styles
+   ============================================================ */
+
+/* Highlight selected preference values */
+.sp-pref-value {
+  font-size: 0.82rem;
+  color: var(--cs-accent-bright, #b45309);
+  font-weight: 600;
+}

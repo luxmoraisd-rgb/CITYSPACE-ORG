@@ -1,0 +1,71 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 800" width="100%" height="100%">
+  <defs>
+    <linearGradient id="cricketBg" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#1e2238" />
+      <stop offset="35%" stop-color="#14182b" />
+      <stop offset="70%" stop-color="#0f111f" />
+      <stop offset="100%" stop-color="#090a14" />
+    </linearGradient>
+    <radialGradient id="stadiumLights" cx="50%" cy="30%" r="50%">
+      <stop offset="0%" stop-color="#3b82f6" stop-opacity="0.25" />
+      <stop offset="100%" stop-color="#000000" stop-opacity="0" />
+    </radialGradient>
+  </defs>
+
+  <rect width="600" height="800" fill="url(#cricketBg)" />
+  <rect width="600" height="800" fill="url(#stadiumLights)" />
+
+  <!-- Dynamic sports wing stripes top left & bottom right -->
+  <g opacity="0.6">
+    <polygon points="0,0 120,0 40,160 0,160" fill="#0ea5e9" />
+    <polygon points="30,0 160,0 80,180 0,180" fill="#e11d48" opacity="0.5" />
+    <polygon points="600,640 520,800 600,800" fill="#0284c7" />
+    <polygon points="600,580 480,800 540,800" fill="#9f1239" opacity="0.6" />
+  </g>
+
+  <!-- Top Logo: Red box with 'T' / Sports logo -->
+  <g transform="translate(265, 45)">
+    <rect x="0" y="0" width="70" height="70" rx="8" fill="#e11d48" />
+    <text x="35" y="48" text-anchor="middle" fill="#ffffff" font-family="'Impact', sans-serif" font-size="44" font-weight="900">t</text>
+  </g>
+
+  <!-- Series Title: West Indies Tour of India 5th Match -->
+  <text x="300" y="175" text-anchor="middle" fill="#ffffff" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="28" font-weight="800" letter-spacing="1">
+    West Indies Tour of
+  </text>
+  <text x="300" y="215" text-anchor="middle" fill="#ffffff" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="28" font-weight="800" letter-spacing="1">
+    India 5th Match
+  </text>
+
+  <!-- Giant Match Teams: INDIA vs WEST INDIES -->
+  <g transform="translate(0, 310)">
+    <text x="300" y="0" text-anchor="middle" fill="#38bdf8" font-family="'Impact', Arial Black, sans-serif" font-size="64" letter-spacing="3">
+      INDIA
+    </text>
+    <text x="300" y="45" text-anchor="middle" fill="#facc15" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="22" font-weight="900" letter-spacing="4">
+      VS
+    </text>
+    <text x="300" y="115" text-anchor="middle" fill="#be123c" font-family="'Impact', Arial Black, sans-serif" font-size="52" letter-spacing="2">
+      WEST INDIES
+    </text>
+  </g>
+
+  <!-- Cricket Bats / Ball Graphic in Center -->
+  <g transform="translate(300, 480)" opacity="0.8">
+    <!-- Crossed bats outline -->
+    <path d="M-80 -40 L70 90" stroke="#f1f5f9" stroke-width="6" stroke-linecap="round" />
+    <path d="M80 -40 L-70 90" stroke="#f1f5f9" stroke-width="6" stroke-linecap="round" />
+    <!-- Cricket Ball -->
+    <circle cx="0" cy="25" r="22" fill="#dc2626" stroke="#ffffff" stroke-width="2" />
+    <!-- Seam -->
+    <path d="M-15 25 Q0 15 15 25" stroke="#ffffff" stroke-width="2" fill="none" stroke-dasharray="3 2" />
+  </g>
+
+  <!-- LIVE SCREENING Badge Bottom -->
+  <g transform="translate(0, 640)">
+    <rect x="200" y="0" width="200" height="42" rx="21" fill="#e11d48" />
+    <text x="300" y="26" text-anchor="middle" fill="#ffffff" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="16" font-weight="900" letter-spacing="3">
+      LIVE SCREENING
+    </text>
+  </g>
+</svg>

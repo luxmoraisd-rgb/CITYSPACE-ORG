@@ -1,0 +1,297 @@
+/* SportingEventInvoice.css — Dark Theme District by Zomato Invoice Screen matching Image 3 */
+.invoice-root {
+  min-height: 100vh;
+  background: var(--cs-bg-gradient, linear-gradient(180deg, #ffffff 0%, #ffffff 26%, #ffffff 60%, #ffffff 100%));
+  color: #18181b;
+  font-family: var(--cs-font-body, 'Inter', sans-serif);
+  display: flex;
+  flex-direction: column;
+}
+
+/* Header */
+.invoice-header {
+  padding: 18px 24px;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  border-bottom: 1px solid rgba(255, 200, 87, 0.12);
+  background-color: #ffffff;
+  position: sticky;
+  top: 0;
+  z-index: 50;
+}
+
+.invoice-back-btn {
+  background: none;
+  border: none;
+  color: #18181b;
+  cursor: pointer;
+  padding: 4px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  transition: background 0.15s ease;
+}
+
+.invoice-back-btn:hover {
+  background: rgba(255, 200, 87, 0.2);
+}
+
+.invoice-header-info {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.invoice-event-title {
+  font-size: 16.5px;
+  font-weight: 700;
+  color: #18181b;
+  margin: 0;
+  letter-spacing: -0.01em;
+}
+
+.invoice-event-subtitle {
+  font-size: 12px;
+  color: #71717a;
+  margin: 0;
+}
+
+/* Main Container */
+.invoice-main {
+  flex: 1;
+  padding: 24px 20px 60px;
+  display: flex;
+  justify-content: center;
+}
+
+.invoice-form-card {
+  width: 100%;
+  max-width: 520px;
+  display: flex;
+  flex-direction: column;
+  gap: 22px;
+}
+
+/* Timer Pill */
+.invoice-timer-pill {
+  background-color: rgba(255, 200, 87, 0.12);
+  border: 1px solid rgba(255, 200, 87, 0.25);
+  border-radius: 10px;
+  padding: 10px 16px;
+  text-align: center;
+  font-size: 13.5px;
+  color: #27272a;
+}
+
+.timer-digits {
+  color: #b45309;
+  font-weight: 700;
+}
+
+/* Section Divider */
+.invoice-divider-row {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin: 6px 0;
+}
+
+.divider-line {
+  flex: 1;
+  height: 1px;
+  background-color: rgba(255, 200, 87, 0.2);
+}
+
+.divider-text {
+  font-size: 11.5px;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  color: #71717a;
+  text-transform: uppercase;
+}
+
+/* Form */
+.invoice-form {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.invoice-field-wrap {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.invoice-input {
+  width: 100%;
+  background: #ffffff;
+  border: 1px solid rgba(255, 200, 87, 0.2);
+  border-radius: 12px;
+  padding: 14px 18px;
+  font-size: 14.5px;
+  color: #18181b;
+  outline: none;
+  box-sizing: border-box;
+  transition: all 0.18s ease;
+}
+
+.invoice-input:focus {
+  border-color: #71717a;
+  background: #ffffff;
+}
+
+.invoice-input.has-error {
+  border-color: #ef4444;
+}
+
+/* Phone combo */
+.phone-input-combo {
+  display: flex;
+  gap: 10px;
+}
+
+.country-code-box {
+  background-color: #fff8e6;
+  border: 1px solid rgba(255, 200, 87, 0.2);
+  border-radius: 12px;
+  padding: 14px 16px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-shrink: 0;
+}
+
+.country-prefix-text {
+  font-size: 13.5px;
+  font-weight: 700;
+  color: #18181b;
+  letter-spacing: 0.05em;
+}
+
+.country-code-digits {
+  font-size: 14.5px;
+  font-weight: 700;
+  color: #18181b;
+}
+
+.phone-number-field {
+  flex: 1;
+}
+
+/* State Dropdown */
+.state-select-wrap {
+  position: relative;
+  width: 100%;
+}
+
+.invoice-select {
+  width: 100%;
+  background: #ffffff;
+  border: 1px solid rgba(255, 200, 87, 0.2);
+  border-radius: 12px;
+  padding: 14px 44px 14px 18px;
+  font-size: 14.5px;
+  color: #18181b;
+  outline: none;
+  appearance: none;
+  -webkit-appearance: none;
+  cursor: pointer;
+  box-sizing: border-box;
+  transition: all 0.18s ease;
+}
+
+.invoice-select:focus {
+  border-color: #71717a;
+  background: #ffffff;
+}
+
+.invoice-select.has-error {
+  border-color: #ef4444;
+}
+
+.invoice-select option {
+  background: #ffffff;
+  color: #18181b;
+}
+
+.state-select-arrow {
+  position: absolute;
+  right: 18px;
+  top: 50%;
+  transform: translateY(-50%);
+  font-size: 18px;
+  color: #71717a;
+  pointer-events: none;
+}
+
+/* Helper text with info icon */
+.field-helper-info {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 11.5px;
+  color: #71717a;
+  padding-left: 4px;
+}
+
+.field-helper-info svg {
+  flex-shrink: 0;
+  color: #71717a;
+}
+
+.field-error-msg {
+  font-size: 11.5px;
+  color: #ef4444;
+  padding-left: 4px;
+  font-weight: 500;
+}
+
+/* Confirm Button Inside Form Card Box */
+.invoice-confirm-btn {
+  width: 100%;
+  margin-top: 24px;
+  background-color: #fef3c7;
+  color: #18181b;
+  border: none;
+  border-radius: 12px;
+  padding: 16px 24px;
+  font-size: 15.5px;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  display: block;
+}
+
+.invoice-confirm-btn.is-active,
+.invoice-confirm-btn:hover {
+  background-color: #ffc857;
+  color: #18181b;
+  font-weight: 800;
+  box-shadow: 0 4px 16px rgba(255, 200, 87, 0.4);
+}
+
+/* --- CitySpace Unified Typography & Motion --- */
+.play-hero-main-title,
+.explore-sports-title,
+.section-main-title,
+.play-steps-heading,
+.venue-hero-title,
+.reviews-page-title,
+.sporting-title,
+.ticket-category-name,
+.invoice-event-title,
+.confirmation-title,
+.cancel-modal-title,
+.filter-modal-title,
+.district-venue-title,
+.sporting-event-title,
+.sport-name {
+  font-family: var(--cs-font-heading, 'Plus Jakarta Sans', sans-serif);
+}
+.invoice-root {
+  animation: csPageFadeIn 0.38s cubic-bezier(0.16, 1, 0.3, 1) both;
+}

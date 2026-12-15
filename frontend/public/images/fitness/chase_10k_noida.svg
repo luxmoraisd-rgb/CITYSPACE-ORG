@@ -1,0 +1,123 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 800" width="100%" height="100%">
+  <defs>
+    <linearGradient id="chaseSky" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#0a2a42" />
+      <stop offset="40%" stop-color="#144b68" />
+      <stop offset="70%" stop-color="#2d8fa3" />
+      <stop offset="100%" stop-color="#0f2636" />
+    </linearGradient>
+    <linearGradient id="goldBanner" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#ff7a00" />
+      <stop offset="100%" stop-color="#ffb703" />
+    </linearGradient>
+    <radialGradient id="sunGlow" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#ffb703" stop-opacity="0.6" />
+      <stop offset="100%" stop-color="#ffb703" stop-opacity="0" />
+    </radialGradient>
+  </defs>
+
+  <!-- Background -->
+  <rect width="600" height="800" fill="url(#chaseSky)" />
+
+  <!-- Sun Glow -->
+  <circle cx="300" cy="380" r="180" fill="url(#sunGlow)" />
+
+  <!-- City Skyline Silhouette -->
+  <path d="M0 450 L40 450 L40 380 L70 380 L70 410 L100 410 L100 350 L140 350 L140 430 L180 430 L180 370 L210 370 L210 440 L260 440 L260 360 L290 360 L290 420 L330 420 L330 350 L380 350 L380 430 L430 430 L430 370 L470 370 L470 410 L510 410 L510 360 L550 360 L550 440 L600 440 L600 520 L0 520 Z" fill="#091b29" opacity="0.7" />
+
+  <!-- Top Badges -->
+  <g transform="translate(40, 36)">
+    <!-- Chase 10k emblem -->
+    <rect x="0" y="0" width="60" height="60" rx="12" fill="#ff7a00" />
+    <path d="M15 30 A15 15 0 1 1 45 30 A15 15 0 0 1 15 30" stroke="#ffffff" stroke-width="3" fill="none" />
+    <circle cx="30" cy="30" r="5" fill="#ffffff" />
+    <text x="30" y="52" fill="#ffffff" font-family="sans-serif" font-size="9" font-weight="900" text-anchor="middle">CHASE</text>
+
+    <!-- Main Title -->
+    <text x="75" y="28" fill="#ffffff" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="28" font-weight="900" letter-spacing="1">NOIDA</text>
+    <text x="75" y="54" fill="#00d2d3" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="28" font-weight="900" letter-spacing="1">CHASE 10K</text>
+    <rect x="250" y="32" width="90" height="22" rx="4" fill="#ff7a00" />
+    <text x="295" y="47" fill="#ffffff" font-family="sans-serif" font-size="11" font-weight="800" text-anchor="middle">2ND EDITION</text>
+
+    <!-- Right Hashtag -->
+    <text x="460" y="25" fill="#ffffff" font-family="sans-serif" font-size="12" font-weight="600">A Running Event in Noida</text>
+    <text x="460" y="52" fill="#ff7a00" font-family="sans-serif" font-size="20" font-weight="900">#Chase10k</text>
+  </g>
+
+  <!-- Distance Subheader Pill -->
+  <g transform="translate(40, 115)">
+    <rect x="0" y="0" width="240" height="32" rx="6" fill="#091b29" opacity="0.8" stroke="#00d2d3" stroke-width="1.5" />
+    <text x="120" y="21" fill="#ffffff" font-family="sans-serif" font-size="13" font-weight="800" text-anchor="middle" letter-spacing="1.5">10KM | 5KM | 2KM</text>
+  </g>
+  <g transform="translate(40, 155)">
+    <text x="0" y="16" fill="#e0f2fe" font-family="sans-serif" font-size="12" font-weight="600">📍 NOIDA STADIUM, SEC-21A</text>
+  </g>
+
+  <!-- Event Date Badge -->
+  <g transform="translate(420, 190)">
+    <rect x="0" y="0" width="140" height="85" rx="10" fill="#ffffff" stroke="#ff7a00" stroke-width="2" />
+    <text x="70" y="22" fill="#0a2a42" font-family="sans-serif" font-size="10" font-weight="800" text-anchor="middle">EVENT DATE</text>
+    <text x="70" y="54" fill="#e63946" font-family="sans-serif" font-size="28" font-weight="900" text-anchor="middle">11 OCT</text>
+    <text x="70" y="74" fill="#0a2a42" font-family="sans-serif" font-size="15" font-weight="900" text-anchor="middle">2026</text>
+  </g>
+
+  <!-- Marathon Arch and Crowd -->
+  <!-- Arch -->
+  <path d="M120 460 Q300 280 480 460" stroke="#ff7a00" stroke-width="26" fill="none" stroke-linecap="round" />
+  <path d="M120 460 Q300 280 480 460" stroke="#ffffff" stroke-width="6" fill="none" stroke-dasharray="14 14" />
+  <!-- Balloons / festive lights -->
+  <circle cx="210" cy="330" r="10" fill="#00d2d3" />
+  <circle cx="300" cy="290" r="12" fill="#ff7a00" />
+  <circle cx="390" cy="330" r="10" fill="#ffb703" />
+
+  <!-- Runners Silhouette silhouettes -->
+  <g fill="#091b29">
+    <!-- Runner 1 (center) -->
+    <circle cx="300" cy="415" r="12" fill="#ff7a00" />
+    <path d="M292 430 L308 430 L312 470 L288 470 Z" fill="#00d2d3" />
+    <path d="M292 470 L280 520 L292 525 L300 485 L315 520 L328 515 L308 470 Z" />
+    <!-- Runner 2 (left) -->
+    <circle cx="240" cy="425" r="11" fill="#ffb703" />
+    <path d="M234 438 L248 438 L250 472 L230 472 Z" fill="#ff7a00" />
+    <path d="M232 472 L220 520 L230 522 L242 485 L252 520 L262 516 L248 472 Z" />
+    <!-- Runner 3 (right) -->
+    <circle cx="360" cy="425" r="11" fill="#00d2d3" />
+    <path d="M354 438 L368 438 L370 472 L350 472 Z" fill="#ffb703" />
+    <path d="M352 472 L340 520 L350 522 L362 485 L372 520 L382 516 L368 472 Z" />
+  </g>
+
+  <!-- Lower Section Overlay -->
+  <rect x="0" y="540" width="600" height="260" fill="#081824" />
+
+  <!-- Slogan Banner -->
+  <text x="40" y="580" fill="#ffffff" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="20" font-weight="900" letter-spacing="1">NEW ENERGY. BIGGER IMPACT.</text>
+  <text x="40" y="605" fill="#a0aec0" font-family="sans-serif" font-size="12" font-weight="500">Let's keep the momentum going</text>
+
+  <!-- Registrations Open Now Banner -->
+  <g transform="translate(40, 625)">
+    <rect x="0" y="0" width="520" height="65" rx="10" fill="#00b4d8" />
+    <!-- Running icon -->
+    <path d="M25 32 L35 20 L45 32 M30 32 L30 45" stroke="#ffffff" stroke-width="3" stroke-linecap="round" fill="none" />
+    <text x="65" y="32" fill="#ffffff" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="14" font-weight="700">REGISTRATIONS</text>
+    <text x="65" y="53" fill="#ffffff" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="22" font-weight="900" letter-spacing="1">OPEN NOW!</text>
+    <!-- Divider -->
+    <line x1="320" y1="12" x2="320" y2="53" stroke="#ffffff" stroke-width="1.5" stroke-opacity="0.4" />
+    <text x="420" y="33" fill="#ffffff" font-family="sans-serif" font-size="14" font-weight="900" text-anchor="middle">10KM | 5KM | 2KM</text>
+    <text x="420" y="51" fill="#e0f2fe" font-family="sans-serif" font-size="10" font-weight="600" text-anchor="middle">TIMED RUN | NON-TIMED</text>
+  </g>
+
+  <!-- Bottom Info Pills -->
+  <g transform="translate(40, 710)" fill="#ffffff" font-family="sans-serif" font-size="10" font-weight="600">
+    <rect x="0" y="0" width="120" height="30" rx="5" fill="#0f2b3e" stroke="#1d4e6d" stroke-width="1" />
+    <text x="60" y="19" text-anchor="middle">📍 NOIDA STADIUM</text>
+
+    <rect x="130" y="0" width="120" height="30" rx="5" fill="#0f2b3e" stroke="#1d4e6d" stroke-width="1" />
+    <text x="190" y="19" text-anchor="middle">🏃 10K / 5K / 2K</text>
+
+    <rect x="260" y="0" width="120" height="30" rx="5" fill="#0f2b3e" stroke="#1d4e6d" stroke-width="1" />
+    <text x="320" y="19" text-anchor="middle">📅 11 OCT 2026</text>
+
+    <rect x="390" y="0" width="130" height="30" rx="5" fill="#0f2b3e" stroke="#1d4e6d" stroke-width="1" />
+    <text x="455" y="19" text-anchor="middle">🏅 MEDAL + REFRESH</text>
+  </g>
+</svg>

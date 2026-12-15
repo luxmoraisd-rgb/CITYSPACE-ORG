@@ -1,0 +1,491 @@
+/* ====================================
+   Explore Sports Component Styles
+   Natural Real-time Gameplay & Dark Theme Matching
+   (Fluorescent border completely removed to match dark background)
+   ==================================== */
+
+.explore-sports-section {
+  width: 100%;
+  margin: 0 0 clamp(32px, 4vw, 48px);
+}
+
+.explore-sports-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 18px;
+}
+
+.explore-sports-title-wrap {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.explore-sports-title {
+  font-size: clamp(20px, 2.3vw, 24px);
+  font-weight: 800;
+  color: #18181b;
+  letter-spacing: -0.3px;
+  margin: 0;
+}
+
+.clear-sport-filter {
+  background: #fff8e6;
+  border: 1px solid rgba(255, 200, 87, 0.2);
+  color: #3f3f46;
+  font-size: 13px;
+  font-weight: 700;
+  padding: 6px 14px;
+  border-radius: 20px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.clear-sport-filter:hover {
+  background: #ffffff;
+  border-color: #ffc857;
+  color: #b45309;
+}
+
+/* ====================================
+   Infinite Moving Marquee Track
+   ==================================== */
+.sports-marquee-container {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  overflow: hidden;
+  position: relative;
+  padding: 8px 0;
+  mask-image: linear-gradient(to right, transparent 0%, black 2.5%, black 97.5%, transparent 100%);
+  -webkit-mask-image: linear-gradient(to right, transparent 0%, black 2.5%, black 97.5%, transparent 100%);
+}
+
+.sports-marquee-row {
+  width: 100%;
+  display: flex;
+  overflow: hidden;
+  user-select: none;
+}
+
+.sports-marquee-track {
+  display: flex;
+  gap: 14px;
+  width: max-content;
+  will-change: transform;
+  animation: scrollLeftMarquee 48s linear infinite;
+}
+
+.sports-marquee-container:hover .sports-marquee-track {
+  animation-play-state: paused;
+}
+
+@keyframes scrollLeftMarquee {
+  0% {
+    transform: translateX(0);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
+}
+
+/* ====================================
+   Sleek Dark Sport Card (No Fluorescent Border)
+   Matches the Dark Background of the Page
+   ==================================== */
+.sport-card {
+  width: 144px;
+  min-width: 144px;
+  max-width: 144px;
+  height: 154px;
+  min-height: 154px;
+  flex-shrink: 0;
+  display: flex;
+  flex-direction: column;
+  background: linear-gradient(155deg, #ffffff 0%, #ffffff 52%, #ffffff 100%);
+  border: 1.5px solid rgba(255, 200, 87, 0.12);
+  border-radius: 16px;
+  padding: 8px 8px 7px;
+  cursor: pointer;
+  position: relative;
+  overflow: hidden;
+  outline: none;
+  box-shadow: 0 4px 16px rgba(24, 24, 27, 0.1);
+  transition: transform 0.24s cubic-bezier(0.16, 1, 0.3, 1),
+    box-shadow 0.24s ease,
+    border-color 0.2s ease,
+    background 0.2s ease;
+  box-sizing: border-box;
+}
+
+.sport-card:hover {
+  transform: translateY(-6px) scale(1.03);
+  background: linear-gradient(155deg, #ffffff 0%, #ffffff 52%, #ffffff 100%);
+  border-color: #ffc857;
+  box-shadow: 0 16px 36px rgba(24, 24, 27, 0.18), 0 0 16px rgba(255, 200, 87, 0.24);
+  z-index: 6;
+}
+
+.sport-card.selected {
+  border-color: #ffc857;
+  background: linear-gradient(155deg, #ffffff 0%, #ffffff 52%, #ffffff 100%);
+  box-shadow: 0 0 0 2px #ffc857, 0 8px 22px rgba(24, 24, 27, 0.1);
+  transform: translateY(-3px);
+}
+
+/* Card Header Bar: Crisp White Sport Title */
+.sport-header-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  padding: 0 2px 5px;
+  min-height: 20px;
+}
+
+.sport-name {
+  font-size: 12.5px;
+  font-weight: 700;
+  color: #18181b;
+  text-align: left;
+  line-height: 1.2;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  letter-spacing: -0.2px;
+  transition: color 0.2s ease;
+}
+
+.sport-card:hover .sport-name {
+  color: #b45309;
+}
+
+.sport-live-indicator {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: #ffc857;
+  box-shadow: 0 0 6px #ffc857;
+  flex-shrink: 0;
+  animation: liveDotPulse 2s ease-in-out infinite;
+}
+
+@keyframes liveDotPulse {
+  0%, 100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.35;
+    transform: scale(0.85);
+  }
+}
+
+/* ====================================
+   Real-Time Natural Gameplay Stage
+   ==================================== */
+.sport-action-stage {
+  flex: 1;
+  width: 100%;
+  border-radius: 11px;
+  position: relative;
+  overflow: hidden;
+  background: #18181b;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* Subtle Stadium Aura */
+.action-stadium-aura {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(circle at 50% 25%, rgba(3, 105, 161, 0.12) 0%, transparent 70%);
+  pointer-events: none;
+  z-index: 1;
+}
+
+/* Real Athlete Natural Gameplay Motion */
+.sport-action-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 25%;
+  position: relative;
+  z-index: 2;
+  filter: contrast(1.08) saturate(1.15);
+  transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1),
+    filter 0.3s ease;
+  
+  animation-delay: var(--action-delay, 0s);
+  will-change: transform;
+}
+
+@keyframes naturalPlayDrift {
+  0% {
+    transform: scale(1) translateY(0);
+  }
+  50% {
+    transform: scale(1.06) translateY(-3px);
+  }
+  100% {
+    transform: scale(1.02) translateY(1px);
+  }
+}
+
+.sport-card:hover .sport-action-img {
+  transform: scale(1.14) translateY(-2px);
+  filter: contrast(1.15) saturate(1.25);
+}
+
+/* Fallback graphic */
+.sport-fallback-graphic {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 6px;
+}
+
+/* Dynamic Floating Equipment */
+.action-ball-container {
+  position: absolute;
+  top: 5px;
+  right: 5px;
+  z-index: 4;
+  filter: drop-shadow(0 2px 4px rgba(24, 24, 27, 0.1));
+  animation: ballHoverFloat 3s ease-in-out infinite alternate;
+  animation-delay: var(--action-delay, 0s);
+  pointer-events: none;
+}
+
+@keyframes ballHoverFloat {
+  0% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-3px);
+  }
+  100% {
+    transform: translateY(1px);
+  }
+}
+
+.ball-svg {
+  width: 17px;
+  height: 17px;
+  display: block;
+}
+
+.ball-football {
+  animation: ballSpin 12s linear infinite;
+}
+
+.ball-tennis {
+  animation: ballSpin 8s linear infinite;
+}
+
+.ball-bball {
+  animation: ballPulse 2.5s ease-in-out infinite;
+}
+
+@keyframes ballSpin {
+  0% {
+    transform: rotate(0deg);
+  }
+  100% {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes ballPulse {
+  0%, 100% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(1.12);
+  }
+}
+
+/* Water Splash Rings */
+.water-splash-rings {
+  position: relative;
+  width: 17px;
+  height: 17px;
+}
+
+.water-splash-rings .ring {
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  border: 1.5px solid #0369a1;
+  animation: waterRipple 2s ease-out infinite;
+}
+
+.water-splash-rings .ring-2 {
+  animation-delay: 1s;
+}
+
+@keyframes waterRipple {
+  0% {
+    transform: scale(0.3);
+    opacity: 1;
+  }
+  100% {
+    transform: scale(1.4);
+    opacity: 0;
+  }
+}
+
+/* Action Tagline Badge */
+.sport-action-pill {
+  position: absolute;
+  bottom: 5px;
+  left: 50%;
+  transform: translateX(-50%);
+  background: rgba(24, 24, 27, 0.88);
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+  border: 1px solid rgba(255, 200, 87, 0.35);
+  padding: 1.5px 6.5px;
+  border-radius: 8px;
+  z-index: 4;
+  pointer-events: none;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.5);
+  transition: all 0.2s ease;
+}
+
+.sport-action-pill-text {
+  font-size: 9px;
+  font-weight: 700;
+  color: #ffc857;
+  letter-spacing: 0.3px;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.sport-card:hover .sport-action-pill {
+  background: #ffc857;
+  border-color: #e5a935;
+}
+
+.sport-card:hover .sport-action-pill-text {
+  color: #18181b;
+}
+
+/* Bottom Contrast Vignette */
+.action-stage-vignette {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  height: 38px;
+  background: linear-gradient(to top, rgba(24, 24, 27, 0.95) 0%, rgba(24, 24, 27, 0.3) 60%, transparent 100%);
+  pointer-events: none;
+  z-index: 3;
+}
+
+/* Subtle Card Light Sweep */
+.card-broadcast-sheen {
+  position: absolute;
+  top: 0;
+  left: -130%;
+  width: 70%;
+  height: 100%;
+  background: linear-gradient(
+    115deg,
+    transparent 0%,
+    rgba(255, 255, 255, 0.03) 30%,
+    rgba(255, 255, 255, 0.15) 50%,
+    rgba(255, 255, 255, 0.03) 70%,
+    transparent 100%
+  );
+  transform: skewX(-25deg);
+  pointer-events: none;
+  z-index: 5;
+  animation: cardSheenSweep 6s ease-in-out infinite;
+  animation-delay: var(--action-delay, 0s);
+}
+
+@keyframes cardSheenSweep {
+  0% {
+    left: -130%;
+    opacity: 0;
+  }
+  20% {
+    opacity: 1;
+  }
+  40% {
+    left: 200%;
+    opacity: 0;
+  }
+  100% {
+    left: 200%;
+    opacity: 0;
+  }
+}
+
+/* ====================================
+   Responsive Adjustments
+   ==================================== */
+@media (max-width: 640px) {
+  .sports-marquee-container {
+    gap: 10px;
+    padding: 6px 0;
+  }
+
+  .sports-marquee-track {
+    gap: 10px;
+  }
+
+  .sport-card {
+    width: 125px;
+    min-width: 125px;
+    max-width: 125px;
+    height: 136px;
+    min-height: 136px;
+    padding: 6px;
+    border-radius: 14px;
+  }
+
+  .sport-name {
+    font-size: 11px;
+  }
+
+  .sport-action-pill {
+    padding: 1px 5px;
+    bottom: 3px;
+  }
+
+  .sport-action-pill-text {
+    font-size: 8px;
+  }
+
+  .ball-svg {
+    width: 15px;
+    height: 15px;
+  }
+}
+
+/* --- CitySpace Unified Typography & Motion --- */
+.play-hero-main-title,
+.explore-sports-title,
+.section-main-title,
+.play-steps-heading,
+.venue-hero-title,
+.reviews-page-title,
+.sporting-title,
+.ticket-category-name,
+.invoice-event-title,
+.confirmation-title,
+.cancel-modal-title,
+.filter-modal-title,
+.district-venue-title,
+.sporting-event-title,
+.sport-name {
+  font-family: var(--cs-font-heading, 'Plus Jakarta Sans', sans-serif);
+}

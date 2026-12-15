@@ -1,0 +1,121 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 800" width="100%" height="100%">
+  <defs>
+    <linearGradient id="delhiSky" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#ffffff" />
+      <stop offset="35%" stop-color="#f8fafc" />
+      <stop offset="60%" stop-color="#fed7aa" stop-opacity="0.4" />
+      <stop offset="100%" stop-color="#ea580c" stop-opacity="0.25" />
+    </linearGradient>
+  </defs>
+
+  <!-- Background -->
+  <rect width="600" height="800" fill="url(#delhiSky)" />
+
+  <!-- Top Left Dotted Texture -->
+  <g fill="#94a3b8" opacity="0.3">
+    <circle cx="30" cy="30" r="2.5" /><circle cx="45" cy="30" r="2.5" /><circle cx="60" cy="30" r="2.5" />
+    <circle cx="30" cy="45" r="2.5" /><circle cx="45" cy="45" r="2.5" /><circle cx="60" cy="45" r="2.5" />
+    <circle cx="30" cy="60" r="2.5" /><circle cx="45" cy="60" r="2.5" /><circle cx="60" cy="60" r="2.5" />
+  </g>
+
+  <!-- Brand Title -->
+  <text x="300" y="55" text-anchor="middle" fill="#0f172a" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="14" font-weight="900" letter-spacing="3">
+    TIMES INTERNET
+  </text>
+  <text x="300" y="75" text-anchor="middle" fill="#0f172a" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="20" font-weight="900" letter-spacing="2">
+    HALF MARATHON
+  </text>
+
+  <!-- Slogan -->
+  <text x="300" y="115" text-anchor="middle" fill="#dc2626" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="16" font-weight="800" letter-spacing="1">
+    WE'RE BACK HOME
+  </text>
+  <text x="300" y="165" text-anchor="middle" fill="#dc2626" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="52" font-weight="900" letter-spacing="2">
+    DELHI
+  </text>
+
+  <!-- 4 Distance Metric Boxes Strip -->
+  <g transform="translate(60, 195)" font-family="sans-serif">
+    <!-- Box 1 -->
+    <g transform="translate(0, 0)">
+      <rect x="0" y="0" width="110" height="50" rx="6" fill="#ffffff" stroke="#e2e8f0" stroke-width="1.2" />
+      <text x="55" y="24" font-size="14" font-weight="900" fill="#0f172a" text-anchor="middle">21.1Km</text>
+      <text x="55" y="40" font-size="9.5" font-weight="600" fill="#64748b" text-anchor="middle">Go All In</text>
+    </g>
+    <!-- Box 2 -->
+    <g transform="translate(122, 0)">
+      <rect x="0" y="0" width="110" height="50" rx="6" fill="#ffffff" stroke="#e2e8f0" stroke-width="1.2" />
+      <text x="55" y="24" font-size="14" font-weight="900" fill="#0f172a" text-anchor="middle">10Km</text>
+      <text x="55" y="40" font-size="9.5" font-weight="600" fill="#64748b" text-anchor="middle">Push Limits</text>
+    </g>
+    <!-- Box 3 -->
+    <g transform="translate(244, 0)">
+      <rect x="0" y="0" width="110" height="50" rx="6" fill="#ffffff" stroke="#e2e8f0" stroke-width="1.2" />
+      <text x="55" y="24" font-size="14" font-weight="900" fill="#0f172a" text-anchor="middle">5Km</text>
+      <text x="55" y="40" font-size="9.5" font-weight="600" fill="#64748b" text-anchor="middle">Level Up</text>
+    </g>
+    <!-- Box 4 -->
+    <g transform="translate(366, 0)">
+      <rect x="0" y="0" width="110" height="50" rx="6" fill="#ffffff" stroke="#e2e8f0" stroke-width="1.2" />
+      <text x="55" y="24" font-size="14" font-weight="900" fill="#0f172a" text-anchor="middle">3Km</text>
+      <text x="55" y="40" font-size="9.5" font-weight="600" fill="#64748b" text-anchor="middle">Run For Fun</text>
+    </g>
+  </g>
+
+  <!-- Left Side: Early Bird Offer Banner -->
+  <g transform="translate(35, 275)">
+    <rect x="0" y="0" width="220" height="70" rx="8" fill="#091b29" />
+    <circle cx="32" cy="35" r="16" fill="#dc2626" />
+    <text x="32" y="41" fill="#ffffff" font-family="sans-serif" font-size="14" font-weight="900" text-anchor="middle">%</text>
+    <text x="62" y="32" fill="#ffffff" font-family="sans-serif" font-size="11" font-weight="700">EARLY BIRD OFFER</text>
+    <text x="62" y="55" fill="#facc15" font-family="sans-serif" font-size="22" font-weight="900">20% OFF</text>
+  </g>
+
+  <!-- India Gate Silhouette in Background -->
+  <g transform="translate(380, 270)" fill="#78350f" opacity="0.35">
+    <rect x="20" y="60" width="140" height="240" rx="4" />
+    <!-- Center arch cutout -->
+    <path d="M55 300 L55 170 Q90 140 125 170 L125 300 Z" fill="url(#delhiSky)" />
+    <!-- Cornice -->
+    <rect x="10" y="50" width="160" height="15" rx="2" />
+    <rect x="30" y="30" width="120" height="20" rx="2" />
+  </g>
+
+  <!-- Road / Pathway -->
+  <polygon points="120,440 480,440 600,800 0,800" fill="#94a3b8" opacity="0.25" />
+
+  <!-- Female Marathon Runner Running Center-Right -->
+  <g transform="translate(350, 310)">
+    <!-- Head -->
+    <circle cx="95" cy="55" r="22" fill="#d97706" />
+    <!-- Hair bun / ponytail -->
+    <path d="M78 45 C78 28 112 28 112 45 C105 35 85 35 78 45 Z" fill="#0f172a" />
+    <circle cx="114" cy="45" r="8" fill="#0f172a" />
+
+    <!-- Torso: White Times Internet Running Shirt -->
+    <path d="M70 82 L120 82 L125 180 L65 180 Z" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5" />
+    <!-- Arms -->
+    <path d="M70 85 L45 130 L55 135 L76 95 Z" fill="#d97706" />
+    <path d="M120 85 L145 130 L135 135 L114 95 Z" fill="#d97706" />
+
+    <!-- Text on shirt -->
+    <text x="95" y="112" fill="#dc2626" font-family="sans-serif" font-size="8.5" font-weight="900" text-anchor="middle">TIMES</text>
+    <text x="95" y="122" fill="#0f172a" font-family="sans-serif" font-size="7.5" font-weight="800" text-anchor="middle">INTERNET</text>
+
+    <!-- Race Bib -->
+    <rect x="80" y="132" width="30" height="24" rx="2" fill="#fef08a" stroke="#ca8a04" stroke-width="1" />
+    <text x="95" y="148" fill="#0f172a" font-family="sans-serif" font-size="11" font-weight="900" text-anchor="middle">1602</text>
+
+    <!-- Black Running Shorts -->
+    <path d="M65 180 L125 180 L130 230 L100 230 L95 195 L90 230 L60 230 Z" fill="#0f172a" />
+
+    <!-- Running Legs -->
+    <!-- Front Leg -->
+    <path d="M64 230 L74 340 L88 340 L78 230 Z" fill="#d97706" />
+    <rect x="70" y="340" width="30" height="18" rx="6" fill="#dc2626" />
+
+    <!-- Back Leg -->
+    <path d="M116 230 L135 320 L120 325 L102 230 Z" fill="#b45309" />
+    <rect x="130" y="318" width="28" height="16" rx="6" fill="#dc2626" />
+  </g>
+</svg>

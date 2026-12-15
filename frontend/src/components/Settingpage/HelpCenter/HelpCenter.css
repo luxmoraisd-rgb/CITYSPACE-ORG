@@ -1,0 +1,323 @@
+/* ============================================================
+   HelpCenter.css  –  Send us a message / Help Center Page
+   ============================================================ */
+
+.hc-page-wrapper {
+  min-height: 100vh;
+  background: var(--cs-bg-gradient, linear-gradient(180deg, #ffffff 0%, #ffffff 26%, #ffffff 60%, #ffffff 100%));
+  display: flex;
+  flex-direction: column;
+  font-family: var(--cs-font-body, 'Inter', sans-serif);
+  color: var(--cs-text-primary, #18181b);
+  padding-bottom: 3.5rem;
+}
+
+/* ── Top Bar ──────────────────────────────────────────────── */
+.hc-top-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 1.15rem 2rem;
+  background: var(--cs-bg-glass, rgba(255, 255, 255, 0.88));
+  backdrop-filter: blur(12px);
+  border-bottom: 1px solid var(--cs-border, rgba(24, 24, 27, 0.14));
+  position: sticky;
+  top: 0;
+  z-index: 40;
+}
+
+.hc-back-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  background: var(--cs-bg-surface, #ffffff);
+  border: 1px solid var(--cs-border, rgba(24, 24, 27, 0.14));
+  border-radius: 9999px;
+  padding: 0.5rem 1.1rem;
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: var(--cs-text-primary, #18181b);
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.hc-back-btn:hover {
+  background: var(--cs-bg-elevated, #ffffff);
+  border-color: var(--cs-border-accent, rgba(255, 200, 87, 0.48));
+}
+
+.hc-top-title {
+  font-family: var(--cs-font-heading, 'Plus Jakarta Sans', sans-serif);
+  font-size: 1.25rem;
+  font-weight: 700;
+  color: var(--cs-text-primary, #18181b);
+  margin: 0;
+}
+
+.hc-spacer {
+  width: 90px;
+}
+
+/* ── Center Container ─────────────────────────────────────── */
+.hc-container {
+  max-width: 680px;
+  margin: 2rem auto 0;
+  padding: 0 1.25rem;
+  width: 100%;
+}
+
+/* ── Form Card ─────────────────── */
+.hc-card {
+  background: var(--cs-card-gradient, linear-gradient(180deg, #ffffff 0%, #ffffff 100%));
+  border: 1px solid var(--cs-border, rgba(24, 24, 27, 0.14));
+  border-radius: 20px;
+  padding: 2.5rem 2.25rem;
+  box-shadow: var(--cs-shadow-md, 0 12px 30px rgba(24, 24, 27, 0.12));
+  display: flex;
+  flex-direction: column;
+  gap: 1.75rem;
+}
+
+.hc-header-title {
+  font-family: var(--cs-font-heading, 'Plus Jakarta Sans', sans-serif);
+  font-size: 1.85rem;
+  font-weight: 800;
+  color: var(--cs-text-primary, #18181b);
+  margin: 0;
+  letter-spacing: -0.025em;
+}
+
+/* ── Category / What can we help with? ────────────────────── */
+.hc-section-group {
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+}
+
+.hc-group-title {
+  font-size: 0.95rem;
+  font-weight: 700;
+  color: var(--cs-text-primary, #18181b);
+  margin: 0;
+}
+
+.hc-group-subtitle {
+  font-size: 0.82rem;
+  color: var(--cs-text-muted, #71717a);
+  margin: 0 0 0.5rem;
+}
+
+.hc-categories-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 0.75rem;
+}
+
+.hc-category-btn {
+  background: var(--cs-bg-surface, #ffffff);
+  border: 1.5px solid var(--cs-border, rgba(24, 24, 27, 0.14));
+  border-radius: 14px;
+  padding: 1rem 0.5rem 0.85rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  color: var(--cs-text-secondary, #3f3f46);
+  font-family: inherit;
+}
+
+.hc-category-btn:hover:not(.is-selected) {
+  background: var(--cs-bg-elevated, #ffffff);
+  color: var(--cs-text-primary, #18181b);
+}
+
+.hc-category-btn.is-selected {
+  background: #ffffff;
+  border-color: var(--cs-accent, #ffc857);
+  color: var(--cs-accent-bright, #b45309);
+  box-shadow: var(--cs-accent-glow, 0 8px 24px rgba(255, 200, 87, 0.18));
+}
+
+.hc-category-icon {
+  width: 26px;
+  height: 26px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.hc-category-btn.is-selected .hc-category-icon svg path,
+.hc-category-btn.is-selected .hc-category-icon svg rect,
+.hc-category-btn.is-selected .hc-category-icon svg circle {
+  stroke: var(--cs-accent, #ffc857);
+}
+
+.hc-category-btn:not(.is-selected) .hc-category-icon svg path,
+.hc-category-btn:not(.is-selected) .hc-category-icon svg rect,
+.hc-category-btn:not(.is-selected) .hc-category-icon svg circle {
+  stroke: var(--cs-text-muted, #71717a);
+}
+
+.hc-category-label {
+  font-size: 0.82rem;
+  font-weight: 600;
+}
+
+/* ── Form Inputs ──────────────────────────────────────────── */
+.hc-form {
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+}
+
+.hc-form-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1rem;
+}
+
+.hc-input-block {
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+}
+
+.hc-input-label {
+  font-size: 0.86rem;
+  font-weight: 700;
+  color: var(--cs-text-secondary, #3f3f46);
+}
+
+.hc-input {
+  width: 100%;
+  box-sizing: border-box;
+  background: #ffffff;
+  border: 1px solid var(--cs-border-strong, rgba(24, 24, 27, 0.25));
+  border-radius: 10px;
+  padding: 0.75rem 1rem;
+  font-size: 0.88rem;
+  color: var(--cs-text-primary, #18181b);
+  outline: none;
+  font-family: inherit;
+  transition: all 0.2s ease;
+}
+
+.hc-input::placeholder {
+  color: var(--cs-text-muted, #71717a);
+}
+
+.hc-input:focus {
+  background: #ffffff;
+  border-color: var(--cs-accent, #ffc857);
+  box-shadow: 0 0 0 3px var(--cs-accent-soft, rgba(255, 200, 87, 0.14));
+}
+
+.hc-textarea {
+  min-height: 120px;
+  resize: vertical;
+  line-height: 1.5;
+}
+
+/* ── Submit Button ────────────────────────────────────────── */
+.hc-submit-btn {
+  background: linear-gradient(135deg, var(--cs-accent, #ffc857) 0%, var(--cs-accent-bright, #b45309) 100%);
+  border: none;
+  color: #18181b;
+  border-radius: 12px;
+  padding: 0.95rem 1.5rem;
+  font-size: 0.95rem;
+  font-weight: 700;
+  cursor: pointer;
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  transition: all 0.2s ease;
+  box-shadow: var(--cs-accent-glow, 0 8px 24px rgba(255, 200, 87, 0.22));
+  margin-top: 0.5rem;
+}
+
+.hc-submit-btn:hover:not(:disabled) {
+  background: var(--cs-accent-hover, #e5a935);
+  box-shadow: var(--cs-accent-glow, 0 8px 24px rgba(255, 200, 87, 0.32));
+  transform: translateY(-1px);
+}
+
+.hc-submit-btn:disabled {
+  opacity: 0.7;
+  cursor: not-allowed;
+}
+
+.hc-disclaimer {
+  text-align: center;
+  font-size: 0.76rem;
+  color: #9ca3af;
+  margin: 0;
+}
+
+/* ── Success Toast / State ────────────────────────────────── */
+.hc-success-banner {
+  background: #fff8e6;
+  border: 1px solid #fde68a;
+  border-radius: 12px;
+  padding: 1rem 1.25rem;
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  color: #92400e;
+  font-size: 0.88rem;
+  font-weight: 500;
+  animation: hcFadeIn 0.3s ease;
+}
+
+.hc-error-banner {
+  background: #fef2f2;
+  border: 1px solid #fecaca;
+  border-radius: 12px;
+  padding: 0.85rem 1.25rem;
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  color: #991b1b;
+  font-size: 0.85rem;
+  font-weight: 500;
+}
+
+@keyframes hcFadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(-6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* ── Mobile Responsive ────────────────────────────────────── */
+@media (max-width: 640px) {
+  .hc-top-bar {
+    padding: 1rem;
+  }
+  .hc-card {
+    padding: 1.5rem 1.25rem;
+    gap: 1.25rem;
+  }
+  .hc-header-title {
+    font-size: 1.5rem;
+  }
+  .hc-categories-grid {
+    gap: 0.5rem;
+  }
+  .hc-category-btn {
+    padding: 0.75rem 0.25rem;
+  }
+  .hc-form-row {
+    grid-template-columns: 1fr;
+    gap: 1.25rem;
+  }
+}

@@ -1,0 +1,235 @@
+/* ============================================================
+   ActivityFilterBar.css  –  Filter pills bar
+   ============================================================ */
+
+.afb-container {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  overflow-x: auto;
+  padding: 4px 0 14px 0;
+  -webkit-overflow-scrolling: touch;
+  scrollbar-width: none; /* Firefox */
+  flex-wrap: wrap;
+}
+
+.afb-container::-webkit-scrollbar {
+  display: none; /* Chrome, Safari */
+}
+
+/* ── Base Pill Style ──────────────────────────────────────── */
+.afb-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 8px 16px;
+  background: #ffffff;
+  border: 1px solid rgba(24, 24, 27, 0.16);
+  border-radius: 999px;
+  font-size: 13.5px;
+  font-weight: 600;
+  color: #18181b;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: all 0.2s ease;
+  user-select: none;
+  font-family: inherit;
+  flex-shrink: 0;
+  box-shadow: 0 1px 3px rgba(24, 24, 27, 0.06);
+}
+
+.afb-pill:hover {
+  background: #ffffff;
+  border-color: rgba(255, 200, 87, 0.45);
+  transform: translateY(-1px);
+}
+
+/* ── Specific "Filters ˅" button ───────────────────────────── */
+.afb-filter-btn {
+  font-weight: 600;
+  position: relative;
+}
+
+.afb-filter-btn.has-active-filters {
+  background: #ffc857;
+  color: #18181b;
+  border-color: #ffc857;
+  box-shadow: 0 4px 12px rgba(255, 200, 87, 0.25);
+}
+
+.afb-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 14px;
+  color: #3f3f46;
+}
+
+.afb-chevron {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 12px;
+  color: #71717a;
+  margin-left: 2px;
+  transition: transform 0.2s ease;
+}
+
+.afb-filter-btn:hover .afb-chevron {
+  color: #18181b;
+}
+
+.afb-filter-btn.has-active-filters .afb-chevron,
+.afb-filter-btn.has-active-filters .afb-icon {
+  color: #18181b;
+}
+
+.afb-badge-count {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: #18181b;
+  color: #fde68a;
+  font-size: 11px;
+  font-weight: 800;
+  padding: 1px 7px;
+  border-radius: 999px;
+  margin-left: 3px;
+}
+
+/* ── Filter button click background blink animation ───────── */
+@keyframes afb-bg-blink {
+  0% {
+    background-color: #ffffff;
+    box-shadow: 0 0 0 0 rgba(255, 200, 87, 0);
+  }
+  20% {
+    background-color: #ffc857;
+    color: #18181b;
+    border-color: #ffc857;
+    box-shadow: 0 0 0 8px rgba(255, 200, 87, 0.35), 0 0 25px rgba(255, 200, 87, 0.5);
+    transform: scale(0.96);
+  }
+  45% {
+    background-color: #ffffff;
+    color: #18181b;
+    border-color: rgba(24, 24, 27, 0.2);
+    box-shadow: 0 0 0 2px rgba(255, 200, 87, 0.2);
+    transform: scale(1.02);
+  }
+  70% {
+    background-color: #ffc857;
+    color: #18181b;
+    border-color: #ffc857;
+    box-shadow: 0 0 0 10px rgba(255, 200, 87, 0.4), 0 0 30px rgba(255, 200, 87, 0.65);
+    transform: scale(0.97);
+  }
+  100% {
+    background-color: #ffffff;
+    color: #18181b;
+    border-color: rgba(24, 24, 27, 0.16);
+    box-shadow: 0 0 0 0 rgba(255, 200, 87, 0);
+    transform: scale(1);
+  }
+}
+
+@keyframes afb-bg-blink-active {
+  0% {
+    background-color: #ffc857;
+    box-shadow: 0 0 0 0 rgba(255, 200, 87, 0);
+  }
+  20% {
+    background-color: #ffc857;
+    box-shadow: 0 0 0 8px rgba(255, 200, 87, 0.35), 0 0 25px rgba(255, 200, 87, 0.55);
+    transform: scale(0.96);
+  }
+  45% {
+    background-color: #ffc857;
+    box-shadow: 0 0 0 3px rgba(255, 200, 87, 0.2);
+    transform: scale(1.02);
+  }
+  70% {
+    background-color: #ffc857;
+    box-shadow: 0 0 0 10px rgba(255, 200, 87, 0.4), 0 0 30px rgba(255, 200, 87, 0.65);
+    transform: scale(0.97);
+  }
+  100% {
+    background-color: #ffc857;
+    box-shadow: 0 0 0 0 rgba(255, 200, 87, 0);
+    transform: scale(1);
+  }
+}
+
+.afb-filter-btn.is-blinking {
+  border-color: #ffc857;
+}
+
+.afb-filter-btn.has-active-filters.is-blinking {
+  border-color: #ffc857;
+}
+
+.afb-filter-btn.is-blinking .afb-icon,
+.afb-filter-btn.is-blinking .afb-chevron {
+  color: inherit;
+}
+
+/* ── Active Tag Pill (removable chip) ──────────────────────── */
+.afb-active-tag {
+  background: #ffc857;
+  color: #18181b;
+  border-color: rgba(24, 24, 27, 0.2);
+  padding: 7px 14px;
+  gap: 7px;
+}
+
+.afb-active-tag:hover {
+  background: #e5a935;
+  border-color: #e5a935;
+  color: #18181b;
+}
+
+.afb-remove-icon {
+  font-size: 13px;
+  color: #18181b;
+  transition: color 0.15s, transform 0.15s;
+}
+
+.afb-active-tag:hover .afb-remove-icon {
+  color: #ffffff;
+  transform: scale(1.15);
+}
+
+/* ── Quick Clear All text button ──────────────────────────── */
+.afb-clear-all-link {
+  background: rgba(247, 252, 250, 0.9);
+  border: 1px solid rgba(24, 24, 27, 0.2);
+  color: #3f3f46;
+  font-size: 12.5px;
+  font-weight: 600;
+  cursor: pointer;
+  padding: 7px 14px;
+  border-radius: 999px;
+  white-space: nowrap;
+  transition: all 0.2s ease;
+}
+
+.afb-clear-all-link:hover {
+  background: rgba(225, 29, 72, 0.1);
+  border-color: #e11d48;
+  color: #be123c;
+}
+
+/* --- CitySpace Unified Typography & Motion --- */
+.ap-page-title,
+.ea-section-title,
+.aa-title,
+.ac-title,
+.acp-banner-title,
+.adp-title,
+.adp-sec-title,
+.abp-title,
+.ac-success-title,
+.afm-title,
+.ea-cat-name {
+  font-family: var(--cs-font-heading, 'Plus Jakarta Sans', sans-serif);
+}

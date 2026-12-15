@@ -1,0 +1,566 @@
+.store-page-root {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+  width: 100%;
+  flex: 1 0 auto;
+}
+
+.store-page-root .common-hero-root .featured-banner {
+  height: calc(100vh - 68px);
+  height: calc(100svh - 68px);
+  min-height: 500px;
+}
+
+.store-page-root .common-hero-root img.featured-banner-media {
+  animation: none;
+  will-change: auto;
+}
+
+.store-page-root .common-hero-root .featured-banner-overlay {
+  display: none;
+}
+
+/* ═══════════════════════════════════════════════════════════
+   Store Listing Page — Store.css
+═══════════════════════════════════════════════════════════ */
+
+.store-page-container {
+  width: 100%;
+  max-width: 100%;
+  padding: 24px 20px 60px;
+  background: var(--cs-bg-gradient, linear-gradient(180deg, #ffffff 0%, #ffffff 26%, #ffffff 60%, #ffffff 100%));
+  color: #18181b;
+  animation: csPageFadeIn 0.38s cubic-bezier(0.16, 1, 0.3, 1) both;
+  font-family: var(--cs-font-body, 'Inter', sans-serif);
+  box-sizing: border-box;
+  overflow-x: hidden;
+  flex: 1 0 auto;
+}
+
+/* ── Shop by Category ─────────────────────────────────────── */
+.store-categories-section {
+  margin-bottom: 40px;
+}
+.store-categories-section h2 {
+  font-size: 22px;
+  font-weight: 700;
+  margin-bottom: 24px;
+  color: #18181b;
+  font-family: var(--cs-font-heading, 'Plus Jakarta Sans', sans-serif);
+}
+
+/* Marquee */
+.category-marquee {
+  overflow: hidden;
+  width: 100%;
+  position: relative;
+  padding: 10px 0 28px; /* extra bottom space so the card shadow isn't clipped */
+}
+.category-marquee-track {
+  display: flex;
+  width: max-content;
+  animation: scrollMarquee 28s linear infinite;
+  will-change: transform;
+}
+.category-marquee:hover .category-marquee-track,
+.category-marquee:focus-within .category-marquee-track {
+  animation-play-state: paused;
+}
+.category-marquee-track--single {
+  display: flex;
+  width: 100%;
+}
+@keyframes scrollMarquee {
+  0% {
+    transform: translateX(0);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
+}
+.category-marquee-group {
+  display: flex;
+  flex: 0 0 auto;
+  flex-shrink: 0;
+  align-items: flex-start;
+  gap: 16px;
+  padding-right: 16px;
+}
+
+/* Category card */
+.category-card {
+  position: relative;
+  flex: 0 0 auto;
+  width: clamp(150px, 14vw, 200px);
+  aspect-ratio: 4 / 5;
+  height: auto;
+  background: #18181b;
+  padding: 0;
+  text-align: left;
+  cursor: pointer;
+  border: 1px solid rgba(24, 24, 27, 0.08);
+  border-radius: 18px;
+  outline: none;
+  font-family: inherit;
+  display: block;
+  overflow: hidden;
+  box-shadow: 0 6px 16px rgba(24, 24, 27, 0.12);
+  transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1),
+    box-shadow 0.3s ease,
+    border-color 0.3s ease;
+}
+.category-card::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, rgba(0, 0, 0, 0) 45%, rgba(0, 0, 0, 0.78) 100%);
+  pointer-events: none;
+  z-index: 1;
+}
+.category-card:hover {
+  transform: translateY(-5px);
+  border-color: #ffc857;
+  box-shadow: 0 14px 28px rgba(24, 24, 27, 0.2);
+}
+.category-img-container {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  border-radius: 0;
+  border: none;
+  padding: 0;
+  background: #ffffff;
+  overflow: hidden;
+  box-sizing: border-box;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.category-img-container img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: 0;
+  display: block;
+  transition: transform 0.45s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.category-card:hover .category-img-container img {
+  transform: scale(1.06);
+}
+.category-name {
+  position: absolute;
+  left: 14px;
+  right: 14px;
+  bottom: 14px;
+  z-index: 2;
+  font-size: 15px;
+  font-weight: 700;
+  margin: 0;
+  color: #ffffff;
+  font-family: var(--cs-font-heading, 'Plus Jakarta Sans', sans-serif);
+  display: block;
+  text-align: left;
+  text-transform: capitalize;
+  text-shadow: 0 2px 8px rgba(0, 0, 0, 0.45);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* Yellow accent line under the name */
+.category-name::after {
+  content: "";
+  display: block;
+  width: 22px;
+  height: 3px;
+  margin-top: 6px;
+  border-radius: 2px;
+  background: #ffc857;
+  transition: width 0.3s ease;
+}
+.category-card:hover .category-name::after {
+  width: 44px;
+}
+
+/* ── All Stores Section ───────────────────────────────────── */
+.all-stores-section {
+  margin-bottom: 8px;
+}
+.all-stores-section h2 {
+  font-size: 22px;
+  font-weight: 700;
+  color: #18181b;
+  font-family: var(--cs-font-heading, 'Plus Jakarta Sans', sans-serif);
+}
+
+/* ── Stores Grid (Always 4 in a row on desktop) ─────────────── */
+.stores-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 20px;
+}
+
+@media (max-width: 1024px) {
+  .stores-grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 16px;
+  }
+}
+
+@media (max-width: 520px) {
+  .stores-grid {
+    grid-template-columns: 1fr;
+    gap: 16px;
+  }
+  .store-page-container {
+    padding: 16px 12px 40px;
+  }
+}
+
+/* ── Store Card (Play Page Style) ─────────────────────────── */
+.store-card {
+  position: relative;
+  border-radius: 20px;
+  overflow: hidden;
+  background: linear-gradient(155deg, #ffffff 0%, #ffffff 52%, #ffffff 100%);
+  border: 1.5px solid rgba(255, 200, 87, 0.12);
+  box-shadow: 0 4px 18px rgba(24, 24, 27, 0.1);
+  animation: csCardFadeInUp 0.45s cubic-bezier(0.16, 1, 0.3, 1) both;
+  transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1),
+    box-shadow 0.35s ease,
+    border-color 0.35s ease;
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  min-height: 380px;
+  text-decoration: none;
+  color: inherit;
+  text-align: left;
+  box-sizing: border-box;
+  will-change: transform, box-shadow;
+}
+
+.store-card:hover {
+  transform: translateY(-6px);
+  border-color: #ffc857;
+  box-shadow: 0 20px 42px rgba(24, 24, 27, 0.18), 0 0 16px rgba(255, 200, 87, 0.22);
+}
+
+/* Card image */
+.store-card .district-venue-img-wrap {
+  height: 195px;
+  overflow: hidden;
+  position: relative;
+  background: #ffffff;
+  width: 100%;
+}
+
+.store-card .district-venue-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+  filter: contrast(1.06) saturate(1.12);
+  transition: transform 0.4s ease, filter 0.3s ease;
+  will-change: transform;
+}
+
+.store-card:hover .district-venue-img {
+  transform: scale(1.04);
+  filter: contrast(1.1) saturate(1.22);
+}
+
+.store-card .district-venue-img-wrap::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: -130%;
+  width: 70%;
+  height: 100%;
+  background: linear-gradient(
+    115deg,
+    transparent 0%,
+    rgba(255, 255, 255, 0.03) 30%,
+    rgba(255, 255, 255, 0.18) 50%,
+    rgba(255, 255, 255, 0.03) 70%,
+    transparent 100%
+  );
+  transform: skewX(-25deg);
+  pointer-events: none;
+  z-index: 3;
+  animation: venueSheenSweep 6s ease-in-out infinite;
+}
+
+/* Badges */
+.store-card .card-top-badges {
+  position: absolute;
+  top: 10px;
+  left: 10px;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 5px;
+  max-width: calc(100% - 56px);
+  z-index: 4;
+  pointer-events: none;
+}
+
+.store-card .card-sport-badge {
+  background: rgba(24, 24, 27, 0.88);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  color: #ffffff;
+  font-size: 11px;
+  font-weight: 700;
+  padding: 4px 9px;
+  border-radius: 20px;
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  letter-spacing: 0.2px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  max-width: 100%;
+}
+
+.store-card .card-custom-badge {
+  color: #ffffff;
+  font-size: 9.5px;
+  font-weight: 800;
+  padding: 3px 8px;
+  border-radius: 6px;
+  letter-spacing: 0.5px;
+  text-transform: uppercase;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.3);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  max-width: 100%;
+}
+
+.store-card .card-slot-banner {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  background: linear-gradient(180deg, transparent 0%, rgba(24, 24, 27, 0.95) 100%);
+  color: #ffc857;
+  font-size: 11px;
+  font-weight: 700;
+  padding: 20px 12px 7px;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  z-index: 2;
+}
+
+.store-card .slot-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: #ffc857;
+  box-shadow: 0 0 8px #ffc857;
+  flex-shrink: 0;
+  animation: slotDotPulse 2s ease-in-out infinite;
+}
+
+/* Card Body */
+.store-card .district-venue-body {
+  padding: 15px 16px 16px;
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+}
+
+.store-card .district-venue-title-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 5px;
+}
+
+.store-card .district-venue-rating-row {
+  display: flex;
+  align-items: center;
+  margin-bottom: 6px;
+}
+
+.store-card .card-top-badges,
+.store-card .district-venue-features {
+  display: none !important;
+}
+
+.store-card .district-venue-title-wrap {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  min-width: 0;
+  flex: 1;
+}
+
+.store-card .district-venue-rating-pill {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  background: #fff8ee;
+  border: 1.2px solid #fed7aa;
+  color: #b45309;
+  font-size: 12.5px;
+  font-weight: 800;
+  padding: 3px 9px;
+  border-radius: 9999px;
+  flex-shrink: 0;
+  white-space: nowrap;
+  line-height: 1;
+  box-shadow: 0 1px 2px rgba(180, 83, 9, 0.08);
+  letter-spacing: 0.2px;
+}
+
+.store-card .district-venue-title {
+  font-size: 16px;
+  font-weight: 700;
+  color: #18181b;
+  margin: 0;
+  line-height: 1.35;
+  height: 22px;
+  min-height: 22px;
+  max-height: 22px;
+  display: -webkit-box;
+  -webkit-line-clamp: 1;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  transition: color 0.2s ease;
+  font-family: var(--cs-font-heading, 'Plus Jakarta Sans', sans-serif);
+}
+
+.store-card:hover .district-venue-title {
+  color: #b45309;
+}
+
+.store-card .venue-verified-badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 16px;
+  height: 16px;
+  background: #ffc857;
+  color: #18181b;
+  border-radius: 50%;
+  font-size: 10px;
+  font-weight: 800;
+  flex-shrink: 0;
+  margin-top: 2px;
+}
+
+.store-card .district-venue-subtitle {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 12.5px;
+  color: #71717a;
+  margin: 0 0 10px;
+  height: 18px;
+  line-height: 18px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.store-card .venue-sub-icon {
+  width: 13px;
+  height: 13px;
+  color: #b45309;
+  flex-shrink: 0;
+}
+
+.store-card .district-venue-features {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-bottom: 14px;
+}
+
+.store-card .venue-feature-pill {
+  background: #ffffff;
+  border: 1px solid rgba(255, 200, 87, 0.12);
+  color: #71717a;
+  font-size: 11px;
+  font-weight: 500;
+  padding: 3px 8px;
+  border-radius: 6px;
+  white-space: nowrap;
+  transition: all 0.2s ease;
+}
+
+.store-card:hover .venue-feature-pill {
+  border-color: rgba(255, 200, 87, 0.25);
+  color: #18181b;
+}
+
+.store-card .district-venue-footer {
+  margin-top: auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding-top: 12px;
+  border-top: 1px solid rgba(255, 200, 87, 0.12);
+}
+
+.store-card .district-venue-price-wrap {
+  display: flex;
+  flex-direction: column;
+}
+
+.store-card .price-sub-label {
+  font-size: 10px;
+  color: #71717a;
+  text-transform: uppercase;
+  font-weight: 600;
+  letter-spacing: 0.3px;
+}
+
+.store-card .district-venue-price {
+  font-size: 15px;
+  font-weight: 800;
+  color: #b45309;
+  font-family: var(--cs-font-heading, 'Plus Jakarta Sans', sans-serif);
+}
+
+.store-card .card-book-now-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  background: #ffc857;
+  color: #18181b;
+  border: none;
+  font-size: 12.5px;
+  font-weight: 700;
+  padding: 7px 14px;
+  border-radius: 10px;
+  cursor: pointer;
+  transition: all 0.18s ease;
+  line-height: 1;
+  font-family: var(--cs-font-heading, 'Plus Jakarta Sans', sans-serif);
+}
+
+.store-card:hover .card-book-now-btn {
+  background: #ffc857;
+  transform: translateX(1px);
+  box-shadow: 0 4px 10px rgba(255, 200, 87, 0.25);
+}
+
+.store-card .book-btn-arrow {
+  transition: transform 0.18s ease;
+}
+
+.store-card:hover .book-btn-arrow {
+  transform: translateX(3px);
+}
+
+/* ── Utilities ────────────────────────────────────────────── */
+.pin-icon { color: #71717a; }
+.no-result { color: #be123c !important; }

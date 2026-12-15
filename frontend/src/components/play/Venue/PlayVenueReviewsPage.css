@@ -1,0 +1,378 @@
+/* ========================================================
+   Play Venue Full Reviews / Comments Page Styles
+   ======================================================== */
+
+.play-venue-reviews-page {
+  width: 100%;
+  max-width: 100%;
+  min-height: 100vh;
+  margin: 0;
+  padding: 24px clamp(20px, 3.5vw, 60px) 80px;
+  background: var(--cs-bg-gradient, linear-gradient(180deg, #ffffff 0%, #ffffff 26%, #ffffff 60%, #ffffff 100%));
+  color: #18181b;
+  font-family: var(--cs-font-body, 'Inter', sans-serif);
+  box-sizing: border-box;
+}
+
+/* Top Bar */
+.reviews-page-topbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding-bottom: 20px;
+  border-bottom: 1px solid rgba(255, 200, 87, 0.12);
+  margin-bottom: 32px;
+}
+
+.reviews-page-back-btn {
+  background: #ffffff;
+  border: 1px solid rgba(255, 200, 87, 0.2);
+  color: #27272a;
+  font-size: 14px;
+  font-weight: 600;
+  padding: 8px 18px;
+  border-radius: 20px;
+  cursor: pointer;
+  transition: all 0.18s ease;
+  white-space: nowrap;
+}
+
+.reviews-page-back-btn:hover {
+  background: #ffffff;
+  color: #18181b;
+  transform: translateX(-2px);
+}
+
+.reviews-page-top-title {
+  font-size: clamp(18px, 2.2vw, 24px);
+  font-weight: 800;
+  color: #18181b;
+  margin: 0;
+  text-align: center;
+  flex: 1;
+}
+
+.reviews-page-book-btn {
+  background: #ffc857;
+  color: #18181b;
+  border: none;
+  font-size: 14px;
+  font-weight: 700;
+  padding: 9px 22px;
+  border-radius: 20px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  box-shadow: 0 4px 14px rgba(255, 200, 87, 0.3);
+  white-space: nowrap;
+}
+
+.reviews-page-book-btn:hover {
+  background: #ffd479;
+  transform: translateY(-1px);
+}
+
+/* Container Layout */
+.reviews-page-container {
+  display: grid;
+  grid-template-columns: 360px 1fr;
+  gap: 36px;
+  align-items: start;
+}
+
+@media (max-width: 900px) {
+  .reviews-page-container {
+    grid-template-columns: 1fr;
+    gap: 28px;
+  }
+}
+
+/* Left Column: Summary Card */
+.reviews-summary-card {
+  background: linear-gradient(155deg, #ffffff 0%, #ffffff 52%, #ffffff 100%);
+  border: 1px solid #ffffff;
+  border-radius: 16px;
+  padding: 26px 24px;
+  box-shadow: 0 12px 30px rgba(24, 24, 27, 0.1);
+  position: sticky;
+  top: 24px;
+}
+
+.reviews-summary-heading {
+  font-size: 18px;
+  font-weight: 700;
+  color: #18181b;
+  margin: 0 0 14px;
+}
+
+.reviews-summary-score-line {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+}
+
+.reviews-summary-big-score {
+  font-size: 48px;
+  font-weight: 900;
+  color: #18181b;
+  line-height: 1;
+}
+
+.reviews-summary-star {
+  font-size: 32px;
+  color: #f59e0b;
+}
+
+.reviews-summary-total-label {
+  font-size: 14px;
+  font-weight: 600;
+  color: #3f3f46;
+  margin: 8px 0 6px;
+}
+
+.reviews-summary-policy-note {
+  font-size: 12.5px;
+  color: #71717a;
+  margin: 0 0 24px;
+  line-height: 1.4;
+}
+
+/* Breakdown Bars */
+.reviews-page-breakdown-card {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding-top: 18px;
+  border-top: 1px solid rgba(255, 200, 87, 0.12);
+}
+
+.reviews-bar-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.reviews-bar-label {
+  font-size: 13.5px;
+  font-weight: 500;
+  color: #3f3f46;
+  width: 74px;
+  flex-shrink: 0;
+}
+
+.reviews-bar-track {
+  flex: 1;
+  height: 6px;
+  background: #fff8e6;
+  border-radius: 9999px;
+  overflow: hidden;
+}
+
+.reviews-bar-fill {
+  height: 100%;
+  background: #ffc857;
+  border-radius: 9999px;
+  transition: width 0.4s ease;
+}
+
+.reviews-bar-count {
+  font-size: 13px;
+  font-weight: 600;
+  color: #71717a;
+  width: 20px;
+  text-align: right;
+  flex-shrink: 0;
+}
+
+/* Right Column: Filter Pills + Comments */
+.reviews-page-list-col {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.reviews-filter-pills-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.reviews-pill {
+  background: #fff8e6;
+  border: 1px solid rgba(255, 200, 87, 0.2);
+  color: #71717a;
+  font-size: 13px;
+  font-weight: 600;
+  padding: 7px 16px;
+  border-radius: 20px;
+  cursor: pointer;
+  transition: all 0.18s ease;
+}
+
+.reviews-pill:hover {
+  background: #fff8e6;
+  color: #18181b;
+}
+
+.reviews-pill.active {
+  background: #ffc857;
+  border-color: #ffc857;
+  color: #18181b;
+  box-shadow: 0 2px 10px rgba(255, 200, 87, 0.35);
+}
+
+/* Cards List */
+.reviews-page-cards {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.reviews-page-card-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 16px;
+  background: #fff8e6;
+  border: 1px solid #ffffff;
+  border-radius: 14px;
+  padding: 20px 22px;
+  box-shadow: 0 4px 16px rgba(24, 24, 27, 0.09);
+  transition: transform 0.18s ease, border-color 0.18s ease;
+}
+
+.reviews-page-card-item:hover {
+  transform: translateY(-2px);
+  border-color: rgba(255, 200, 87, 0.3);
+}
+
+.reviews-avatar-circle {
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  background: #fff8e6;
+  color: #71717a;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  padding: 9px;
+}
+
+.reviews-avatar-circle svg {
+  width: 100%;
+  height: 100%;
+}
+
+.reviews-card-body {
+  flex: 1;
+}
+
+.reviews-card-header-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.reviews-author-name {
+  font-size: 15px;
+  font-weight: 700;
+  color: #18181b;
+}
+
+.reviews-separator-dot {
+  color: #71717a;
+  font-size: 14px;
+}
+
+.reviews-score-badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 2px 8px;
+  border-radius: 4px;
+  font-size: 12px;
+  font-weight: 700;
+  color: #ffffff;
+  line-height: 1.2;
+}
+
+.reviews-score-badge.green {
+  background: #ffc857;
+}
+
+.reviews-score-badge.blue {
+  background: #b45309;
+}
+
+.reviews-score-badge.red {
+  background: #dc2626;
+}
+
+.reviews-posted-date {
+  font-size: 12.5px;
+  color: #71717a;
+  margin-top: 3px;
+}
+
+.reviews-comment-text {
+  font-size: 14px;
+  color: #3f3f46;
+  line-height: 1.6;
+  margin: 12px 0 0;
+}
+
+.reviews-empty-state {
+  background: #fff8e6;
+  border: 1px dashed rgba(255, 200, 87, 0.2);
+  border-radius: 14px;
+  padding: 40px;
+  text-align: center;
+  color: #71717a;
+  font-size: 14.5px;
+}
+
+.reviews-page-loading {
+  min-height: 60vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+  color: #71717a;
+}
+
+.reviews-page-spinner {
+  width: 38px;
+  height: 38px;
+  border: 3px solid rgba(255, 200, 87, 0.18);
+  border-top-color: #ffc857;
+  border-radius: 50%;
+  animation: spinReviewPage 0.8s linear infinite;
+}
+
+@keyframes spinReviewPage {
+  to { transform: rotate(360deg); }
+}
+
+/* --- CitySpace Unified Typography & Motion --- */
+.play-hero-main-title,
+.explore-sports-title,
+.section-main-title,
+.play-steps-heading,
+.venue-hero-title,
+.reviews-page-title,
+.sporting-title,
+.ticket-category-name,
+.invoice-event-title,
+.confirmation-title,
+.cancel-modal-title,
+.filter-modal-title,
+.district-venue-title,
+.sporting-event-title,
+.sport-name {
+  font-family: var(--cs-font-heading, 'Plus Jakarta Sans', sans-serif);
+}
+.play-venue-reviews-page {
+  animation: csPageFadeIn 0.38s cubic-bezier(0.16, 1, 0.3, 1) both;
+}

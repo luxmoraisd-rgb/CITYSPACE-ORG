@@ -1,0 +1,79 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 800" width="100%" height="100%">
+  <defs>
+    <radialGradient id="limeNeon" cx="50%" cy="45%" r="65%">
+      <stop offset="0%" stop-color="#bef264" />
+      <stop offset="60%" stop-color="#84cc16" />
+      <stop offset="100%" stop-color="#4d7c0f" />
+    </radialGradient>
+    <linearGradient id="chrome3D" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#ffffff" />
+      <stop offset="25%" stop-color="#cbd5e1" />
+      <stop offset="48%" stop-color="#334155" />
+      <stop offset="52%" stop-color="#0f172a" />
+      <stop offset="65%" stop-color="#94a3b8" />
+      <stop offset="100%" stop-color="#f8fafc" />
+    </linearGradient>
+  </defs>
+
+  <rect width="600" height="800" fill="url(#limeNeon)" />
+
+  <!-- Background Loudspeakers -->
+  <g transform="translate(140, 160)" stroke="#1e293b" stroke-width="4">
+    <ellipse cx="0" cy="0" rx="90" ry="70" fill="#0f172a" />
+    <ellipse cx="0" cy="0" rx="60" ry="45" fill="#334155" />
+    <circle cx="0" cy="0" r="25" fill="#94a3b8" />
+  </g>
+  <g transform="translate(460, 160)" stroke="#1e293b" stroke-width="4">
+    <ellipse cx="0" cy="0" rx="90" ry="70" fill="#0f172a" />
+    <ellipse cx="0" cy="0" rx="60" ry="45" fill="#334155" />
+    <circle cx="0" cy="0" r="25" fill="#94a3b8" />
+  </g>
+
+  <!-- Header: BLOT! PRESENTS -->
+  <g transform="translate(300, 110)">
+    <text x="0" y="0" text-anchor="middle" fill="#0f172a" font-family="'Impact', Arial Black, sans-serif" font-size="24" letter-spacing="4">
+      BLOT! PRESENTS
+    </text>
+  </g>
+
+  <!-- Big Chrome Y2K Title: STANDARD 2000 -->
+  <g transform="translate(300, 210)">
+    <text x="0" y="0" text-anchor="middle" fill="url(#chrome3D)" stroke="#0f172a" stroke-width="6" font-family="'Impact', Arial Black, sans-serif" font-size="64" letter-spacing="4">
+      STANDARD
+    </text>
+    <text x="0" y="105" text-anchor="middle" fill="url(#chrome3D)" stroke="#0f172a" stroke-width="8" font-family="'Impact', Arial Black, sans-serif" font-size="110" letter-spacing="4">
+      2000
+    </text>
+  </g>
+
+  <!-- Y2K Gadgets: CD Disc, Flip Phone, Metallic Dancer -->
+  <!-- CD Disc Left -->
+  <g transform="translate(180, 480)">
+    <circle cx="0" cy="0" r="60" fill="url(#chrome3D)" stroke="#0f172a" stroke-width="3" />
+    <circle cx="0" cy="0" r="20" fill="#bef264" stroke="#0f172a" stroke-width="3" />
+  </g>
+
+  <!-- Retro Flip Phone Center -->
+  <g transform="translate(300, 480)">
+    <rect x="-24" y="-70" width="48" height="60" rx="6" fill="#1e293b" stroke="#f8fafc" stroke-width="3" />
+    <rect x="-18" y="-62" width="36" height="34" rx="3" fill="#22c55e" />
+    <rect x="-24" y="-6" width="48" height="70" rx="6" fill="#334155" stroke="#f8fafc" stroke-width="3" />
+    <!-- Antenna -->
+    <line x1="16" y1="-70" x2="16" y2="-100" stroke="#f8fafc" stroke-width="4" stroke-linecap="round" />
+  </g>
+
+  <!-- Metallic Silver Y2K Dancers on Sides -->
+  <!-- Left Dancer -->
+  <g transform="translate(140, 600)">
+    <ellipse cx="0" cy="-60" rx="14" ry="18" fill="url(#chrome3D)" />
+    <path d="M-25 -30 L25 -30 L35 70 L-35 70 Z" fill="url(#chrome3D)" stroke="#0f172a" stroke-width="3" />
+    <line x1="-25" y1="-20" x2="-60" y2="40" stroke="#0f172a" stroke-width="6" stroke-linecap="round" />
+  </g>
+
+  <!-- Right Dancer -->
+  <g transform="translate(460, 600)">
+    <ellipse cx="0" cy="-60" rx="14" ry="18" fill="url(#chrome3D)" />
+    <path d="M-25 -30 L25 -30 L35 70 L-35 70 Z" fill="url(#chrome3D)" stroke="#0f172a" stroke-width="3" />
+    <line x1="25" y1="-20" x2="60" y2="40" stroke="#0f172a" stroke-width="6" stroke-linecap="round" />
+  </g>
+</svg>

@@ -1,0 +1,83 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 800" width="100%" height="100%">
+  <defs>
+    <radialGradient id="signalRedSpot" cx="50%" cy="55%" r="60%">
+      <stop offset="0%" stop-color="#7f1d1d" stop-opacity="0.6" />
+      <stop offset="40%" stop-color="#450a0a" stop-opacity="0.8" />
+      <stop offset="85%" stop-color="#0f0202" />
+      <stop offset="100%" stop-color="#000000" />
+    </radialGradient>
+  </defs>
+
+  <rect width="600" height="800" fill="#000000" />
+  <rect width="600" height="800" fill="url(#signalRedSpot)" />
+
+  <!-- Top Sponsors -->
+  <g transform="translate(60, 60)" fill="#ffffff" font-family="-apple-system, BlinkMacSystemFont, sans-serif">
+    <text x="0" y="0" font-size="14" font-weight="900" letter-spacing="3">
+      SMOKE LAB
+    </text>
+    <circle cx="150" cy="-4" r="10" fill="none" stroke="#ffffff" stroke-width="2" />
+    <text x="150" y="0" text-anchor="middle" font-size="9" font-weight="900">PCO</text>
+    <text x="180" y="0" font-size="14" font-weight="900" letter-spacing="2">
+      LOCALS A&amp;R
+    </text>
+  </g>
+
+  <!-- Big Title: SIGNAL RECEIVED -->
+  <g transform="translate(60, 140)">
+    <text x="0" y="0" fill="#f8fafc" font-family="'Impact', Arial Black, sans-serif" font-size="56" letter-spacing="3">
+      SIGNAL
+    </text>
+    <text x="0" y="55" fill="#f8fafc" font-family="'Impact', Arial Black, sans-serif" font-size="52" letter-spacing="3">
+      RECEIVED
+    </text>
+    <rect x="330" y="70" width="150" height="18" fill="#dc2626" rx="2" />
+    <text x="405" y="83" text-anchor="middle" fill="#ffffff" font-family="sans-serif" font-size="9" font-weight="900" letter-spacing="1">
+      SEASON 1 FINALE SPECIAL
+    </text>
+  </g>
+
+  <!-- Artist Portrait in Turtleneck & Glasses -->
+  <g transform="translate(360, 440)">
+    <!-- Shoulders & Turtleneck -->
+    <path d="M-150 180 L-100 40 L-40 20 L40 20 L100 40 L150 180 Z" fill="#18181b" />
+    <rect x="-45" y="-10" width="90" height="50" rx="6" fill="#27272a" />
+    
+    <!-- Head -->
+    <ellipse cx="0" cy="-70" rx="55" ry="65" fill="#fed7aa" />
+    <!-- Hair -->
+    <path d="M-60 -90 C-50 -150 50 -150 60 -90 L55 -65 L-55 -65 Z" fill="#1e1e24" />
+
+    <!-- Glasses Frame -->
+    <rect x="-42" y="-80" width="34" height="26" rx="4" fill="none" stroke="#f8fafc" stroke-width="3" />
+    <rect x="8" y="-80" width="34" height="26" rx="4" fill="none" stroke="#f8fafc" stroke-width="3" />
+    <line x1="-8" y1="-70" x2="8" y2="-70" stroke="#f8fafc" stroke-width="3" />
+    <!-- Eyes -->
+    <circle cx="-25" cy="-68" r="4" fill="#0f172a" />
+    <circle cx="25" cy="-68" r="4" fill="#0f172a" />
+  </g>
+
+  <!-- Left Bottom Roster: SOHRAB, ARRA ATOM -->
+  <g transform="translate(60, 640)" fill="#f87171" font-family="'Impact', Arial Black, sans-serif">
+    <text x="0" y="0" font-size="34" letter-spacing="2">
+      SOHRAB
+    </text>
+    <text x="135" y="-8" font-size="11" font-family="sans-serif" font-weight="700" fill="#fca5a5">(VINYL SET)</text>
+    <text x="0" y="38" font-size="34" letter-spacing="2">
+      ARRA
+    </text>
+    <text x="0" y="74" font-size="34" letter-spacing="2">
+      ATOM
+    </text>
+  </g>
+
+  <!-- Right Bottom Info: PCO, VASANT VIHAR, USS -->
+  <g transform="translate(420, 680)" fill="#ffffff" font-family="sans-serif">
+    <text x="0" y="0" font-size="11" font-weight="800" letter-spacing="1">
+      PCO, VASANT VIHAR
+    </text>
+    <text x="0" y="24" font-size="16" font-weight="900" letter-spacing="4">
+      USS
+    </text>
+  </g>
+</svg>

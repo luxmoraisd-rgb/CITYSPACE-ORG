@@ -1,0 +1,9 @@
+/* ============================================================
+   BookingsPaymentsCard.css  –  Bookings & Payments section styles
+   ============================================================ */
+
+/* Refund row – subtle amber tint */
+.sp-refund-label {
+  color: #d97706;
+  font-weight: 600;
+}

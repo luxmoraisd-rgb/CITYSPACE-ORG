@@ -1,0 +1,77 @@
+.legal-page {
+  min-height: 100vh;
+  box-sizing: border-box;
+  padding: 2.5rem 1rem;
+  background: var(--cs-bg-gradient, linear-gradient(180deg, #ffffff 0%, #ffffff 26%, #ffffff 60%, #ffffff 100%));
+  font-family: var(--cs-font-body, 'Inter', sans-serif);
+  animation: csPageFadeIn 0.35s var(--cs-ease-out, cubic-bezier(0.16, 1, 0.3, 1)) both;
+}
+
+.legal-card {
+  width: min(760px, 100%);
+  margin: 0 auto;
+  box-sizing: border-box;
+  padding: 2.25rem;
+  border: 1px solid var(--cs-border, rgba(24, 24, 27, 0.14));
+  border-radius: var(--cs-radius-lg, 16px);
+  background: var(--cs-card-gradient, linear-gradient(180deg, #ffffff 0%, #ffffff 100%));
+  box-shadow: var(--cs-shadow-lg, 0 22px 50px rgba(24, 24, 27, 0.14));
+  color: var(--cs-text-primary, #18181b);
+}
+
+.legal-card h1 {
+  margin: 1rem 0 0.5rem;
+  font-family: var(--cs-font-heading, 'Plus Jakarta Sans', sans-serif);
+  font-size: 2rem;
+  color: var(--cs-text-primary, #18181b);
+  letter-spacing: -0.02em;
+}
+
+.legal-intro {
+  margin-bottom: 1.5rem;
+  color: var(--cs-text-secondary, #3f3f46);
+}
+
+.legal-back-link {
+  color: var(--cs-accent-bright, #b45309);
+  font-family: var(--cs-font-heading, 'Plus Jakarta Sans', sans-serif);
+  font-weight: 700;
+  text-decoration: none;
+  transition: color var(--cs-transition-fast, 180ms cubic-bezier(0.16, 1, 0.3, 1));
+}
+
+.legal-back-link:hover {
+  color: var(--cs-text-primary, #18181b);
+}
+
+.legal-section {
+  margin-top: 1.25rem;
+}
+
+.legal-section h2 {
+  margin-bottom: 0.35rem;
+  font-family: var(--cs-font-heading, 'Plus Jakarta Sans', sans-serif);
+  font-size: 1.05rem;
+  color: var(--cs-text-primary, #18181b);
+}
+
+.legal-section p {
+  line-height: 1.65;
+  color: var(--cs-text-secondary, #3f3f46);
+}
+
+.legal-updated {
+  margin-top: 2rem;
+  font-size: 0.8rem;
+  color: var(--cs-text-muted, #71717a);
+}
+
+@media (max-width: 640px) {
+  .legal-page {
+    padding: 1rem 0.75rem;
+  }
+
+  .legal-card {
+    padding: 1.25rem;
+  }
+}

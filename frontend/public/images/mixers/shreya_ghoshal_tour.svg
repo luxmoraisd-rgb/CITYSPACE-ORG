@@ -1,0 +1,65 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 800" width="100%" height="100%">
+  <defs>
+    <linearGradient id="shreyaNight" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#0b1329" />
+      <stop offset="35%" stop-color="#141c38" />
+      <stop offset="70%" stop-color="#0d1124" />
+      <stop offset="100%" stop-color="#04060d" />
+    </linearGradient>
+    <radialGradient id="singerSpotlight" cx="45%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#ffffff" stop-opacity="0.45" />
+      <stop offset="30%" stop-color="#fde047" stop-opacity="0.25" />
+      <stop offset="80%" stop-color="#000000" stop-opacity="0" />
+    </radialGradient>
+  </defs>
+
+  <rect width="600" height="800" fill="url(#shreyaNight)" />
+  <rect width="600" height="800" fill="url(#singerSpotlight)" />
+
+  <!-- Background Giant Red LED Screen Graphic on Stage Right -->
+  <g transform="translate(380, 160)" opacity="0.8">
+    <rect x="0" y="0" width="90" height="280" rx="4" fill="#dc2626" />
+    <!-- Visual equalizer bars on LED screen -->
+    <g fill="#ffffff" opacity="0.4">
+      <rect x="15" y="40" width="60" height="15" /><rect x="15" y="70" width="60" height="15" />
+      <rect x="15" y="100" width="60" height="15" /><rect x="15" y="130" width="60" height="15" />
+      <rect x="15" y="160" width="60" height="15" /><rect x="15" y="190" width="60" height="15" />
+    </g>
+  </g>
+
+  <!-- Stage Platform & Floor Lights -->
+  <polygon points="40,540 560,540 600,800 0,800" fill="#090d1a" />
+  <!-- Stage edge glowing strip -->
+  <line x1="40" y1="540" x2="560" y2="540" stroke="#fde047" stroke-width="2" opacity="0.5" />
+
+  <!-- Spotlight Cone beaming down onto Singer -->
+  <polygon points="260,0 280,0 360,540 180,540" fill="#ffffff" fill-opacity="0.12" />
+
+  <!-- Singer Shreya Ghoshal in Yellow/Gold Saree Center-Stage -->
+  <g transform="translate(240, 220)">
+    <!-- Head -->
+    <ellipse cx="40" cy="50" r="16" fill="#fde68a" />
+    <!-- Beautiful long hair swept to side -->
+    <path d="M25 45 C20 80 25 120 30 160 L38 160 C32 120 35 70 35 50 Z" fill="#18181b" />
+    <path d="M25 45 Q40 25 55 45 Q40 35 25 45 Z" fill="#18181b" />
+
+    <!-- Singing posture with microphone in hand -->
+    <!-- Torso in Gold Blouse & Yellow Saree Pallu -->
+    <path d="M28 65 L52 65 L60 160 L20 160 Z" fill="#eab308" />
+    <!-- Golden Saree Drapes & Pleats flowing down to floor -->
+    <path d="M15 160 C25 220 10 280 5 330 L85 330 C75 280 65 220 62 160 Z" fill="#facc15" stroke="#ca8a04" stroke-width="1.5" />
+    <!-- Saree Pallu drape over shoulder -->
+    <path d="M26 66 Q15 110 8 160 L22 170 Q32 110 38 70 Z" fill="#fef08a" />
+
+    <!-- Right Arm holding mic up to mouth -->
+    <path d="M48 70 L65 100 L56 106 L42 80 Z" fill="#fde68a" />
+    <circle cx="64" cy="98" r="6" fill="#fde68a" />
+    <!-- Mic -->
+    <rect x="62" y="90" width="6" height="16" fill="#18181b" />
+    <circle cx="65" cy="88" r="5" fill="#94a3b8" />
+
+    <!-- Left Arm outstretched gracefully -->
+    <path d="M28 72 L0 100 L6 108 L34 82 Z" fill="#fde68a" />
+    <ellipse cx="0" cy="104" rx="4" ry="6" fill="#fde68a" />
+  </g>
+</svg>

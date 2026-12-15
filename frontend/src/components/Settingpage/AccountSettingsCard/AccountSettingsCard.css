@@ -1,0 +1,15 @@
+/* ============================================================
+   AccountSettingsCard.css  –  Account Settings section styles
+   ============================================================ */
+
+/* No component-specific overrides needed;
+   all styles come from Settingspage.css (shared rows/cards).
+   Add any account-specific overrides here as needed. */
+
+.sp-account-danger-row .sp-row-label {
+  color: #ef4444;
+}
+
+.sp-account-danger-row .sp-row-icon {
+  color: #ef4444;
+}

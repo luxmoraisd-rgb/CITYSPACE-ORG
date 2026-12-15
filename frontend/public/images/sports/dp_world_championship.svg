@@ -1,0 +1,81 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 800" width="100%" height="100%">
+  <defs>
+    <linearGradient id="golfSky" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#38bdf8" />
+      <stop offset="45%" stop-color="#bae6fd" />
+      <stop offset="70%" stop-color="#f8fafc" />
+      <stop offset="75%" stop-color="#15803d" />
+      <stop offset="100%" stop-color="#14532d" />
+    </linearGradient>
+  </defs>
+
+  <rect width="600" height="800" fill="url(#golfSky)" />
+
+  <!-- India Gate Silhouette on Horizon -->
+  <g transform="translate(180, 520)" opacity="0.6">
+    <rect x="-40" y="-80" width="80" height="80" fill="#b45309" />
+    <path d="M-20 0 L-20 -50 C-20 -70 20 -70 20 -50 L20 0 Z" fill="#78350f" />
+  </g>
+
+  <!-- DP WORLD Header -->
+  <g transform="translate(300, 80)">
+    <text x="0" y="0" text-anchor="middle" fill="#032b5e" font-family="'Impact', Arial Black, sans-serif" font-size="28" letter-spacing="4">
+      DP WORLD
+    </text>
+    <text x="0" y="24" text-anchor="middle" fill="#0369a1" font-family="sans-serif" font-size="10" font-weight="900" letter-spacing="3">
+      INDIA CHAMPIONSHIP
+    </text>
+  </g>
+
+  <!-- Big Central Trophy & Golf Champions -->
+  <!-- Silver Claret/Urn Trophy in Center -->
+  <g transform="translate(300, 240)">
+    <polygon points="-60,-120 60,-120 40,30 -40,30" fill="#e2e8f0" stroke="#94a3b8" stroke-width="2" />
+    <rect x="-15" y="30" width="30" height="60" fill="#cbd5e1" />
+    <ellipse cx="0" cy="90" rx="50" ry="15" fill="#94a3b8" />
+  </g>
+
+  <!-- Golf Stars (Rory McIlroy, Tommy Fleetwood, Indian Golfers) -->
+  <!-- Rory McIlroy on Left in White Cap & Gray Nike Polo -->
+  <g transform="translate(160, 260)">
+    <circle cx="0" cy="-30" r="32" fill="#fed7aa" />
+    <ellipse cx="0" cy="-45" rx="34" ry="16" fill="#f8fafc" />
+    <path d="M-30 0 L30 0 L40 160 L-40 160 Z" fill="#94a3b8" />
+  </g>
+
+  <!-- Tommy Fleetwood on Right with Long Hair -->
+  <g transform="translate(440, 260)">
+    <circle cx="0" cy="-30" r="32" fill="#fed7aa" />
+    <ellipse cx="0" cy="-45" rx="34" ry="16" fill="#f8fafc" />
+    <path d="M-38 -30 C-45 10 -40 40 -35 60 L-25 60 C-30 30 -35 0 -30 -30 Z" fill="#78350f" />
+    <path d="M38 -30 C45 10 40 40 35 60 L25 60 C30 30 35 0 30 -30 Z" fill="#78350f" />
+    <path d="M-30 0 L30 0 L40 160 L-40 160 Z" fill="#f8fafc" />
+  </g>
+
+  <!-- Front Row Golfers in Team Polos -->
+  <g transform="translate(300, 480)">
+    <!-- Red Polo, Blue Polo, Black Polo, White Polo -->
+    <circle cx="-160" cy="-30" r="24" fill="#fed7aa" /><rect x="-180" y="-8" width="40" height="80" fill="#2563eb" rx="4" />
+    <circle cx="-60" cy="-30" r="24" fill="#fde68a" /><rect x="-80" y="-8" width="40" height="80" fill="#dc2626" rx="4" />
+    <circle cx="60" cy="-30" r="24" fill="#fed7aa" /><rect x="40" y="-8" width="40" height="80" fill="#0284c7" rx="4" />
+    <circle cx="160" cy="-30" r="24" fill="#fde68a" /><rect x="140" y="-8" width="40" height="80" fill="#1e293b" rx="4" />
+  </g>
+
+  <!-- Big Title: INDIA - IT'S TIME TO TEE OFF -->
+  <g transform="translate(300, 640)">
+    <text x="0" y="0" text-anchor="middle" fill="#ffffff" stroke="#000000" stroke-width="4" font-family="'Impact', Arial Black, sans-serif" font-size="70" letter-spacing="4">
+      INDIA
+    </text>
+    <text x="0" y="32" text-anchor="middle" fill="#facc15" font-family="'Impact', Arial Black, sans-serif" font-size="22" letter-spacing="3">
+      IT'S TIME TO TEE OFF
+    </text>
+  </g>
+
+  <!-- Fairway Grass Green & Tour Logo -->
+  <g transform="translate(300, 740)">
+    <rect x="-70" y="-20" width="140" height="36" rx="6" fill="#0f172a" />
+    <text x="0" y="4" text-anchor="middle" fill="#ffffff" font-family="sans-serif" font-size="11" font-weight="900" letter-spacing="2">
+      TOUR • PGTI
+    </text>
+  </g>
+</svg>

@@ -1,0 +1,17 @@
+
+package app.dao;
+
+import java.util.List;
+import java.util.Optional;
+
+import app.entity.Booking;
+
+public interface ActivityBookingDao {
+
+    int save(Booking booking);
+    int cancelBooking(String bookingId);
+
+    Optional<Booking> findByBookingId(String bookingId);
+
+    List<Booking> findByUserId(String userId);
+}

@@ -1,0 +1,46 @@
+{
+  "policies": [
+    {
+      "id": "1",
+      "title": "Returns and Refunds",
+      "status": "Published",
+      "content": "<p>Our return policy lasts 30 days. If 30 days have gone by since your purchase, unfortunately, we can’t offer you a refund or exchange. To be eligible for a return, your item must be unused and in the same condition that you received it. It must also be in the original packaging.</p>",
+      "active": true
+    },
+    {
+      "id": "2",
+      "title": "Shipping Policy",
+      "status": "Published",
+      "content": "<p>All orders are processed within 2-3 business days. Orders are not shipped or delivered on weekends or holidays. If we are experiencing a high volume of orders, shipments may be delayed by a few days. Please allow additional days in transit for delivery.</p>",
+      "active": true
+    },
+    {
+      "id": "3",
+      "title": "Privacy Policy",
+      "status": "Published",
+      "content": "<p>We respect your privacy and are committed to protecting it. This Privacy Policy explains how we collect, use, and safeguard your information when you visit our store. We do not sell or share your personal information with third parties without your consent, except as required by law.</p>",
+      "active": true
+    },
+    {
+      "id": "4",
+      "title": "Terms of Service",
+      "status": "Published",
+      "content": "<p>By visiting our site and/or purchasing something from us, you engage in our Service and agree to be bound by the following terms and conditions. These Terms of Service apply to all users of the site, including without limitation users who are browsers, vendors, customers, merchants, and/ or contributors of content.</p>",
+      "active": true
+    },
+    {
+      "id": "5",
+      "title": "Cancellation Policy",
+      "status": "Published",
+      "content": "<p>You may cancel your order within 24 hours of placing it for a full refund. Once the order has been processed and shipped, we can no longer cancel it, and you will need to follow our Returns and Refunds policy.</p>",
+      "active": true
+    },
+    {
+      "id": "6",
+      "title": "Payment Policy",
+      "status": "Published",
+      "content": "<p>We accept all major credit cards, UPI, and net banking. Payment is securely processed at the time of checkout. We do not store your credit card information on our servers.</p>",
+      "active": true
+    }
+  ]
+}

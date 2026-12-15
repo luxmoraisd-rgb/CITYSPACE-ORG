@@ -1,0 +1,96 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 800" width="100%" height="100%">
+  <defs>
+    <radialGradient id="dandiyaGlow" cx="50%" cy="40%" r="55%">
+      <stop offset="0%" stop-color="#3b1d44" />
+      <stop offset="45%" stop-color="#1e1026" />
+      <stop offset="85%" stop-color="#0f0714" />
+      <stop offset="100%" stop-color="#050208" />
+    </radialGradient>
+  </defs>
+
+  <rect width="600" height="800" fill="url(#dandiyaGlow)" />
+
+  <!-- Top Sponsors -->
+  <g transform="translate(180, 40)" fill="#ffffff" font-family="sans-serif">
+    <text x="0" y="0" font-size="9" font-weight="700">HOTEL</text>
+    <text x="0" y="10" font-size="11" font-weight="900">PALACE</text>
+    <text x="240" y="5" font-size="14" font-weight="900" letter-spacing="2">NNS</text>
+  </g>
+
+  <!-- Golden Arch Frame for Emblem -->
+  <g transform="translate(300, 150)">
+    <!-- Golden Arches -->
+    <path d="M-190 60 C-190 -40 190 -40 190 60" fill="none" stroke="#facc15" stroke-width="2.5" />
+    <path d="M-175 60 C-175 -25 175 -25 175 60" fill="none" stroke="#eab308" stroke-width="1.2" stroke-dasharray="6 4" />
+    
+    <!-- Top crown peak -->
+    <polygon points="0,-48 -10,-35 10,-35" fill="#facc15" />
+    
+    <!-- Title inside Arch -->
+    <text x="0" y="0" text-anchor="middle" fill="#fef08a" font-family="'Times New Roman', Georgia, serif" font-size="24" font-style="italic" font-weight="600">
+      Meri Dilli
+    </text>
+    <text x="0" y="42" text-anchor="middle" fill="#facc15" font-family="'Times New Roman', Georgia, serif" font-size="44" font-weight="900" letter-spacing="4">
+      DANDIYA
+    </text>
+    <!-- UTSAV flanked by decorative lines -->
+    <line x1="-80" y1="62" x2="-35" y2="62" stroke="#facc15" stroke-width="1.5" />
+    <text x="0" y="66" text-anchor="middle" fill="#fef08a" font-family="'Times New Roman', Georgia, serif" font-size="16" font-weight="700" letter-spacing="5">
+      UTSAV
+    </text>
+    <line x1="35" y1="62" x2="80" y2="62" stroke="#facc15" stroke-width="1.5" />
+  </g>
+
+  <!-- Dandiya Dancing Couple in Traditional Attire -->
+  <!-- Man on Left in Black & Gold Kurta/Jacket with Dandiya stick -->
+  <g transform="translate(90, 270)">
+    <!-- Head with Turban / Pagdi -->
+    <ellipse cx="110" cy="55" r="18" fill="#fde68a" />
+    <!-- Turban / Groom headwear -->
+    <path d="M92 45 C92 25 130 25 130 45 L128 55 L94 55 Z" fill="#991b1b" stroke="#facc15" stroke-width="1.5" />
+    <circle cx="110" cy="32" r="5" fill="#facc15" />
+
+    <!-- Torso: Black Sherwani with Heavy Golden Embroidery -->
+    <path d="M85 75 L135 75 L145 220 L75 220 Z" fill="#18181b" stroke="#eab308" stroke-width="2" />
+    <!-- Golden embroidery motifs -->
+    <path d="M110 78 L110 215" stroke="#facc15" stroke-width="2" stroke-dasharray="6 4" />
+    
+    <!-- Arm raised holding Dandiya stick -->
+    <path d="M125 80 L185 110 L178 120 L115 95 Z" fill="#18181b" />
+    <ellipse cx="186" cy="112" rx="7" ry="6" fill="#fde68a" />
+    <!-- Dandiya Stick (Gold) reaching towards partner -->
+    <line x1="150" y1="165" x2="215" y2="70" stroke="#facc15" stroke-width="5" stroke-linecap="round" />
+
+    <!-- Flared Lower Dhoti / Pants -->
+    <path d="M75 220 L145 220 L160 380 L60 380 Z" fill="#0f172a" />
+  </g>
+
+  <!-- Woman on Right in Flared Red/Maroon Lehenga with Golden Mirror Work -->
+  <g transform="translate(300, 270)">
+    <!-- Head & Maang Tikka -->
+    <ellipse cx="90" cy="65" r="17" fill="#fde68a" />
+    <!-- Hair & Dupatta -->
+    <path d="M75 58 C75 35 110 35 110 58 L108 68 L76 68 Z" fill="#1c1917" />
+    <circle cx="90" cy="52" r="3.5" fill="#facc15" />
+
+    <!-- Red / Gold Choli Blouse -->
+    <path d="M70 85 L110 85 L115 155 L65 155 Z" fill="#b91c1c" stroke="#facc15" stroke-width="1.5" />
+
+    <!-- Left Arm raised holding Dandiya stick intersecting man's stick -->
+    <path d="M72 90 L15 115 L22 125 L80 102 Z" fill="#b91c1c" />
+    <ellipse cx="18" cy="116" rx="7" ry="6" fill="#fde68a" />
+    <!-- Dandiya Stick (Gold) clashing in center -->
+    <line x1="55" y1="170" x2="-10" y2="75" stroke="#facc15" stroke-width="5" stroke-linecap="round" />
+
+    <!-- Giant Flared Maroon/Red Lehenga Skirt with Golden Zari Borders & Mirror Circles -->
+    <path d="M60 155 L120 155 L210 390 L-30 390 Z" fill="#991b1b" stroke="#eab308" stroke-width="2" />
+    
+    <!-- Golden circular mirror work patterns on lehenga -->
+    <g fill="#fef08a" stroke="#ca8a04" stroke-width="1">
+      <circle cx="10" cy="340" r="5" /><circle cx="45" cy="345" r="5" /><circle cx="85" cy="348" r="5" />
+      <circle cx="125" cy="348" r="5" /><circle cx="165" cy="345" r="5" />
+    </g>
+    <!-- Heavy Gold Border at bottom -->
+    <path d="M-30 380 Q90 395 210 380 L210 395 Q90 410 -30 395 Z" fill="#facc15" />
+  </g>
+</svg>

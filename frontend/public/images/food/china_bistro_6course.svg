@@ -1,0 +1,85 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 800" width="100%" height="100%">
+  <defs>
+    <linearGradient id="warmOatBg" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#cfbe9b" />
+      <stop offset="35%" stop-color="#c4b28c" />
+      <stop offset="70%" stop-color="#b6a37b" />
+      <stop offset="100%" stop-color="#a49169" />
+    </linearGradient>
+  </defs>
+
+  <rect width="600" height="800" fill="url(#warmOatBg)" />
+
+  <!-- Top Headline Text -->
+  <text x="300" y="115" text-anchor="middle" fill="#5c4d36" font-family="'Times New Roman', Georgia, serif" font-size="14" font-style="italic" letter-spacing="1">
+    For all your Pan-Asian Cravings
+  </text>
+  <text x="300" y="195" text-anchor="middle" fill="#4d5335" font-family="'Impact', Arial Black, sans-serif" font-size="64" letter-spacing="3">
+    6 COURSE
+  </text>
+  <text x="300" y="260" text-anchor="middle" fill="#4d5335" font-family="'Impact', Arial Black, sans-serif" font-size="62" letter-spacing="4">
+    MEAL
+  </text>
+  <text x="300" y="295" text-anchor="middle" fill="#5c4d36" font-family="'Times New Roman', Georgia, serif" font-size="14" font-style="italic">
+    A Culinary experience crafted for one
+  </text>
+
+  <!-- Asian Dishes Table Spread in Lower Half -->
+  <!-- Wooden / Slate Dining Platters -->
+  <!-- Dish 1 Center Left Sizzler Platter -->
+  <g transform="translate(60, 360)">
+    <!-- Cast Iron Stove Stand -->
+    <rect x="70" y="10" width="120" height="110" rx="10" fill="#292524" stroke="#44403c" stroke-width="2" />
+    <!-- Vent holes -->
+    <circle cx="100" cy="65" r="8" fill="#1c1917" /><circle cx="130" cy="65" r="8" fill="#1c1917" /><circle cx="160" cy="65" r="8" fill="#1c1917" />
+    <!-- Sizzling chicken / paneer wok top -->
+    <ellipse cx="130" cy="15" rx="55" ry="25" fill="#1c1917" />
+    <ellipse cx="130" cy="12" rx="48" ry="20" fill="#7f1d1d" />
+    <!-- Garnished bites -->
+    <circle cx="120" cy="10" r="8" fill="#ea580c" /><circle cx="140" cy="12" r="7" fill="#b91c1c" />
+    <circle cx="135" cy="5" r="6" fill="#15803d" />
+  </g>
+
+  <!-- Dish 2 Center Right Hot Pot / Soup Bowl -->
+  <g transform="translate(290, 380)">
+    <!-- Warmer burner stove -->
+    <rect x="50" y="30" width="110" height="90" rx="12" fill="#292524" />
+    <ellipse cx="105" cy="75" rx="16" ry="10" fill="#1c1917" />
+    <!-- Yellow Curry / Soup Pot -->
+    <ellipse cx="105" cy="25" rx="55" ry="32" fill="#292524" />
+    <ellipse cx="105" cy="22" rx="46" ry="24" fill="#eab308" />
+    <!-- Vegetables & Basil Leaves -->
+    <circle cx="95" cy="20" r="7" fill="#15803d" /><circle cx="115" cy="24" r="6" fill="#dc2626" />
+  </g>
+
+  <!-- Dish 3 Foreground Left: Crispy Chilli Bowl -->
+  <g transform="translate(80, 520)">
+    <ellipse cx="90" cy="65" rx="65" ry="42" fill="#e7e5e4" stroke="#a8a29e" stroke-width="2" />
+    <ellipse cx="90" cy="62" rx="54" ry="34" fill="#78350f" />
+    <ellipse cx="90" cy="58" rx="46" ry="26" fill="#dc2626" />
+    <!-- Spring onions -->
+    <circle cx="85" cy="56" r="5" fill="#16a34a" /><circle cx="98" cy="58" r="6" fill="#16a34a" />
+  </g>
+
+  <!-- Dish 4 Center Foreground: Dumplings Bowl -->
+  <g transform="translate(240, 500)">
+    <ellipse cx="90" cy="60" rx="50" ry="34" fill="#292524" stroke="#44403c" stroke-width="2" />
+    <ellipse cx="90" cy="56" rx="42" ry="26" fill="#451a03" />
+    <circle cx="80" cy="52" r="10" fill="#fed7aa" /><circle cx="100" cy="54" r="10" fill="#fed7aa" />
+  </g>
+
+  <!-- Dish 5 Right Foreground: Rice Bowl & Prawns -->
+  <g transform="translate(370, 500)">
+    <ellipse cx="110" cy="30" rx="45" ry="28" fill="#292524" />
+    <ellipse cx="110" cy="27" rx="38" ry="22" fill="#f8fafc" />
+    <ellipse cx="90" cy="100" rx="50" ry="34" fill="#292524" />
+    <ellipse cx="90" cy="96" rx="42" ry="26" fill="#ea580c" />
+    <circle cx="85" cy="94" r="9" fill="#fed7aa" /><circle cx="102" cy="96" r="9" fill="#fed7aa" />
+  </g>
+
+  <!-- Chopsticks & Cocktail Glass on sides -->
+  <g transform="translate(480, 360)">
+    <ellipse cx="30" cy="30" rx="20" ry="10" fill="#f43f5e" fill-opacity="0.3" stroke="#f43f5e" stroke-width="1.5" />
+    <line x1="30" y1="35" x2="30" y2="80" stroke="#f43f5e" stroke-width="1.5" />
+  </g>
+</svg>

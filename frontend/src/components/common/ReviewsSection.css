@@ -1,0 +1,1053 @@
+/* ==========================================================================
+   🌟 LUXURY VERIFIED ARENA & COMMUNITY REVIEWS HUB
+   High-energy, full-width unified layout matching District/Playo aesthetic
+   ========================================================================== */
+
+.cs-reviews-section {
+  width: 100%;
+  margin: 16px 0 0;
+  padding: 32px 34px;
+  background: linear-gradient(160deg, #ffffff 0%, #f4fbf7 55%, #ffffff 100%);
+  border: 1.5px solid rgba(255, 200, 87, 0.18);
+  border-radius: 22px;
+  box-shadow: 0 8px 30px rgba(24, 24, 27, 0.05);
+  display: flex;
+  flex-direction: column;
+  gap: 22px;
+  box-sizing: border-box;
+  font-family: inherit;
+  color: #18181b;
+}
+
+/* ── 1. Top Section Header with Prominent Button ────────────────── */
+.cs-reviews-header-block {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 16px;
+  border-bottom: 1px solid rgba(255, 200, 87, 0.14);
+  padding-bottom: 18px;
+  flex-wrap: wrap;
+}
+
+.cs-header-left {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  flex: 1;
+  min-width: 260px;
+}
+
+.cs-reviews-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 10px;
+  background: #fff8e6;
+  border: 1px solid rgba(255, 200, 87, 0.25);
+  border-radius: 9999px;
+  color: #b45309;
+  font-size: 10.5px;
+  font-weight: 800;
+  letter-spacing: 0.5px;
+  width: fit-content;
+  line-height: 1;
+}
+
+.cs-badge-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: #ffc857;
+  box-shadow: 0 0 6px #ffc857;
+}
+
+.cs-reviews-main-title {
+  font-size: 22px;
+  font-weight: 800;
+  color: #18181b;
+  margin: 0;
+  letter-spacing: -0.3px;
+  font-family: var(--cs-font-heading, 'Plus Jakarta Sans', sans-serif);
+}
+
+.cs-reviews-main-subtitle {
+  font-size: 13px;
+  color: #71717a;
+  margin: 0;
+  line-height: 1.45;
+}
+
+.cs-header-cta-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 10px 20px;
+  background: linear-gradient(135deg, #e5a935 0%, #ffc857 100%);
+  border: none;
+  border-radius: 12px;
+  color: #18181b;
+  font-size: 13.5px;
+  font-weight: 800;
+  cursor: pointer;
+  font-family: inherit;
+  transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+  box-shadow: 0 4px 14px rgba(255, 200, 87, 0.28);
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+.cs-header-cta-btn:hover {
+  background: linear-gradient(135deg, #b45309 0%, #e5a935 100%);
+  transform: translateY(-2px);
+  box-shadow: 0 8px 22px rgba(255, 200, 87, 0.38);
+}
+
+/* ── 2. Unified Hero Scorecard Banner ───────────────────────────── */
+.cs-arena-scorecard-banner {
+  background: #ffffff;
+  border: 1.5px solid rgba(255, 200, 87, 0.16);
+  border-radius: 18px;
+  padding: 22px 24px;
+  box-shadow: 0 4px 18px rgba(24, 24, 27, 0.04);
+  display: grid;
+  grid-template-columns: 1fr 1.15fr 1.15fr;
+  gap: 22px;
+  align-items: stretch;
+}
+
+@media (max-width: 950px) {
+  .cs-arena-scorecard-banner {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+@media (max-width: 680px) {
+  .cs-arena-scorecard-banner {
+    grid-template-columns: 1fr;
+    gap: 18px;
+  }
+}
+
+.cs-compartment-eyebrow {
+  font-size: 11px;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  color: #64748b;
+  margin-bottom: 8px;
+  display: block;
+}
+
+/* Compartment 1: Score */
+.cs-score-compartment {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  border-right: 1px solid rgba(255, 200, 87, 0.12);
+  padding-right: 18px;
+}
+
+@media (max-width: 950px) {
+  .cs-score-compartment {
+    border-right: none;
+    border-bottom: 1px solid rgba(255, 200, 87, 0.12);
+    padding-bottom: 16px;
+  }
+}
+
+.cs-score-huge-wrap {
+  display: flex;
+  align-items: baseline;
+  gap: 4px;
+}
+
+.cs-score-huge {
+  font-size: 48px;
+  font-weight: 900;
+  color: #18181b;
+  line-height: 1;
+  letter-spacing: -1.5px;
+  font-family: var(--cs-font-heading, 'Plus Jakarta Sans', sans-serif);
+}
+
+.cs-score-out-of {
+  font-size: 14px;
+  font-weight: 700;
+  color: #94a3b8;
+}
+
+.cs-stars-and-trust {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  margin-top: 6px;
+}
+
+.cs-stars-row {
+  display: flex;
+  align-items: center;
+  gap: 3px;
+}
+
+.cs-star-svg {
+  transition: transform 0.2s ease;
+}
+
+.cs-star-svg.filled {
+  filter: drop-shadow(0 1px 4px rgba(245, 158, 11, 0.35));
+}
+
+.cs-rating-trust-label {
+  font-size: 11.5px;
+  font-weight: 700;
+  color: #b45309;
+  margin-top: 2px;
+}
+
+/* Compartment 2: Breakdown */
+.cs-breakdown-compartment {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  border-right: 1px solid rgba(255, 200, 87, 0.12);
+  padding-right: 18px;
+}
+
+@media (max-width: 950px) {
+  .cs-breakdown-compartment {
+    border-right: none;
+    padding-right: 0;
+  }
+}
+
+.cs-rating-breakdown-list {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  margin-top: 2px;
+}
+
+.cs-rating-bar-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 11.5px;
+  font-weight: 700;
+  color: #3f3f46;
+  cursor: pointer;
+  padding: 2px 4px;
+  border-radius: 6px;
+  transition: background-color 0.15s ease;
+  user-select: none;
+}
+
+.cs-rating-bar-row:hover {
+  background: #ffffff;
+}
+
+.cs-rating-bar-row.active-filter {
+  background: #fff8e6;
+  color: #b45309;
+}
+
+.cs-rating-bar-label {
+  min-width: 82px;
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  flex-shrink: 0;
+}
+
+.cs-rating-bar-num {
+  font-size: 11.5px;
+  font-weight: 700;
+  color: #71717a;
+  width: 10px;
+  text-align: right;
+  flex-shrink: 0;
+}
+
+.cs-rating-bar-stars {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+}
+
+.cs-rating-bar-stars svg {
+  flex-shrink: 0;
+}
+
+.cs-rating-track {
+  flex: 1;
+  height: 6px;
+  background: #fff8e6;
+  border-radius: 6px;
+  overflow: hidden;
+}
+
+.cs-rating-fill {
+  height: 100%;
+  background: linear-gradient(90deg, #f59e0b 0%, #fbbf24 100%);
+  border-radius: 6px;
+  transition: width 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.cs-rating-percent {
+  width: 30px;
+  text-align: right;
+  font-size: 11px;
+  font-weight: 700;
+  color: #64748b;
+  flex-shrink: 0;
+}
+
+/* Compartment 3: Facility Highlights */
+.cs-highlights-compartment {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.cs-facility-badges-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+  margin-top: 2px;
+}
+
+.cs-facility-badge {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  background: #ffffff;
+  border: 1px solid rgba(255, 200, 87, 0.14);
+  border-radius: 10px;
+  padding: 7px 10px;
+}
+
+.cs-facility-badge .facility-icon {
+  font-size: 17px;
+  flex-shrink: 0;
+}
+
+.cs-facility-badge .facility-info {
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+  min-width: 0;
+}
+
+.cs-facility-badge .facility-name {
+  font-size: 10.5px;
+  font-weight: 600;
+  color: #71717a;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.cs-facility-badge .facility-rating,
+.cs-facility-badge .facility-status {
+  font-size: 12px;
+  font-weight: 800;
+  color: #b45309;
+  white-space: nowrap;
+}
+
+/* ── 3. Slim Player Invite Strip ────────────────────────────────── */
+.cs-player-invite-strip {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 14px 18px;
+  background: linear-gradient(135deg, #fff8e6 0%, #ffffff 100%);
+  border: 1.5px solid rgba(255, 200, 87, 0.2);
+  border-radius: 14px;
+}
+
+@media (max-width: 700px) {
+  .cs-player-invite-strip {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+}
+
+.cs-invite-strip-left {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.cs-invite-emoji {
+  font-size: 24px;
+  flex-shrink: 0;
+}
+
+.cs-invite-text strong {
+  font-size: 14px;
+  font-weight: 800;
+  color: #18181b;
+  display: block;
+}
+
+.cs-invite-text p {
+  font-size: 12.5px;
+  color: #3f3f46;
+  margin: 1px 0 0;
+  line-height: 1.4;
+}
+
+.cs-invite-strip-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background: #ffffff;
+  border: 1.5px solid #ffc857;
+  color: #b45309;
+  font-size: 13px;
+  font-weight: 800;
+  padding: 8px 16px;
+  border-radius: 10px;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: all 0.18s ease;
+  box-shadow: 0 2px 8px rgba(255, 200, 87, 0.15);
+  flex-shrink: 0;
+}
+
+.cs-invite-strip-btn:hover {
+  background: #ffc857;
+  color: #18181b;
+  transform: translateY(-1px);
+  box-shadow: 0 4px 14px rgba(255, 200, 87, 0.3);
+}
+
+/* ── 4. Reviews Stream & Filter Tabs ────────────────────────────── */
+.cs-reviews-stream-section {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.cs-stream-header-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.cs-stream-title {
+  font-size: 16.5px;
+  font-weight: 800;
+  color: #18181b;
+  margin: 0;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-family: var(--cs-font-heading, 'Plus Jakarta Sans', sans-serif);
+}
+
+.cs-stream-count {
+  font-size: 13.5px;
+  font-weight: 700;
+  color: #64748b;
+}
+
+.cs-filter-pills-row {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  overflow-x: auto;
+  padding-bottom: 2px;
+}
+
+.cs-filter-pill {
+  padding: 5px 12px;
+  background: #ffffff;
+  border: 1.5px solid rgba(255, 200, 87, 0.16);
+  border-radius: 20px;
+  font-size: 11.5px;
+  font-weight: 700;
+  color: #3f3f46;
+  cursor: pointer;
+  transition: all 0.16s ease;
+  white-space: nowrap;
+}
+
+.cs-filter-pill:hover {
+  background: #fff8e6;
+  border-color: #ffc857;
+  color: #18181b;
+}
+
+.cs-filter-pill.active {
+  background: #b45309;
+  border-color: #b45309;
+  color: #ffffff;
+  box-shadow: 0 2px 8px rgba(180, 83, 9, 0.25);
+}
+
+/* Loading State */
+.cs-reviews-loading {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 34px 20px;
+  color: #71717a;
+  font-size: 13.5px;
+  font-weight: 600;
+  gap: 10px;
+}
+
+.cs-loading-spinner {
+  width: 26px;
+  height: 26px;
+  border: 3px solid rgba(255, 200, 87, 0.2);
+  border-top-color: #ffc857;
+  border-radius: 50%;
+  animation: csSpin 0.7s linear infinite;
+}
+
+@keyframes csSpin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* Empty State Card */
+.cs-reviews-empty-card {
+  background: #ffffff;
+  border: 1.5px dashed rgba(255, 200, 87, 0.25);
+  border-radius: 16px;
+  padding: 32px 20px;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+}
+
+.cs-empty-illustration {
+  font-size: 34px;
+  line-height: 1;
+  margin-bottom: 2px;
+}
+
+.cs-empty-title {
+  font-size: 16px;
+  font-weight: 800;
+  color: #18181b;
+  margin: 0;
+  font-family: var(--cs-font-heading, 'Plus Jakarta Sans', sans-serif);
+}
+
+.cs-empty-desc {
+  font-size: 13px;
+  color: #71717a;
+  max-width: 440px;
+  line-height: 1.5;
+  margin: 0 0 10px;
+}
+
+.cs-empty-action-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 9px 20px;
+  background: #ffc857;
+  border: none;
+  border-radius: 10px;
+  color: #18181b;
+  font-size: 13px;
+  font-weight: 800;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  box-shadow: 0 4px 14px rgba(255, 200, 87, 0.25);
+}
+
+.cs-empty-action-btn:hover {
+  background: #e5a935;
+  color: #18181b;
+  transform: translateY(-1px);
+}
+
+/* Review Cards Grid - 2-Column Responsive Hub utilizing Left and Right */
+.cs-reviews-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(460px, 1fr));
+  gap: 16px;
+}
+
+@media (max-width: 768px) {
+  .cs-reviews-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+.cs-review-card {
+  background: #ffffff;
+  border: 1.5px solid rgba(255, 200, 87, 0.12);
+  border-radius: 14px;
+  padding: 16px 18px;
+  min-width: 0;
+  box-shadow: 0 2px 8px rgba(24, 24, 27, 0.03);
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  transition: all 0.18s ease;
+}
+
+.cs-review-card:hover {
+  border-color: rgba(255, 200, 87, 0.35);
+  box-shadow: 0 6px 16px rgba(24, 24, 27, 0.05);
+}
+
+.cs-card-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.cs-user-meta {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+}
+
+.cs-user-avatar {
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #ffc857 0%, #b45309 100%);
+  color: #18181b;
+  font-size: 14px;
+  font-weight: 800;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-transform: uppercase;
+  flex-shrink: 0;
+  box-shadow: 0 2px 6px rgba(255, 200, 87, 0.25);
+}
+
+.cs-user-text {
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+  transform: translateY(4px);
+}
+
+.cs-review-card .cs-name-row {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: nowrap;
+  margin-bottom: 0;
+}
+
+.cs-user-name {
+  font-size: 13.5px;
+  font-weight: 800;
+  color: #18181b;
+}
+
+.cs-verified-chip {
+  font-size: 9.5px;
+  font-weight: 800;
+  color: #b45309;
+  background: #fff8e6;
+  border: 1px solid #fef3c7;
+  padding: 1px 5px;
+  border-radius: 4px;
+  line-height: 1.2;
+}
+
+.cs-review-date-text {
+  font-size: 11.5px;
+  color: #94a3b8;
+  font-weight: 500;
+}
+
+.cs-card-rating-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.cs-score-pill {
+  font-size: 11.5px;
+  font-weight: 800;
+  color: #b45309;
+  background: #fff8ee;
+  border: 1px solid #fed7aa;
+  padding: 2px 6px;
+  border-radius: 9999px;
+  line-height: 1;
+}
+
+.cs-card-comment {
+  font-size: 13px;
+  color: #3f3f46;
+  line-height: 1.55;
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+
+.cs-card-footer {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  padding-top: 4px;
+  border-top: 1px dashed rgba(255, 200, 87, 0.1);
+}
+
+.cs-helpful-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  background: transparent;
+  border: 1px solid rgba(255, 200, 87, 0.16);
+  border-radius: 6px;
+  padding: 3px 8px;
+  font-size: 11px;
+  font-weight: 700;
+  color: #71717a;
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+
+.cs-helpful-btn:hover {
+  background: #fff8e6;
+  color: #b45309;
+  border-color: #ffc857;
+}
+
+.cs-helpful-btn.voted {
+  background: #ffc857;
+  color: #18181b;
+  border-color: #e5a935;
+}
+
+/* ── 5. Luxury Review Modal ───────────────────────────────────────── */
+.cs-review-modal-backdrop {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  width: 100vw;
+  height: 100vh;
+  background: rgba(24, 24, 27, 0.68);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 999999;
+  padding: 20px;
+  margin: 0;
+  box-sizing: border-box;
+  overflow-y: auto;
+  animation: csFadeIn 0.2s ease-out;
+}
+
+.cs-review-modal {
+  position: relative;
+  background: #ffffff;
+  border: 1.5px solid rgba(255, 200, 87, 0.25);
+  border-radius: 20px;
+  padding: 26px;
+  width: 100%;
+  max-width: 490px;
+  max-height: 90vh;
+  overflow-y: auto;
+  box-shadow: 0 24px 64px rgba(24, 24, 27, 0.25);
+  animation: csPopIn 0.26s cubic-bezier(0.16, 1, 0.3, 1);
+  box-sizing: border-box;
+  margin: auto;
+}
+
+.cs-review-modal-close {
+  position: absolute;
+  top: 16px;
+  right: 16px;
+  background: #ffffff;
+  border: 1px solid rgba(255, 200, 87, 0.18);
+  border-radius: 50%;
+  width: 30px;
+  height: 30px;
+  font-size: 18px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  color: #71717a;
+  line-height: 1;
+  transition: all 0.16s ease;
+}
+
+.cs-review-modal-close:hover {
+  background: #fff8e6;
+  color: #18181b;
+  transform: rotate(90deg);
+}
+
+.cs-modal-header {
+  margin-bottom: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.cs-modal-badge {
+  font-size: 10px;
+  font-weight: 800;
+  color: #b45309;
+  letter-spacing: 0.5px;
+}
+
+.cs-modal-title {
+  font-size: 20px;
+  font-weight: 800;
+  color: #18181b;
+  margin: 0;
+  font-family: var(--cs-font-heading, 'Plus Jakarta Sans', sans-serif);
+}
+
+.cs-modal-subtitle {
+  font-size: 13px;
+  color: #71717a;
+  margin: 0;
+}
+
+.cs-modal-form {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.cs-picker-box {
+  background: #ffffff;
+  border: 1px solid rgba(255, 200, 87, 0.18);
+  border-radius: 12px;
+  padding: 14px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+}
+
+.cs-picker-label {
+  font-size: 12px;
+  font-weight: 700;
+  color: #71717a;
+}
+
+.cs-interactive-stars-wrap {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.cs-star-btn {
+  background: none;
+  border: none;
+  padding: 0;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: transform 0.18s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.cs-star-btn:hover {
+  transform: scale(1.2);
+}
+
+.cs-star-btn.lit svg {
+  filter: drop-shadow(0 2px 6px rgba(245, 158, 11, 0.45));
+}
+
+.cs-rating-descriptor {
+  font-size: 12.5px;
+  font-weight: 800;
+  color: #b45309;
+}
+
+/* One-Tap Quick Tags */
+.cs-quick-tags-section {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.cs-quick-tags-label {
+  font-size: 11.5px;
+  font-weight: 700;
+  color: #71717a;
+}
+
+.cs-quick-tags-wrap {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 5px;
+}
+
+.cs-quick-tag-chip {
+  padding: 4px 9px;
+  background: #ffffff;
+  border: 1px solid rgba(255, 200, 87, 0.22);
+  border-radius: 16px;
+  font-size: 11px;
+  font-weight: 700;
+  color: #b45309;
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+
+.cs-quick-tag-chip:hover {
+  background: #fef3c7;
+  border-color: #e5a935;
+}
+
+.cs-quick-tag-chip.active {
+  background: #b45309;
+  border-color: #b45309;
+  color: #ffffff;
+}
+
+.cs-textarea-wrap {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.cs-textarea-label {
+  font-size: 12.5px;
+  font-weight: 700;
+  color: #18181b;
+}
+
+.cs-review-emoji-picker {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.cs-review-emoji-label {
+  font-size: 11.5px;
+  font-weight: 600;
+  color: #71717a;
+}
+
+.cs-review-emoji-options {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+}
+
+.cs-review-emoji-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 30px;
+  height: 30px;
+  padding: 0;
+  background: #ffffff;
+  border: 1px solid rgba(255, 200, 87, 0.22);
+  border-radius: 8px;
+  font-size: 17px;
+  cursor: pointer;
+  transition: background-color 0.15s ease, border-color 0.15s ease;
+}
+
+.cs-review-emoji-button:hover,
+.cs-review-emoji-button:focus-visible {
+  background: #fff8e6;
+  border-color: #e5a935;
+}
+
+.cs-review-emoji-toggle {
+  padding: 4px 6px;
+  border: 0;
+  border-radius: 6px;
+  background: transparent;
+  color: #b45309;
+  font: inherit;
+  font-size: 11.5px;
+  font-weight: 700;
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.cs-review-emoji-toggle:hover,
+.cs-review-emoji-toggle:focus-visible {
+  background: #fff8e6;
+  outline: none;
+}
+
+.cs-textarea-wrap textarea {
+  width: 100%;
+  min-height: 95px;
+  padding: 10px 12px;
+  border: 1.5px solid rgba(255, 200, 87, 0.22);
+  background: #fcfdfc;
+  border-radius: 10px;
+  font-size: 13px;
+  font-family: inherit;
+  resize: vertical;
+  outline: none;
+  color: #18181b;
+  box-sizing: border-box;
+  transition: border-color 0.18s, box-shadow 0.18s;
+  line-height: 1.5;
+  overflow: hidden;
+  resize: none;
+}
+
+.cs-textarea-wrap textarea:focus {
+  border-color: #ffc857;
+  background: #ffffff;
+  box-shadow: 0 0 0 3px rgba(255, 200, 87, 0.18);
+}
+
+.cs-review-error {
+  font-size: 12px;
+  color: #dc2626;
+  font-weight: 600;
+  margin: 0;
+}
+
+.cs-modal-submit-btn {
+  width: 100%;
+  padding: 12px 18px;
+  background: linear-gradient(135deg, #e5a935 0%, #ffc857 100%);
+  color: #18181b;
+  border: none;
+  border-radius: 10px;
+  font-size: 14px;
+  font-weight: 800;
+  cursor: pointer;
+  font-family: inherit;
+  transition: all 0.2s ease;
+  box-shadow: 0 4px 14px rgba(255, 200, 87, 0.3);
+}
+
+.cs-modal-submit-btn:hover:not(:disabled) {
+  background: linear-gradient(135deg, #b45309 0%, #e5a935 100%);
+  transform: translateY(-1px);
+  box-shadow: 0 6px 18px rgba(255, 200, 87, 0.4);
+}
+
+.cs-modal-submit-btn:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}

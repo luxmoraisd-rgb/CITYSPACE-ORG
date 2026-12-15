@@ -1,0 +1,276 @@
+/* ============================================================
+   ReviewBookings.css  –  My Bookings / Review your bookings page
+   ============================================================ */
+
+.rb-page-wrapper {
+  min-height: 100vh;
+  background: var(--cs-bg-gradient, linear-gradient(180deg, #ffffff 0%, #ffffff 26%, #ffffff 60%, #ffffff 100%));
+  display: flex;
+  flex-direction: column;
+  font-family: var(--cs-font-body, 'Inter', sans-serif);
+  color: var(--cs-text-primary, #18181b);
+}
+
+/* ── Top Navigation Bar ───────────────────────────────────── */
+.rb-top-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 1.25rem 2rem;
+  border-bottom: 1px solid var(--cs-border, rgba(24, 24, 27, 0.14));
+  position: sticky;
+  top: 0;
+  background: var(--cs-bg-glass, rgba(255, 255, 255, 0.88));
+  backdrop-filter: blur(12px);
+  z-index: 40;
+}
+
+.rb-back-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  background: var(--cs-bg-surface, #ffffff);
+  border: 1px solid var(--cs-border, rgba(24, 24, 27, 0.14));
+  border-radius: 9999px;
+  padding: 0.5rem 1rem;
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: var(--cs-text-primary, #18181b);
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.rb-back-btn:hover {
+  background: var(--cs-bg-elevated, #ffffff);
+  border-color: var(--cs-border-accent, rgba(255, 200, 87, 0.48));
+}
+
+.rb-top-title {
+  font-family: var(--cs-font-heading, 'Plus Jakarta Sans', sans-serif);
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: var(--cs-text-primary, #18181b);
+  margin: 0;
+  text-align: center;
+}
+
+.rb-spacer {
+  width: 90px;
+}
+
+/* ── Centered Main Section ────────────────────────────────── */
+.rb-main-container {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 2.5rem 1.5rem 4rem;
+  max-width: 900px;
+  margin: 0 auto;
+  width: 100%;
+}
+
+.rb-main-heading {
+  font-family: var(--cs-font-heading, 'Plus Jakarta Sans', sans-serif);
+  font-size: 1.75rem;
+  font-weight: 800;
+  color: var(--cs-text-primary, #18181b);
+  text-align: center;
+  margin: 0 0 2rem;
+  letter-spacing: -0.02em;
+}
+
+/* ── Segmented Pill Filter / Tabs ─────────────────────────── */
+.rb-tabs-capsule {
+  display: inline-flex;
+  align-items: center;
+  background-color: var(--cs-bg-muted, #ffffff);
+  border: 1px solid var(--cs-border, rgba(24, 24, 27, 0.14));
+  border-radius: 9999px;
+  padding: 4px;
+  gap: 4px;
+  margin-bottom: 3.5rem;
+  user-select: none;
+  box-shadow: inset 0 1px 2px rgba(24, 24, 27, 0.06);
+  max-width: 100%;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+
+.rb-tabs-capsule::-webkit-scrollbar {
+  display: none;
+}
+
+.rb-tab-btn {
+  border: none;
+  background: transparent;
+  padding: 0.55rem 1.4rem;
+  border-radius: 9999px;
+  font-size: 0.92rem;
+  font-weight: 500;
+  color: var(--cs-text-secondary, #3f3f46);
+  cursor: pointer;
+  transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+  outline: none;
+  white-space: nowrap;
+}
+
+.rb-tab-btn:hover:not(.is-active) {
+  color: var(--cs-text-primary, #18181b);
+}
+
+.rb-tab-btn.is-active {
+  background: linear-gradient(135deg, var(--cs-accent, #ffc857), var(--cs-accent-bright, #b45309));
+  color: #18181b;
+  font-weight: 700;
+  box-shadow: var(--cs-accent-glow, 0 8px 24px rgba(255, 200, 87, 0.22));
+}
+
+/* ── Empty State Container ────────────────────────────────── */
+.rb-empty-state {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  margin-top: 1rem;
+}
+
+/* ── Ticket Illustration ──────────────────────────────────── */
+.rb-illustration-wrap {
+  width: 220px;
+  height: 180px;
+  margin-bottom: 2rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  transition: transform 0.3s ease;
+}
+
+.rb-illustration-wrap:hover {
+  transform: scale(1.04);
+}
+
+.rb-illustration-svg {
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+
+.rb-empty-title {
+  font-family: var(--cs-font-heading, 'Plus Jakarta Sans', sans-serif);
+  font-size: 1.75rem;
+  font-weight: 800;
+  color: var(--cs-text-primary, #18181b);
+  margin: 0 0 0.75rem;
+  letter-spacing: -0.02em;
+}
+
+.rb-empty-subtitle {
+  font-size: 0.95rem;
+  color: var(--cs-text-muted, #71717a);
+  max-width: 380px;
+  line-height: 1.5;
+  margin: 0 0 1.75rem;
+}
+
+.rb-explore-cta {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  background: linear-gradient(135deg, var(--cs-accent, #ffc857), var(--cs-accent-bright, #b45309));
+  color: #18181b;
+  border: none;
+  padding: 0.75rem 1.75rem;
+  border-radius: 9999px;
+  font-size: 0.9rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  box-shadow: var(--cs-accent-glow, 0 8px 24px rgba(255, 200, 87, 0.22));
+}
+
+.rb-explore-cta:hover {
+  background: var(--cs-accent-hover, #e5a935);
+  transform: translateY(-2px);
+  box-shadow: var(--cs-accent-glow, 0 8px 24px rgba(255, 200, 87, 0.32));
+}
+
+/* ── Bookings List (if items exist) ───────────────────────── */
+.rb-bookings-list {
+  width: 100%;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: 1.25rem;
+  margin-top: 1rem;
+}
+
+.rb-booking-card {
+  background: var(--cs-card-gradient, linear-gradient(180deg, #ffffff 0%, #ffffff 100%));
+  border: 1px solid var(--cs-border, rgba(24, 24, 27, 0.14));
+  border-radius: 16px;
+  padding: 1.25rem;
+  box-shadow: var(--cs-shadow-sm, 0 4px 14px rgba(24, 24, 27, 0.08));
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.rb-booking-badge {
+  align-self: flex-start;
+  font-size: 0.75rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  padding: 4px 10px;
+  border-radius: 9999px;
+  background: var(--cs-bg-muted, #ffffff);
+  color: var(--cs-accent-bright, #b45309);
+}
+
+.rb-booking-title {
+  font-size: 1.1rem;
+  font-weight: 700;
+  color: var(--cs-text-primary, #18181b);
+  margin: 0;
+}
+
+.rb-booking-date,
+.rb-booking-location {
+  font-size: 0.85rem;
+  color: var(--cs-text-muted, #71717a);
+  margin: 0;
+}
+
+/* ── Mobile Responsive ────────────────────────────────────── */
+@media (max-width: 640px) {
+  .rb-top-bar {
+    padding: 1rem;
+  }
+  .rb-main-container {
+    padding: 1.5rem 1rem 3rem;
+  }
+  .rb-main-heading {
+    font-size: 1.4rem;
+    margin-bottom: 1.5rem;
+  }
+  .rb-tabs-capsule {
+    width: 100%;
+    justify-content: space-between;
+    margin-bottom: 3rem;
+  }
+  .rb-tab-btn {
+    padding: 0.5rem 0.9rem;
+    font-size: 0.82rem;
+    flex: 1;
+    text-align: center;
+  }
+  .rb-empty-title {
+    font-size: 1.45rem;
+  }
+  .rb-illustration-wrap {
+    width: 180px;
+    height: 150px;
+    margin-bottom: 1.5rem;
+  }
+}

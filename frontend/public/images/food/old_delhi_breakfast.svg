@@ -1,0 +1,86 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 800" width="100%" height="100%">
+  <defs>
+    <linearGradient id="haveliWall" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#fdfbf7" />
+      <stop offset="45%" stop-color="#f5ede0" />
+      <stop offset="100%" stop-color="#e8dcce" />
+    </linearGradient>
+  </defs>
+
+  <rect width="600" height="800" fill="url(#haveliWall)" />
+
+  <!-- Carved Stone Haveli Arches in Background -->
+  <g fill="none" stroke="#d6c5b0" stroke-width="4">
+    <!-- Arch 1 Left -->
+    <path d="M40 380 L40 180 C40 80 180 80 180 180 L180 380" />
+    <!-- Arch 2 Center -->
+    <path d="M240 380 L240 160 C240 60 380 60 380 160 L380 380" />
+    <!-- Arch 3 Right -->
+    <path d="M440 380 L440 180 C440 80 580 80 580 180 L580 380" />
+  </g>
+
+  <!-- Blue Carved Haveli Doors behind arches -->
+  <rect x="55" y="180" width="110" height="200" fill="#0284c7" fill-opacity="0.75" />
+  <rect x="455" y="180" width="110" height="200" fill="#0284c7" fill-opacity="0.75" />
+  <!-- Door panel detail studs -->
+  <g fill="#fef08a" opacity="0.6">
+    <circle cx="80" cy="220" r="4" /><circle cx="140" cy="220" r="4" />
+    <circle cx="80" cy="280" r="4" /><circle cx="140" cy="280" r="4" />
+    <circle cx="480" cy="220" r="4" /><circle cx="540" cy="220" r="4" />
+  </g>
+
+  <!-- Royal Haveli Dharampura Crest / Logo Top -->
+  <g transform="translate(300, 85)" fill="#78350f" opacity="0.7">
+    <circle cx="0" cy="0" r="14" fill="none" stroke="#78350f" stroke-width="2" />
+    <polygon points="0,-12 -6,-2 6,-2" />
+    <text x="0" y="22" text-anchor="middle" font-family="'Times New Roman', serif" font-size="9" letter-spacing="2">DHARAMPURA</text>
+  </g>
+
+  <!-- Big Title: The Old Delhi Breakfast Club -->
+  <g transform="translate(300, 260)">
+    <text x="0" y="0" text-anchor="middle" fill="#ffffff" stroke="#1c1917" stroke-width="1.5" font-family="'Times New Roman', Georgia, serif" font-size="44" font-weight="700">
+      The Old Delhi
+    </text>
+    <text x="0" y="44" text-anchor="middle" fill="#ffffff" stroke="#1c1917" stroke-width="1.5" font-family="'Times New Roman', Georgia, serif" font-size="34" font-style="italic">
+      Breakfast Club
+    </text>
+    <text x="0" y="70" text-anchor="middle" fill="#ffffff" font-family="sans-serif" font-size="9" font-weight="800" letter-spacing="3">
+      EVERY MORNING AT HAVELI DHARAMPURA
+    </text>
+  </g>
+
+  <!-- Haveli Waiter / Server in Nehru Vest Left -->
+  <g transform="translate(110, 310)">
+    <!-- Head -->
+    <ellipse cx="60" cy="40" r="18" fill="#fde68a" />
+    <path d="M45 32 Q60 20 75 32 L75 42 L45 42 Z" fill="#1c1917" />
+    <!-- Arm reaching forward to place plate on table -->
+    <path d="M50 65 L95 130 L160 165 L145 180 L80 145 Z" fill="#ffffff" />
+    <!-- Kurta and Maroon Waistcoat -->
+    <path d="M40 55 L80 55 L88 220 L30 220 Z" fill="#ffffff" />
+    <path d="M42 55 L78 55 L82 170 L38 170 Z" fill="#881337" />
+  </g>
+
+  <!-- Royal White Linen Breakfast Table Spread in Lower Foreground -->
+  <polygon points="120,460 580,460 600,800 60,800" fill="#f8fafc" stroke="#e2e8f0" stroke-width="2" />
+
+  <!-- Breakfast Dishes: Samosas, Jalebis, Chai pot -->
+  <g transform="translate(180, 520)">
+    <!-- Serving Platter 1: Samosas -->
+    <ellipse cx="90" cy="60" rx="65" ry="32" fill="#ffffff" stroke="#cbd5e1" stroke-width="2" />
+    <!-- Golden fried samosas -->
+    <polygon points="65,40 50,65 80,65" fill="#d97706" />
+    <polygon points="95,38 80,64 110,64" fill="#d97706" />
+    <polygon points="125,42 110,66 140,66" fill="#b45309" />
+  </g>
+
+  <g transform="translate(340, 500)">
+    <!-- Silver Kettle / Tea Pot -->
+    <ellipse cx="140" cy="65" rx="28" ry="18" fill="#e2e8f0" stroke="#94a3b8" stroke-width="2" />
+    <path d="M115 65 Q115 20 140 20 Q165 20 165 65 Z" fill="#e2e8f0" stroke="#94a3b8" stroke-width="2" />
+    <path d="M165 35 Q185 35 180 60" fill="none" stroke="#94a3b8" stroke-width="4" />
+    <!-- Kulhad Chai cups -->
+    <ellipse cx="60" cy="70" rx="14" ry="10" fill="#d97706" />
+    <ellipse cx="95" cy="80" rx="14" ry="10" fill="#d97706" />
+  </g>
+</svg>

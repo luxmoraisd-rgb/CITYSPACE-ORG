@@ -1,0 +1,99 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 800" width="100%" height="100%">
+  <defs>
+    <radialGradient id="badmintonBg" cx="50%" cy="35%" r="70%">
+      <stop offset="0%" stop-color="#1e1b4b" />
+      <stop offset="40%" stop-color="#0f172a" />
+      <stop offset="80%" stop-color="#020617" />
+      <stop offset="100%" stop-color="#000000" />
+    </radialGradient>
+    <linearGradient id="neonGlow" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#38bdf8" />
+      <stop offset="50%" stop-color="#818cf8" />
+      <stop offset="100%" stop-color="#c084fc" />
+    </linearGradient>
+    <linearGradient id="goldAccent" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#fbbf24" />
+      <stop offset="100%" stop-color="#f59e0b" />
+    </linearGradient>
+  </defs>
+
+  <!-- Background -->
+  <rect width="600" height="800" fill="url(#badmintonBg)" />
+
+  <!-- Stadium Lighting & Beams -->
+  <g opacity="0.3">
+    <polygon points="100,0 220,500 0,600" fill="url(#neonGlow)" />
+    <polygon points="500,0 380,500 600,600" fill="url(#neonGlow)" />
+  </g>
+
+  <!-- Stadium Spotlights -->
+  <g fill="#ffffff" opacity="0.85">
+    <circle cx="80" cy="60" r="12" />
+    <circle cx="120" cy="70" r="14" />
+    <circle cx="480" cy="70" r="14" />
+    <circle cx="520" cy="60" r="12" />
+  </g>
+
+  <!-- Category & Badging -->
+  <g transform="translate(300, 120)">
+    <rect x="-100" y="-18" width="200" height="36" rx="18" fill="#1e293b" stroke="#38bdf8" stroke-width="2" />
+    <text x="0" y="5" text-anchor="middle" fill="#38bdf8" font-family="'Inter', sans-serif" font-size="13" font-weight="800" letter-spacing="3">
+      PRO SPORTS LEAGUE
+    </text>
+  </g>
+
+  <!-- Main Tournament Title -->
+  <g transform="translate(300, 240)">
+    <text x="0" y="0" text-anchor="middle" fill="#ffffff" stroke="#0f172a" stroke-width="8" font-family="'Impact', Arial Black, sans-serif" font-size="56" letter-spacing="4">
+      DELHI PREMIER
+    </text>
+    <text x="0" y="65" text-anchor="middle" fill="url(#neonGlow)" font-family="'Impact', Arial Black, sans-serif" font-size="64" letter-spacing="4">
+      BADMINTON
+    </text>
+    <text x="0" y="125" text-anchor="middle" fill="url(#goldAccent)" font-family="'Impact', Arial Black, sans-serif" font-size="52" letter-spacing="6">
+      LEAGUE 2026
+    </text>
+  </g>
+
+  <!-- Badminton Shuttlecock Vector Art -->
+  <g transform="translate(300, 490)">
+    <!-- Motion Trails -->
+    <path d="M-80 -70 Q -40 -30 0 0" stroke="#38bdf8" stroke-width="4" stroke-dasharray="8 8" opacity="0.7" fill="none" />
+    <path d="M80 -70 Q 40 -30 0 0" stroke="#c084fc" stroke-width="4" stroke-dasharray="8 8" opacity="0.7" fill="none" />
+
+    <!-- Shuttle Feathers -->
+    <polygon points="-50,-80 -20,20 0,30" fill="#f8fafc" opacity="0.9" />
+    <polygon points="50,-80 20,20 0,30" fill="#f8fafc" opacity="0.9" />
+    <polygon points="-25,-95 -10,25 0,30" fill="#ffffff" />
+    <polygon points="25,-95 10,25 0,30" fill="#ffffff" />
+    <polygon points="0,-100 0,30" stroke="#e2e8f0" stroke-width="3" />
+
+    <!-- Feather Band Stitching -->
+    <path d="M-40,-50 Q 0,-35 40,-50" stroke="#0284c7" stroke-width="4" fill="none" />
+    <path d="M-45,-70 Q 0,-55 45,-70" stroke="#0284c7" stroke-width="4" fill="none" />
+
+    <!-- Shuttle Cork Head -->
+    <ellipse cx="0" cy="35" rx="22" ry="20" fill="#e2e8f0" stroke="#cbd5e1" stroke-width="2" />
+    <ellipse cx="0" cy="45" rx="18" ry="12" fill="#ef4444" />
+  </g>
+
+  <!-- Court Net Lines -->
+  <g stroke="#ffffff" stroke-width="2" opacity="0.3" transform="translate(0, 580)">
+    <line x1="0" y1="40" x2="600" y2="40" stroke-width="4" />
+    <line x1="0" y1="70" x2="600" y2="70" />
+    <line x1="0" y1="100" x2="600" y2="100" />
+    <line x1="60" y1="40" x2="60" y2="120" />
+    <line x1="180" y1="40" x2="180" y2="120" />
+    <line x1="300" y1="40" x2="300" y2="120" />
+    <line x1="420" y1="40" x2="420" y2="120" />
+    <line x1="540" y1="40" x2="540" y2="120" />
+  </g>
+
+  <!-- Bottom Date & Venue Banner -->
+  <g transform="translate(300, 725)">
+    <rect x="-240" y="-22" width="480" height="44" rx="22" fill="#0f172a" stroke="#818cf8" stroke-width="2" />
+    <text x="0" y="6" text-anchor="middle" fill="#ffffff" font-family="'Inter', sans-serif" font-size="14" font-weight="700" letter-spacing="1.5">
+      INDIRA GANDHI INDOOR STADIUM • SAT, 31 OCT
+    </text>
+  </g>
+</svg>

@@ -1,0 +1,78 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 800" width="100%" height="100%">
+  <defs>
+    <linearGradient id="natureField" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#14532d" />
+      <stop offset="35%" stop-color="#166534" />
+      <stop offset="55%" stop-color="#15803d" />
+      <stop offset="60%" stop-color="#ea580c" />
+      <stop offset="100%" stop-color="#c2410c" />
+    </linearGradient>
+  </defs>
+
+  <rect width="600" height="800" fill="url(#natureField)" />
+
+  <!-- Top Text Overlay -->
+  <g transform="translate(40, 60)" fill="#ffffff" font-family="-apple-system, BlinkMacSystemFont, sans-serif">
+    <text x="0" y="0" font-size="28" font-weight="900" letter-spacing="1">
+      CURTAIN BLUE
+    </text>
+    <text x="440" y="-8" font-size="12" font-weight="600" opacity="0.8">
+      09.10.26
+    </text>
+    <text x="0" y="24" font-size="16" font-weight="700" letter-spacing="1">
+      AUTUMN-WINTER TOUR
+    </text>
+    <text x="360" y="24" font-size="12" font-weight="600">
+      Supported by Gauriwho
+    </text>
+  </g>
+
+  <!-- Mid Tour Info -->
+  <g transform="translate(40, 150)" fill="#ffffff" font-family="-apple-system, BlinkMacSystemFont, sans-serif" opacity="0.85">
+    <rect x="0" y="-12" width="110" height="20" rx="3" fill="none" stroke="#ffffff" stroke-width="1.2" />
+    <text x="8" y="2" font-size="10" font-weight="700">HYBRID SOLO</text>
+    <text x="380" y="0" font-size="12" font-weight="700">DELHI</text>
+    <text x="400" y="30" font-size="12">Dirty Good</text>
+  </g>
+
+  <!-- Sea of Orange Marigolds along Bottom Half -->
+  <g transform="translate(0, 480)">
+    <!-- Flower Field Background -->
+    <rect x="0" y="0" width="600" height="320" fill="#ea580c" />
+    <!-- Countless Marigold Blossom Dots -->
+    <g fill="#f59e0b">
+      <circle cx="40" cy="40" r="14" /><circle cx="100" cy="30" r="16" /><circle cx="180" cy="50" r="15" />
+      <circle cx="260" cy="35" r="14" /><circle cx="340" cy="45" r="17" /><circle cx="420" cy="30" r="15" />
+      <circle cx="500" cy="45" r="16" /><circle cx="570" cy="35" r="14" />
+      <circle cx="60" cy="110" r="16" /><circle cx="140" cy="120" r="18" /><circle cx="220" cy="105" r="15" />
+      <circle cx="380" cy="115" r="18" /><circle cx="460" cy="100" r="16" /><circle cx="540" cy="120" r="17" />
+      <circle cx="30" cy="180" r="18" /><circle cx="110" cy="190" r="19" /><circle cx="200" cy="175" r="16" />
+      <circle cx="390" cy="185" r="18" /><circle cx="480" cy="170" r="19" /><circle cx="560" cy="185" r="17" />
+      <circle cx="70" cy="240" r="20" /><circle cx="160" cy="250" r="22" /><circle cx="250" cy="235" r="19" />
+      <circle cx="420" cy="245" r="21" /><circle cx="510" cy="230" r="22" />
+    </g>
+    <g fill="#fef08a" opacity="0.6">
+      <circle cx="100" cy="30" r="6" /><circle cx="260" cy="35" r="5" /><circle cx="420" cy="30" r="6" />
+      <circle cx="140" cy="120" r="7" /><circle cx="380" cy="115" r="7" /><circle cx="540" cy="120" r="6" />
+    </g>
+
+    <!-- Person Lying down peacefully among flowers in center -->
+    <g transform="translate(280, 110)">
+      <!-- Bare Torso & Shoulders -->
+      <path d="M-120 40 Q-40 0 40 40 L60 90 L-140 90 Z" fill="#fed7aa" />
+      <!-- Head with curly brown hair resting on flowers -->
+      <ellipse cx="60" cy="0" rx="40" ry="32" fill="#fed7aa" />
+      <path d="M25 -10 C20 -40 100 -40 95 -10 C105 20 85 40 50 30 Z" fill="#451a03" />
+      <path d="M45 -5 Q60 5 70 -5" stroke="#78350f" stroke-width="2" fill="none" />
+      <!-- Necklace -->
+      <path d="M-20 45 Q20 50 40 35" stroke="#facc15" stroke-width="3" fill="none" />
+    </g>
+  </g>
+
+  <!-- Bottom Badges: ACROSS, VIRASAT, SOULDOUT -->
+  <g transform="translate(60, 750)" fill="#ffffff" font-family="-apple-system, BlinkMacSystemFont, sans-serif" font-weight="900" font-size="14" letter-spacing="2">
+    <text x="0" y="0">ACROSS</text>
+    <text x="200" y="0">VIRASAT</text>
+    <text x="380" y="0">SOULDOUT</text>
+  </g>
+</svg>

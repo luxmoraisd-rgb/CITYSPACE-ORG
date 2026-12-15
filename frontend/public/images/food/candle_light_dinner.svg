@@ -1,0 +1,135 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 800" width="100%" height="100%">
+  <defs>
+    <!-- Dark warm romantic gradient background -->
+    <radialGradient id="candleGlow" cx="50%" cy="65%" r="70%">
+      <stop offset="0%" stop-color="#78350f" stop-opacity="0.9" />
+      <stop offset="35%" stop-color="#451a03" stop-opacity="0.95" />
+      <stop offset="70%" stop-color="#1c0f07" />
+      <stop offset="100%" stop-color="#090503" />
+    </radialGradient>
+    <radialGradient id="flameLight" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#fef08a" />
+      <stop offset="30%" stop-color="#f59e0b" stop-opacity="0.8" />
+      <stop offset="70%" stop-color="#b45309" stop-opacity="0.3" />
+      <stop offset="100%" stop-color="#b45309" stop-opacity="0" />
+    </radialGradient>
+    <filter id="glowEffect" x="-20%" y="-20%" width="140%" height="140%">
+      <feGaussianBlur stdDeviation="8" result="blur" />
+      <feMerge>
+        <feMergeNode in="blur" />
+        <feMergeNode in="SourceGraphic" />
+      </feMerge>
+    </filter>
+  </defs>
+
+  <!-- Background -->
+  <rect width="600" height="800" fill="#090503" />
+  <rect width="600" height="800" fill="url(#candleGlow)" />
+
+  <!-- Twinkling fairy lights / bokeh sparkles -->
+  <!-- Fairy lights cord -->
+  <path d="M-10 170 Q150 210 300 175 T610 180" fill="none" stroke="#ca8a04" stroke-width="1.5" stroke-dasharray="3,3" opacity="0.6" />
+  <path d="M-10 140 Q180 185 360 140 T610 160" fill="none" stroke="#eab308" stroke-width="1.2" opacity="0.4" />
+
+  <!-- Fairy lights bulbs -->
+  <circle cx="50" cy="182" r="5" fill="#fef08a" filter="url(#glowEffect)" />
+  <circle cx="110" cy="195" r="4" fill="#fef08a" filter="url(#glowEffect)" />
+  <circle cx="170" cy="199" r="6" fill="#fde047" filter="url(#glowEffect)" />
+  <circle cx="230" cy="190" r="5" fill="#fef08a" filter="url(#glowEffect)" />
+  <circle cx="290" cy="177" r="4.5" fill="#fef08a" filter="url(#glowEffect)" />
+  <circle cx="360" cy="175" r="5.5" fill="#fde047" filter="url(#glowEffect)" />
+  <circle cx="430" cy="177" r="4" fill="#fef08a" filter="url(#glowEffect)" />
+  <circle cx="500" cy="180" r="5" fill="#fef08a" filter="url(#glowEffect)" />
+  <circle cx="560" cy="178" r="4" fill="#fde047" filter="url(#glowEffect)" />
+
+  <!-- Ambient bokeh particles in background -->
+  <circle cx="120" cy="280" r="14" fill="#f59e0b" opacity="0.15" filter="url(#glowEffect)" />
+  <circle cx="470" cy="310" r="22" fill="#fbbf24" opacity="0.12" filter="url(#glowEffect)" />
+  <circle cx="80" cy="460" r="18" fill="#f59e0b" opacity="0.1" filter="url(#glowEffect)" />
+  <circle cx="520" cy="490" r="16" fill="#fde047" opacity="0.12" filter="url(#glowEffect)" />
+  <circle cx="280" cy="360" r="8" fill="#fef08a" opacity="0.25" filter="url(#glowEffect)" />
+  <circle cx="340" cy="420" r="12" fill="#f59e0b" opacity="0.2" filter="url(#glowEffect)" />
+
+  <!-- THE RED DOOR Logo Box Header -->
+  <g transform="translate(300, 75)">
+    <!-- Subtitle above box -->
+    <text x="0" y="0" text-anchor="middle" fill="#d97706" font-family="'Cinzel', 'Trajan Pro', Georgia, serif" font-size="9" letter-spacing="3" opacity="0.9">
+      - A GATEWAY TO PAN ASIAN CUISINE -
+    </text>
+
+    <!-- Border Box -->
+    <rect x="-140" y="10" width="280" height="42" fill="none" stroke="#d97706" stroke-width="1.2" opacity="0.85" rx="2" />
+    <rect x="-136" y="14" width="272" height="34" fill="none" stroke="#b45309" stroke-width="0.8" opacity="0.5" rx="1" />
+
+    <!-- Brand Name -->
+    <text x="0" y="34" text-anchor="middle" fill="#fef3c7" font-family="'Cinzel', 'Trajan Pro', 'Playfair Display', Georgia, serif" font-size="19" font-weight="700" letter-spacing="4">
+      THE RED DOOR
+    </text>
+  </g>
+
+  <!-- Big Glowing Title: CANDLE LIGHT DINNER... -->
+  <g transform="translate(300, 205)">
+    <!-- Glow under text -->
+    <text x="0" y="0" text-anchor="middle" fill="#fef08a" font-family="'Playfair Display', 'Cinzel', Georgia, serif" font-size="44" font-weight="700" letter-spacing="4" opacity="0.4" filter="url(#glowEffect)">
+      CANDLE
+    </text>
+    <text x="0" y="48" text-anchor="middle" fill="#fef08a" font-family="'Playfair Display', 'Cinzel', Georgia, serif" font-size="44" font-weight="700" letter-spacing="4" opacity="0.4" filter="url(#glowEffect)">
+      LIGHT
+    </text>
+    <text x="0" y="96" text-anchor="middle" fill="#fef08a" font-family="'Playfair Display', 'Cinzel', Georgia, serif" font-size="42" font-weight="700" letter-spacing="4" opacity="0.4" filter="url(#glowEffect)">
+      DINNER...
+    </text>
+
+    <!-- Foreground Sharp Golden Text -->
+    <text x="0" y="0" text-anchor="middle" fill="#fffbeb" font-family="'Playfair Display', 'Cinzel', Georgia, serif" font-size="44" font-weight="700" letter-spacing="4">
+      CANDLE
+    </text>
+    <text x="0" y="48" text-anchor="middle" fill="#fffbeb" font-family="'Playfair Display', 'Cinzel', Georgia, serif" font-size="44" font-weight="700" letter-spacing="4">
+      LIGHT
+    </text>
+    <text x="0" y="96" text-anchor="middle" fill="#fffbeb" font-family="'Playfair Display', 'Cinzel', Georgia, serif" font-size="42" font-weight="700" letter-spacing="4">
+      DINNER...
+    </text>
+  </g>
+
+  <!-- Romantic Candlelight Dining Scene Silhouette & Toast -->
+  <!-- Candle in Center Bottom -->
+  <g transform="translate(300, 680)">
+    <!-- Candle glow circle -->
+    <circle cx="0" cy="-60" r="160" fill="url(#flameLight)" />
+
+    <!-- Candleholder -->
+    <path d="M-30 40 L30 40 L20 20 L-20 20 Z" fill="#b45309" opacity="0.8" />
+    <rect x="-8" y="-30" width="16" height="50" fill="#fef3c7" rx="3" />
+    <path d="M0 -30 Q-2 -40 0 -45" stroke="#78350f" stroke-width="2" fill="none" />
+    <!-- Flame -->
+    <path d="M0 -45 C-10 -58 0 -80 0 -85 C0 -80 10 -58 0 -45 Z" fill="#fbbf24" filter="url(#glowEffect)" />
+    <path d="M0 -48 C-4 -56 0 -70 0 -74 C0 -70 4 -56 0 -48 Z" fill="#fffbeb" />
+  </g>
+
+  <!-- Silhouette of Couple Toasting Wine Glasses -->
+  <g transform="translate(300, 560)">
+    <!-- Left Hand holding wine glass stem -->
+    <path d="M-180 200 C-150 140 -120 70 -60 20" stroke="#fde047" stroke-width="1.5" fill="none" opacity="0.4" />
+    <!-- Left Wine Glass -->
+    <path d="M-75 10 Q-60 -25 -45 -10 Q-35 25 -55 35 Z" fill="#78350f" opacity="0.7" stroke="#fbbf24" stroke-width="1.5" />
+    <line x1="-55" y1="35" x2="-62" y2="70" stroke="#fbbf24" stroke-width="2.5" />
+    <line x1="-75" y1="70" x2="-50" y2="70" stroke="#fbbf24" stroke-width="2" />
+
+    <!-- Right Hand holding wine glass stem (clinking) -->
+    <!-- Right Wine Glass -->
+    <path d="M-25 -5 Q-10 -40 5 -25 Q15 10 -5 20 Z" fill="#78350f" opacity="0.7" stroke="#fbbf24" stroke-width="1.5" />
+    <line x1="-5" y1="20" x2="-2" y2="55" stroke="#fbbf24" stroke-width="2.5" />
+    <line x1="-15" y1="55" x2="10" y2="55" stroke="#fbbf24" stroke-width="2" />
+
+    <!-- Toast Sparkle at Clink Point -->
+    <circle cx="-35" cy="-15" r="7" fill="#ffffff" filter="url(#glowEffect)" />
+    <path d="M-35 -25 L-35 -5 M-45 -15 L-25 -15" stroke="#fef08a" stroke-width="2" />
+
+    <!-- Silhouettes of Diners at sides -->
+    <!-- Woman diner silhouette on left -->
+    <path d="M-280 240 C-260 160 -240 120 -200 90 C-170 120 -150 160 -140 240 Z" fill="#0f0704" opacity="0.9" />
+    <!-- Man diner silhouette on right -->
+    <path d="M140 240 C150 160 170 100 210 80 C240 110 260 160 280 240 Z" fill="#0f0704" opacity="0.9" />
+  </g>
+</svg>

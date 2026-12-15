@@ -1,0 +1,853 @@
+
+@keyframes swipeInFromLeft {
+  0% {
+    opacity: 0;
+    transform: translateX(-70px);
+  }
+  60% {
+    opacity: 0.85;
+  }
+  100% {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes swipeInFromRight {
+  0% {
+    opacity: 0;
+    transform: translateX(70px);
+  }
+  60% {
+    opacity: 0.85;
+  }
+  100% {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+/* SportingEventDetail.css — Premium Dark Theme High Contrast */
+.sporting-detail-root {
+  min-height: 100vh;
+  background: var(--cs-bg-gradient, linear-gradient(180deg, #ffffff 0%, #ffffff 26%, #ffffff 60%, #ffffff 100%));
+  font-family: var(--cs-font-body, 'Inter', sans-serif);
+  color: #18181b;
+  display: flex;
+  flex-direction: column;
+  overflow-x: hidden;
+}
+
+/* ---------------- Top Bar matching Image 2 ---------------- */
+.venue-detail-topbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 24px;
+  padding-bottom: 16px;
+  border-bottom: 1px solid rgba(255, 200, 87, 0.2);
+  width: 100%;
+}
+
+.venue-detail-back-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  background: #fff8e6;
+  border: 1.5px solid rgba(255, 200, 87, 0.12);
+  color: #18181b;
+  font-size: 14px;
+  font-weight: 600;
+  padding: 7px 16px 7px 12px;
+  border-radius: 20px;
+  cursor: pointer;
+  transition: all 0.18s ease;
+  line-height: 1;
+  text-decoration: none;
+}
+
+.venue-detail-back-btn:hover {
+  background: #ffffff;
+  border-color: rgba(255, 200, 87, 0.2);
+  color: #18181b;
+  transform: translateX(-2px);
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.12);
+}
+
+.venue-subnav-links {
+  display: flex;
+  align-items: center;
+  gap: clamp(14px, 2vw, 28px);
+}
+
+.venue-subnav-btn {
+  background: transparent;
+  border: none;
+  font-size: 14.5px;
+  font-weight: 600;
+  color: #71717a;
+  cursor: pointer;
+  padding: 6px 4px;
+  position: relative;
+  transition: color 0.18s ease;
+}
+
+.venue-subnav-btn:hover {
+  color: #18181b;
+}
+
+.venue-subnav-btn.active {
+  color: #b45309;
+}
+
+.venue-subnav-btn.active::after {
+  content: "";
+  position: absolute;
+  bottom: -4px;
+  left: 0;
+  right: 0;
+  height: 2px;
+  background: #ffc857;
+  border-radius: 2px;
+}
+
+.venue-topbar-right-group {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.venue-topbar-action-icon-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 38px;
+  height: 38px;
+  background: #fff8e6;
+  border: 1.5px solid rgba(255, 200, 87, 0.12);
+  border-radius: 50%;
+  color: #3f3f46;
+  cursor: pointer;
+  transition: all 0.18s ease;
+}
+
+.venue-topbar-action-icon-btn:hover {
+  background: #ffffff;
+  border-color: rgba(255, 200, 87, 0.2);
+  color: #18181b;
+  transform: translateY(-1px);
+  box-shadow: 0 3px 8px rgba(0, 0, 0, 0.1);
+}
+
+.venue-topbar-action-icon-btn.saved {
+  color: #b45309;
+  border-color: rgba(255, 200, 87, 0.4);
+  background: rgba(255, 200, 87, 0.14);
+}
+
+.venue-subnav-book-btn {
+  background: #ffc857;
+  color: #18181b;
+  border: none;
+  border-radius: 20px;
+  padding: 8px 22px;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  box-shadow: 0 4px 12px rgba(255, 200, 87, 0.25);
+}
+
+.venue-subnav-book-btn:hover {
+  background: #ffd479;
+  transform: translateY(-1px);
+  box-shadow: 0 6px 16px rgba(255, 200, 87, 0.35);
+}
+
+.venue-toast-banner {
+  position: fixed;
+  bottom: 28px;
+  right: 28px;
+  background: #78350f;
+  border: 1px solid #ffc857;
+  color: #ffffff;
+  padding: 12px 20px;
+  border-radius: 12px;
+  font-size: 14px;
+  font-weight: 600;
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.3);
+  z-index: 999;
+}
+
+@media (max-width: 768px) {
+  .venue-subnav-links {
+    display: none;
+  }
+}
+
+.sporting-detail-container {
+  max-width: 1400px;
+  margin: 0 auto;
+  padding: 32px 24px 64px;
+  width: 100%;
+  box-sizing: border-box;
+}
+
+/* Header */
+.sporting-hero-header {
+  margin-bottom: 16px;
+}
+
+.sporting-detail-title {
+  font-size: 30px;
+  font-weight: 800;
+  color: #18181b;
+  margin: 0 0 10px 0;
+  letter-spacing: -0.02em;
+}
+
+.sporting-hero-badges-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  margin: 8px 0 10px;
+}
+
+.sporting-rating-badge {
+  display: inline-flex;
+  align-items: center;
+  background: rgba(245, 158, 11, 0.14);
+  color: #b45309;
+  font-weight: 800;
+  font-size: 13px;
+  padding: 4px 10px;
+  border-radius: 8px;
+}
+
+.sporting-tag-chip {
+  display: inline-flex;
+  align-items: center;
+  background: #fff8e6;
+  color: #3f3f46;
+  border: 1px solid rgba(255, 200, 87, 0.12);
+  font-size: 12.5px;
+  font-weight: 600;
+  padding: 4px 10px;
+  border-radius: 8px;
+}
+
+.sporting-detail-date-sub {
+  font-size: 13.5px;
+  font-weight: 600;
+  color: #71717a;
+  margin: 4px 0 0;
+}
+
+.sporting-gallery-label-row {
+  margin: 18px 0 8px;
+}
+
+.sporting-gallery-label {
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 1.2px;
+  color: #71717a;
+  text-transform: uppercase;
+}
+
+/* Photo Banner in Left Column */
+.sporting-banner-wrapper {
+  width: 100%;
+  border-radius: 16px;
+  overflow: hidden;
+  margin-bottom: 28px;
+  box-shadow: 0 12px 36px rgba(24, 24, 27, 0.1);
+  background: #ffffff;
+  border: 1.5px solid rgba(255, 200, 87, 0.12);
+}
+
+.sporting-banner-img {
+  width: 100%;
+  height: 380px;
+  object-fit: cover;
+  display: block;
+}
+
+/* Two Column Layout */
+.sporting-content-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1.35fr) minmax(380px, 480px);
+  gap: 36px;
+  align-items: start;
+}
+
+@media (max-width: 900px) {
+  .sporting-content-layout {
+    grid-template-columns: 1fr;
+    gap: 32px;
+  }
+}
+
+/* Left Column */
+.sporting-left-column {
+  display: flex;
+  flex-direction: column;
+  gap: 32px;
+  animation: csPageFadeIn 0.38s cubic-bezier(0.16, 1, 0.3, 1) both;
+  will-change: transform, opacity;
+}
+
+.sporting-section {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.sporting-section-title {
+  font-size: 20px;
+  font-weight: 700;
+  color: #18181b;
+  margin: 0;
+  letter-spacing: -0.01em;
+}
+
+.sporting-about-desc {
+  font-size: 15px;
+  line-height: 1.7;
+  color: #3f3f46;
+  margin: 0;
+}
+
+.sporting-bullet-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.sporting-bullet-list li {
+  position: relative;
+  padding-left: 20px;
+  font-size: 14.5px;
+  line-height: 1.65;
+  color: #3f3f46;
+}
+
+.sporting-bullet-list li::before {
+  content: "•";
+  position: absolute;
+  left: 0;
+  top: 0;
+  font-size: 20px;
+  line-height: 1.2;
+  color: #b45309;
+}
+
+.sporting-toggle-btn {
+  background: none;
+  border: none;
+  padding: 0;
+  color: #b45309;
+  font-size: 13.5px;
+  font-weight: 700;
+  cursor: pointer;
+  align-self: flex-start;
+  margin-top: 4px;
+  text-decoration: underline;
+  transition: color 0.15s ease;
+}
+
+.sporting-toggle-btn:hover {
+  color: #b45309;
+}
+
+/* Organizer Card */
+.sporting-organizer-card {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 16px 20px;
+  border-radius: 16px;
+  background: #fff8e6;
+  border: 1px solid rgba(255, 200, 87, 0.12);
+  box-shadow: 0 4px 16px rgba(24, 24, 27, 0.09);
+}
+
+.organizer-avatar {
+  width: 56px;
+  height: 56px;
+  border-radius: 50%;
+  background: #ffc857;
+  color: #18181b;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.organizer-info {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.organizer-name {
+  font-size: 15.5px;
+  font-weight: 700;
+  color: #18181b;
+  margin: 0;
+}
+
+.organizer-stats {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 13px;
+  color: #71717a;
+}
+
+.stat-dot {
+  font-size: 10px;
+  color: #71717a;
+}
+
+/* Right Column */
+.sporting-right-column {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  position: sticky;
+  top: 24px;
+  animation: csPageFadeIn 0.38s cubic-bezier(0.16, 1, 0.3, 1) both;
+  will-change: transform, opacity;
+}
+
+/* Interactive Booking Slot Card matching Sports Venue */
+.sporting-booking-slot-card {
+  background: linear-gradient(155deg, #ffffff 0%, #ffffff 52%, #ffffff 100%);
+  border: 1.5px solid rgba(255, 200, 87, 0.12);
+  border-radius: 20px;
+  padding: 22px;
+  box-shadow: 0 12px 36px rgba(24, 24, 27, 0.1);
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  color: #18181b;
+}
+
+.slot-card-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-bottom: 14px;
+  border-bottom: 1px solid rgba(255, 200, 87, 0.12);
+}
+
+.slot-badge {
+  background: rgba(255, 200, 87, 0.12);
+  color: #b45309;
+  border: 1px solid rgba(255, 200, 87, 0.28);
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 0.5px;
+  padding: 4px 10px;
+  border-radius: 20px;
+}
+
+.slot-price-row {
+  display: flex;
+  align-items: baseline;
+  gap: 5px;
+}
+
+.slot-price-label {
+  font-size: 12px;
+  color: #71717a;
+  font-weight: 500;
+}
+
+.slot-price-val {
+  font-size: 20px;
+  font-weight: 800;
+  color: #18181b;
+  letter-spacing: -0.3px;
+}
+
+.slot-price-suffix {
+  font-size: 12px;
+  color: #71717a;
+}
+
+/* Slot picker sections */
+.slot-picker-section {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.slot-picker-title {
+  font-size: 13.5px;
+  font-weight: 700;
+  color: #18181b;
+  margin: 0;
+}
+
+.slot-picker-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.slot-current-selection {
+  font-size: 12px;
+  color: #b45309;
+}
+
+/* Date picker header */
+.slot-date-picker-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 2px;
+  gap: 8px;
+}
+
+.slot-date-title-wrap {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.slot-date-picker-label {
+  font-size: 13.5px;
+  font-weight: 800;
+  color: #18181b;
+}
+
+.slot-date-picker-active-display {
+  font-size: 11.5px;
+  font-weight: 700;
+  color: #b45309;
+  background: rgba(255, 200, 87, 0.12);
+  border: 1px solid rgba(255, 200, 87, 0.28);
+  padding: 3px 8px;
+  border-radius: 10px;
+}
+
+/* Full Month Calendar Card */
+.venue-monthly-calendar-card {
+  width: 100%;
+  background: #ffffff;
+  border: 1.5px solid rgba(255, 200, 87, 0.12);
+  border-radius: 16px;
+  padding: 12px 14px 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  box-shadow: 0 4px 16px rgba(24, 24, 27, 0.1);
+  box-sizing: border-box;
+}
+
+.calendar-month-nav-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 4px 6px;
+  border-bottom: 1px solid rgba(255, 200, 87, 0.12);
+}
+
+.cal-month-nav-title {
+  font-size: 14px;
+  font-weight: 800;
+  color: #18181b;
+  margin: 0;
+  letter-spacing: -0.2px;
+}
+
+.cal-month-nav-arrow {
+  width: 28px;
+  height: 28px;
+  border-radius: 8px;
+  background: #fff8e6;
+  border: 1px solid rgba(255, 200, 87, 0.12);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  color: #3f3f46;
+  transition: all 0.15s ease;
+  padding: 0;
+}
+
+.cal-month-nav-arrow:hover:not(:disabled) {
+  background: #ffc857;
+  color: #18181b;
+  border-color: #ffc857;
+  transform: scale(1.05);
+}
+
+.cal-month-nav-arrow:disabled {
+  opacity: 0.25;
+  cursor: not-allowed;
+}
+
+.calendar-weekdays-grid {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 5px;
+  text-align: center;
+  width: 100%;
+}
+
+.cal-weekday-label {
+  font-size: 11px;
+  font-weight: 700;
+  color: #71717a;
+  text-transform: uppercase;
+  padding: 2px 0;
+}
+
+.calendar-days-matrix {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 5px;
+  width: 100%;
+}
+
+.cal-day-cell {
+  height: 36px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  background: #fff8e6;
+  border: 1px solid rgba(255, 200, 87, 0.12);
+  border-radius: 9px;
+  font-size: 12.5px;
+  font-weight: 700;
+  color: #27272a;
+  cursor: pointer;
+  position: relative;
+  transition: all 0.16s ease;
+  padding: 0;
+  user-select: none;
+}
+
+.cal-day-cell.empty {
+  background: transparent;
+  border-color: transparent;
+  cursor: default;
+}
+
+.cal-day-cell:hover:not(:disabled):not(.empty):not(.selected) {
+  background: #ffffff;
+  border-color: #ffc857;
+  color: #18181b;
+  transform: translateY(-1px);
+}
+
+.cal-day-cell.today:not(.selected) {
+  border-color: #ffc857;
+  color: #b45309;
+  font-weight: 800;
+}
+
+.cal-today-indicator {
+  position: absolute;
+  bottom: 3px;
+  width: 4px;
+  height: 4px;
+  background: #ffc857;
+  border-radius: 50%;
+}
+
+.cal-day-cell.selected {
+  background: #ffc857 !important;
+  color: #18181b !important;
+  border-color: #ffc857 !important;
+  box-shadow: 0 4px 14px rgba(255, 200, 87, 0.35);
+  transform: scale(1.04);
+  font-weight: 800;
+}
+
+.cal-day-cell.selected .cal-today-indicator {
+  background: #18181b;
+}
+
+.cal-day-cell.past {
+  opacity: 0.3;
+  color: #71717a;
+  cursor: not-allowed;
+  background: rgba(255, 200, 87, 0.12);
+  border-color: transparent;
+}
+
+/* Time Slot Chips */
+.slot-category-group {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  margin-top: 4px;
+}
+
+.slot-category-label {
+  font-size: 11px;
+  font-weight: 700;
+  color: #71717a;
+  text-transform: uppercase;
+  letter-spacing: 0.4px;
+}
+
+.slot-chips-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 7px;
+}
+
+.slot-chip-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  padding: 9px 6px;
+  background: #fff8e6;
+  border: 1.5px solid rgba(255, 200, 87, 0.12);
+  border-radius: 10px;
+  font-size: 12px;
+  font-weight: 600;
+  color: #3f3f46;
+  cursor: pointer;
+  transition: all 0.16s ease;
+  user-select: none;
+}
+
+.slot-chip-btn:hover:not(.selected) {
+  background: #ffffff;
+  border-color: #ffc857;
+  color: #18181b;
+}
+
+.slot-chip-btn.selected {
+  background: rgba(255, 200, 87, 0.12);
+  border-color: #ffc857;
+  color: #b45309;
+  font-weight: 800;
+  box-shadow: 0 0 12px rgba(255, 200, 87, 0.25);
+}
+
+.sporting-book-tickets-action-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  background: #ffc857;
+  color: #18181b;
+  border: none;
+  padding: 14px 20px;
+  font-size: 15px;
+  font-weight: 800;
+  border-radius: 12px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  box-shadow: 0 4px 16px rgba(255, 200, 87, 0.35);
+  margin-top: 4px;
+}
+
+.sporting-book-tickets-action-btn:hover {
+  background: #ffd479;
+  transform: translateY(-2px);
+  box-shadow: 0 6px 20px rgba(255, 200, 87, 0.45);
+}
+
+.book-btn-arrow {
+  font-size: 16px;
+  transition: transform 0.18s ease;
+}
+
+.sporting-book-tickets-action-btn:hover .book-btn-arrow {
+  transform: translateX(3px);
+}
+
+/* Location & Timeline cards */
+.sporting-info-card {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 16px 20px;
+  border-radius: 16px;
+  background: #fff8e6;
+  border: 1px solid rgba(255, 200, 87, 0.12);
+  box-shadow: 0 4px 16px rgba(24, 24, 27, 0.09);
+  cursor: pointer;
+  transition: all 0.18s ease;
+}
+
+.sporting-info-card:hover {
+  border-color: #ffc857;
+  background: #fff8e6;
+  transform: translateY(-1px);
+}
+
+.info-card-icon-wrap {
+  width: 40px;
+  height: 40px;
+  border-radius: 10px;
+  background: rgba(255, 200, 87, 0.12);
+  color: #b45309;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.info-card-text {
+  flex: 1;
+}
+
+.info-card-title {
+  font-size: 14px;
+  font-weight: 600;
+  color: #18181b;
+  margin: 0 0 3px 0;
+  line-height: 1.35;
+}
+
+.info-card-subtitle {
+  font-size: 12.5px;
+  color: #71717a;
+  margin: 0;
+}
+
+.info-card-arrow {
+  font-size: 20px;
+  color: #71717a;
+  line-height: 1;
+}
+
+/* --- CitySpace Unified Typography & Motion --- */
+.play-hero-main-title,
+.explore-sports-title,
+.section-main-title,
+.play-steps-heading,
+.venue-hero-title,
+.reviews-page-title,
+.sporting-title,
+.ticket-category-name,
+.invoice-event-title,
+.confirmation-title,
+.cancel-modal-title,
+.filter-modal-title,
+.district-venue-title,
+.sporting-event-title,
+.sport-name {
+  font-family: var(--cs-font-heading, 'Plus Jakarta Sans', sans-serif);
+}
+.sporting-detail-root {
+  animation: csPageFadeIn 0.38s cubic-bezier(0.16, 1, 0.3, 1) both;
+}

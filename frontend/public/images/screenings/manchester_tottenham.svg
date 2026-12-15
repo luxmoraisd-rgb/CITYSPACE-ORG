@@ -1,0 +1,125 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 800" width="100%" height="100%">
+  <defs>
+    <linearGradient id="skyFire" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#ea580c" />
+      <stop offset="25%" stop-color="#f97316" />
+      <stop offset="45%" stop-color="#fde047" />
+      <stop offset="65%" stop-color="#1e293b" />
+      <stop offset="100%" stop-color="#0f172a" />
+    </linearGradient>
+    <radialGradient id="sunBurst" cx="50%" cy="35%" r="50%">
+      <stop offset="0%" stop-color="#ffffff" stop-opacity="0.9" />
+      <stop offset="30%" stop-color="#fed7aa" stop-opacity="0.6" />
+      <stop offset="70%" stop-color="#ea580c" stop-opacity="0" />
+    </radialGradient>
+    <linearGradient id="grassPitch" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#15803d" />
+      <stop offset="40%" stop-color="#166534" />
+      <stop offset="100%" stop-color="#14532d" />
+    </linearGradient>
+  </defs>
+
+  <!-- Sky -->
+  <rect width="600" height="800" fill="url(#skyFire)" />
+  <rect width="600" height="800" fill="url(#sunBurst)" />
+
+  <!-- Stadium Silhouette in Background -->
+  <g fill="#0f172a" opacity="0.85">
+    <!-- Stadium roof curve Left -->
+    <path d="M0 260 Q150 200 300 220 L300 480 L0 480 Z" />
+    <!-- Stadium roof curve Right -->
+    <path d="M600 260 Q450 200 300 220 L300 480 L600 480 Z" />
+    <!-- Stadium floodlights -->
+    <g fill="#fef08a" opacity="0.6">
+      <circle cx="60" cy="230" r="12" /><circle cx="85" cy="230" r="12" /><circle cx="110" cy="230" r="12" />
+      <circle cx="490" cy="230" r="12" /><circle cx="515" cy="230" r="12" /><circle cx="540" cy="230" r="12" />
+    </g>
+  </g>
+
+  <!-- Stadium Crowd Seating Rows -->
+  <g fill="#334155" opacity="0.7">
+    <ellipse cx="300" cy="500" rx="340" ry="120" />
+    <!-- Crowd texture flecks -->
+    <g fill="#f87171" opacity="0.5">
+      <circle cx="120" cy="460" r="3" /><circle cx="180" cy="470" r="3" /><circle cx="240" cy="455" r="3" />
+      <circle cx="360" cy="455" r="3" /><circle cx="420" cy="470" r="3" /><circle cx="480" cy="460" r="3" />
+    </g>
+    <g fill="#38bdf8" opacity="0.5">
+      <circle cx="150" cy="480" r="3" /><circle cx="210" cy="490" r="3" /><circle cx="390" cy="490" r="3" />
+      <circle cx="450" cy="480" r="3" />
+    </g>
+  </g>
+
+  <!-- Green Football Pitch Grass in Foreground -->
+  <polygon points="0,540 600,540 600,800 0,800" fill="url(#grassPitch)" />
+  <!-- Pitch lines -->
+  <path d="M300 540 L300 750" stroke="#ffffff" stroke-width="2.5" opacity="0.6" />
+  <ellipse cx="300" cy="650" rx="90" ry="40" fill="none" stroke="#ffffff" stroke-width="2.5" opacity="0.6" />
+
+  <!-- Top Right Brand: Underdoggs Logo -->
+  <g transform="translate(500, 30)">
+    <circle cx="32" cy="32" r="26" fill="none" stroke="#ffffff" stroke-width="2.5" />
+    <text x="32" y="38" text-anchor="middle" fill="#ffffff" font-family="'Impact', Arial Black, sans-serif" font-size="20" font-weight="900">UD</text>
+    <text x="32" y="66" text-anchor="middle" fill="#ffffff" font-family="sans-serif" font-size="7" font-weight="800" letter-spacing="1">UNDERDOGGS</text>
+  </g>
+
+  <!-- Live Screening Subhead -->
+  <text x="300" y="145" text-anchor="middle" fill="#0f172a" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="14" font-weight="900" letter-spacing="2">
+    LIVE SCREENING AT UNDERDOGGS
+  </text>
+
+  <!-- Big Match Titles in Center -->
+  <!-- MANCHESTER UNITED -->
+  <g transform="translate(300, 210)">
+    <!-- 3D Shadow -->
+    <text x="3" y="3" text-anchor="middle" fill="#7f1d1d" font-family="'Impact', Arial Black, sans-serif" font-size="62" letter-spacing="2">
+      MANCHESTER
+    </text>
+    <text x="0" y="0" text-anchor="middle" fill="#dc2626" font-family="'Impact', Arial Black, sans-serif" font-size="62" letter-spacing="2">
+      MANCHESTER
+    </text>
+
+    <!-- UNITED -->
+    <text x="3" y="65" text-anchor="middle" fill="#7f1d1d" font-family="'Impact', Arial Black, sans-serif" font-size="70" letter-spacing="4">
+      UNITED
+    </text>
+    <text x="0" y="62" text-anchor="middle" fill="#dc2626" font-family="'Impact', Arial Black, sans-serif" font-size="70" letter-spacing="4">
+      UNITED
+    </text>
+  </g>
+
+  <!-- VS -->
+  <text x="300" y="340" text-anchor="middle" fill="#ffffff" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="24" font-weight="900" letter-spacing="3">
+    VS
+  </text>
+
+  <!-- TOTTENHAM HOTSPUR -->
+  <g transform="translate(300, 395)">
+    <!-- TOTTENHAM -->
+    <text x="3" y="3" text-anchor="middle" fill="#0c1938" font-family="'Impact', Arial Black, sans-serif" font-size="44" letter-spacing="2">
+      TOTTENHAM
+    </text>
+    <text x="0" y="0" text-anchor="middle" fill="#1e3a8a" font-family="'Impact', Arial Black, sans-serif" font-size="44" letter-spacing="2">
+      TOTTENHAM
+    </text>
+
+    <!-- HOTSPUR -->
+    <text x="3" y="65" text-anchor="middle" fill="#0c1938" font-family="'Impact', Arial Black, sans-serif" font-size="64" letter-spacing="3">
+      HOTSPUR
+    </text>
+    <text x="0" y="62" text-anchor="middle" fill="#1e3a8a" font-family="'Impact', Arial Black, sans-serif" font-size="64" letter-spacing="3">
+      HOTSPUR
+    </text>
+  </g>
+
+  <!-- Bottom Strip Banner: NO ROOM FOR ERROR. ALL EYES ON THE CLASH -->
+  <g transform="translate(40, 715)">
+    <rect x="0" y="0" width="520" height="48" rx="8" fill="#000000" fill-opacity="0.88" />
+    <text x="260" y="30" text-anchor="middle" font-family="'Impact', Arial Black, sans-serif" font-size="16" letter-spacing="1.5">
+      <tspan fill="#ffffff">NO ROOM FOR </tspan>
+      <tspan fill="#ef4444">ERROR</tspan>
+      <tspan fill="#ffffff">. ALL EYES ON THE </tspan>
+      <tspan fill="#38bdf8">CLASH</tspan>
+    </text>
+  </g>
+</svg>

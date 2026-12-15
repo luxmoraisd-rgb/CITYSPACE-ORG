@@ -1,0 +1,116 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 800" width="100%" height="100%">
+  <defs>
+    <linearGradient id="openAirBg" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#142820" />
+      <stop offset="40%" stop-color="#1c3b2f" />
+      <stop offset="70%" stop-color="#152b22" />
+      <stop offset="100%" stop-color="#0b1712" />
+    </linearGradient>
+  </defs>
+
+  <rect width="600" height="800" fill="url(#openAirBg)" />
+
+  <!-- Starry Sky -->
+  <g fill="#ffffff" opacity="0.4">
+    <circle cx="80" cy="50" r="1.5" /><circle cx="150" cy="90" r="2" /><circle cx="230" cy="40" r="1.5" />
+    <circle cx="390" cy="60" r="2" /><circle cx="480" cy="80" r="1.5" /><circle cx="530" cy="40" r="2" />
+    <circle cx="90" cy="180" r="1.5" /><circle cx="510" cy="170" r="1.5" />
+  </g>
+
+  <!-- Top Brand: SCC OPEN AIR CINEMA -->
+  <g transform="translate(0, 45)">
+    <!-- Camera icon -->
+    <g transform="translate(285, 0)" fill="#f97316">
+      <circle cx="15" cy="15" r="8" />
+      <rect x="25" y="10" width="8" height="10" />
+    </g>
+    <text x="300" y="55" text-anchor="middle" fill="#f8fafc" font-family="'Times New Roman', Georgia, serif" font-size="28" font-weight="900" letter-spacing="4">
+      SCC
+    </text>
+    <text x="300" y="90" text-anchor="middle" fill="#f8fafc" font-family="'Times New Roman', Georgia, serif" font-size="26" font-weight="700" letter-spacing="4">
+      OPEN AIR CINEMA
+    </text>
+    <text x="300" y="125" text-anchor="middle" fill="#94a3b8" font-family="'Times New Roman', Georgia, serif" font-size="13" font-weight="600" letter-spacing="3">
+      • REHNAA HAI TERRE DIL MEIN •
+    </text>
+  </g>
+
+  <!-- Giant Outdoor Screen in background Left/Center -->
+  <g transform="translate(60, 240)">
+    <rect x="0" y="0" width="280" height="180" rx="8" fill="#ffffff" stroke="#334155" stroke-width="3" />
+    <!-- Screen Image: romantic silhouette in sunset -->
+    <defs>
+      <linearGradient id="movieSunset" x1="0%" y1="0%" x2="0%" y2="100%">
+        <stop offset="0%" stop-color="#38bdf8" />
+        <stop offset="60%" stop-color="#fb923c" />
+        <stop offset="100%" stop-color="#ea580c" />
+      </linearGradient>
+    </defs>
+    <rect x="8" y="8" width="264" height="164" rx="4" fill="url(#movieSunset)" />
+    <!-- Couple silhouette on screen -->
+    <circle cx="120" cy="85" r="14" fill="#0f172a" />
+    <path d="M105 105 Q120 95 135 105 L135 145 L105 145 Z" fill="#0f172a" />
+    <circle cx="150" cy="88" r="12" fill="#0f172a" />
+    <path d="M138 105 Q150 97 162 105 L162 145 L138 145 Z" fill="#0f172a" />
+  </g>
+
+  <!-- Projection Light Cone from Projector to Screen -->
+  <polygon points="520,380 340,240 340,420" fill="#ffffff" fill-opacity="0.12" />
+
+  <!-- People watching on Beanbags in Foreground -->
+  <!-- Beanbags & Viewers -->
+  <g transform="translate(40, 460)">
+    <!-- Beanbag 1 Left -->
+    <ellipse cx="60" cy="110" rx="45" ry="32" fill="#ea580c" />
+    <!-- Person on beanbag -->
+    <circle cx="60" cy="65" r="18" fill="#1e293b" />
+    <path d="M42 85 C42 75 78 75 78 85 L85 130 L35 130 Z" fill="#047857" />
+
+    <!-- Beanbag 2 Center-Left -->
+    <ellipse cx="170" cy="100" rx="48" ry="34" fill="#ea580c" />
+    <!-- Woman sitting back view -->
+    <circle cx="170" cy="50" r="19" fill="#1e293b" />
+    <!-- Hair ponytail -->
+    <path d="M165 40 Q150 60 152 75" stroke="#0f172a" stroke-width="12" stroke-linecap="round" fill="none" />
+    <path d="M150 70 C150 60 190 60 190 70 L198 125 L142 125 Z" fill="#e11d48" />
+
+    <!-- Beanbag 3 Center-Right -->
+    <ellipse cx="280" cy="115" rx="46" ry="32" fill="#c2410c" />
+    <circle cx="280" cy="70" r="18" fill="#1e293b" />
+    <path d="M262 90 C262 80 298 80 298 90 L305 135 L255 135 Z" fill="#0284c7" />
+  </g>
+
+  <!-- Classic Film Projector on Tripod Right Foreground -->
+  <g transform="translate(450, 320)">
+    <!-- Projector Body -->
+    <rect x="25" y="45" width="60" height="40" rx="6" fill="#1e293b" stroke="#cbd5e1" stroke-width="1.5" />
+    
+    <!-- Twin Film Reels on Top -->
+    <g fill="#0f172a" stroke="#cbd5e1" stroke-width="2">
+      <!-- Left Reel -->
+      <circle cx="35" cy="25" r="18" />
+      <circle cx="35" cy="25" r="5" fill="#cbd5e1" />
+      <line x1="25" y1="25" x2="45" y2="25" stroke="#cbd5e1" />
+      <line x1="35" y1="15" x2="35" y2="35" stroke="#cbd5e1" />
+      
+      <!-- Right Reel -->
+      <circle cx="70" cy="20" r="22" />
+      <circle cx="70" cy="20" r="6" fill="#cbd5e1" />
+      <line x1="58" y1="20" x2="82" y2="20" stroke="#cbd5e1" />
+      <line x1="70" y1="8" x2="70" y2="32" stroke="#cbd5e1" />
+    </g>
+
+    <!-- Projector Lens pointing Left -->
+    <polygon points="25,55 5,50 5,75 25,70" fill="#38bdf8" stroke="#cbd5e1" stroke-width="1.5" />
+    <ellipse cx="5" cy="62" rx="4" ry="12" fill="#f8fafc" />
+
+    <!-- Tripod Stand -->
+    <g stroke="#0f172a" stroke-width="5" stroke-linecap="round">
+      <line x1="55" y1="85" x2="55" y2="340" />
+      <line x1="55" y1="85" x2="0" y2="340" />
+      <line x1="55" y1="85" x2="110" y2="340" />
+      <!-- Bracing struts -->
+      <line x1="25" y1="210" x2="85" y2="210" stroke-width="3" />
+    </g>
+  </g>
+</svg>

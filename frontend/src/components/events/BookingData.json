@@ -1,0 +1,47 @@
+{
+  "bookingSummary": {
+    "stepNumber": "04",
+    "stepTitle": "Booking Summary",
+    "title": "Review your booking",
+    "subtitle": "Check every detail before continuing."
+  },
+
+  "bookingSteps": [
+    {
+      "id": 1,
+      "title": "Details",
+      "description": "Add your main booking details and confirm the experience you want to reserve."
+    },
+    {
+      "id": 2,
+      "title": "Date & time",
+      "description": "Choose the date and time that suits your visit and availability."
+    },
+    {
+      "id": 3,
+      "title": "Tickets / guests",
+      "description": "Select the number of guests and the ticket type for the booking."
+    },
+    {
+      "id": 4,
+      "title": "Summary",
+      "description": "Review the experience, pricing, and booking details before proceeding to payment."
+    },
+    {
+      "id": 5,
+      "title": "Payment",
+      "description": "Complete the payment details and confirm the reservation securely."
+    },
+    {
+      "id": 6,
+      "title": "Confirmation",
+      "description": "Receive confirmation of your successful booking and next steps."
+    }
+  ],
+
+  "actions": {
+    "continueButton": {
+      "label": "Continue to payment"
+    }
+  }
+}

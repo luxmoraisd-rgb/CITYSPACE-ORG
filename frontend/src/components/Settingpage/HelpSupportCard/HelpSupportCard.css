@@ -1,0 +1,13 @@
+/* ============================================================
+   HelpSupportCard.css  –  Help & Support section styles
+   ============================================================ */
+
+/* Contact row – emerald accent */
+.sp-help-contact-icon {
+  color: var(--cs-accent-bright, #b45309) !important;
+}
+
+/* Report row – amber accent */
+.sp-help-report-icon {
+  color: #d97706 !important;
+}

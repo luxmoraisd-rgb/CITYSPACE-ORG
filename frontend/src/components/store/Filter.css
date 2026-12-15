@@ -1,0 +1,344 @@
+/* ==========================================================================
+   Store Filters & Modal Styling - CitySpace Luxury Theme
+   ========================================================================== */
+
+/* Outer Filter Buttons Bar */
+.store-filters {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 28px;
+}
+
+.filter-btn {
+  padding: 8px 18px;
+  background: #ffffff;
+  border: 1px solid rgba(255, 200, 87, 0.2);
+  border-radius: 0;
+  cursor: pointer;
+  font-size: 0.875rem;
+  font-weight: 500;
+  color: #27272a;
+  font-family: var(--cs-font-heading, 'Plus Jakarta Sans', sans-serif);
+  transition: all 0.2s ease-in-out;
+  display: inline-flex;
+  align-items: center;
+  user-select: none;
+  box-shadow: 0 2px 8px rgba(24, 24, 27, 0.09);
+}
+
+.filter-btn:hover {
+  border-color: rgba(255, 200, 87, 0.45);
+  background: #fff8e6;
+  color: #18181b;
+}
+
+.filter-btn.active {
+  background: #ffc857;
+  color: #18181b;
+  border-color: #ffc857;
+  font-weight: 600;
+  box-shadow: 0 4px 12px rgba(255, 200, 87, 0.28);
+}
+
+/* ==========================================================================
+   Filter Modal Overlay & Content
+   ========================================================================== */
+
+.filter-modal-overlay {
+  position: fixed;
+  inset: 0;
+  width: 100vw;
+  height: 100vh;
+  z-index: 99999;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(24, 24, 27, 0.6);
+  backdrop-filter: blur(4px);
+  -webkit-backdrop-filter: blur(4px);
+  padding: 16px;
+  box-sizing: border-box;
+  animation: csFadeIn 0.2s ease-out;
+}
+
+.filter-modal-content {
+  display: flex;
+  width: min(640px, 94vw);
+  max-height: min(600px, 90vh);
+  flex-direction: column;
+  overflow: hidden;
+  background: linear-gradient(155deg, #ffffff 0%, #ffffff 52%, #ffffff 100%);
+  border: 1px solid rgba(255, 200, 87, 0.24);
+  border-radius: 20px;
+  box-shadow: 0 24px 60px rgba(24, 24, 27, 0.2);
+  animation: csModalScaleIn 0.24s cubic-bezier(0.16, 1, 0.3, 1);
+  box-sizing: border-box;
+  margin: auto;
+}
+
+/* Modal Header */
+.filter-modal-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 18px 24px;
+  border-bottom: 1px solid rgba(255, 200, 87, 0.12);
+  flex-shrink: 0;
+}
+
+.filter-modal-header h3 {
+  margin: 0;
+  font-size: 1.15rem;
+  font-weight: 700;
+  color: #18181b;
+  font-family: var(--cs-font-heading, 'Plus Jakarta Sans', sans-serif);
+  letter-spacing: -0.01em;
+}
+
+.close-modal-btn {
+  width: 32px;
+  height: 32px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  color: #71717a;
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  font-size: 1rem;
+  transition: all 0.15s ease;
+}
+
+.close-modal-btn:hover {
+  background: #ffffff;
+  color: #18181b;
+}
+
+/* Modal Body Layout */
+.filter-modal-body {
+  display: flex;
+  flex: 1;
+  min-height: 0;
+  height: 360px;
+  overflow: hidden;
+}
+
+/* Sidebar Tabs */
+.filter-modal-sidebar {
+  width: 36%;
+  min-width: 160px;
+  background: #ffffff;
+  border-right: 1px solid rgba(255, 200, 87, 0.12);
+  padding: 16px 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  box-sizing: border-box;
+  overflow-y: auto;
+}
+
+.sidebar-tab {
+  width: 100%;
+  box-sizing: border-box;
+  padding: 12px 16px;
+  color: #3f3f46;
+  font-family: var(--cs-font-heading, 'Plus Jakarta Sans', sans-serif);
+  border-radius: 12px;
+  cursor: pointer;
+  font-size: 0.92rem;
+  font-weight: 500;
+  transition: all 0.2s ease;
+  border: none;
+  background: transparent;
+  text-align: left;
+  display: block;
+  user-select: none;
+}
+
+.sidebar-tab:hover {
+  color: #b45309;
+  background: #fff8e6;
+}
+
+.sidebar-tab.active {
+  color: #18181b;
+  background: #ffc857;
+  font-weight: 600;
+  box-shadow: 0 4px 12px rgba(255, 200, 87, 0.28);
+}
+
+/* Options List (Checkboxes) */
+.filter-modal-options {
+  display: flex;
+  width: 64%;
+  flex: 1;
+  flex-direction: column;
+  gap: 6px;
+  padding: 20px 24px;
+  overflow-y: auto;
+  -webkit-overflow-scrolling: touch;
+  box-sizing: border-box;
+  scrollbar-width: none !important;
+  -ms-overflow-style: none !important;
+}
+
+.filter-modal-options::-webkit-scrollbar {
+  display: none !important;
+  width: 0 !important;
+  height: 0 !important;
+}
+
+/* Checkbox Row Item */
+.filter-checkbox-label {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 8px 12px;
+  border-radius: 10px;
+  color: #27272a;
+  cursor: pointer;
+  font-size: 0.925rem;
+  font-weight: 500;
+  transition: background 0.15s ease;
+  user-select: none;
+}
+
+.filter-checkbox-label:hover {
+  background: #fff8e6;
+}
+
+.filter-checkbox-label input[type="checkbox"] {
+  width: 17px;
+  height: 17px;
+  accent-color: #ffc857;
+  border-radius: 4px;
+  cursor: pointer;
+  flex-shrink: 0;
+}
+
+/* Modal Footer */
+.filter-modal-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 16px 24px;
+  border-top: 1px solid rgba(255, 200, 87, 0.12);
+  background: #ffffff;
+  flex-shrink: 0;
+}
+
+.clear-filters-btn {
+  color: #71717a;
+  font-family: var(--cs-font-heading, 'Plus Jakarta Sans', sans-serif);
+  background: none;
+  border: none;
+  cursor: pointer;
+  font-size: 0.875rem;
+  font-weight: 600;
+  padding: 8px 14px;
+  border-radius: 8px;
+  transition: all 0.15s ease;
+}
+
+.clear-filters-btn:hover {
+  color: #18181b;
+  background: #ffffff;
+}
+
+.apply-filters-btn {
+  padding: 10px 28px;
+  color: #18181b;
+  background: #ffc857;
+  font-family: var(--cs-font-heading, 'Plus Jakarta Sans', sans-serif);
+  border: none;
+  border-radius: 10px;
+  cursor: pointer;
+  font-size: 0.875rem;
+  font-weight: 600;
+  box-shadow: 0 4px 12px rgba(255, 200, 87, 0.28);
+  transition: all 0.2s ease;
+}
+
+.apply-filters-btn:hover {
+  background: #ffd479;
+  box-shadow: 0 6px 16px rgba(255, 200, 87, 0.38);
+}
+
+/* ── Mobile Responsiveness ────────────────────────────────── */
+@media (max-width: 640px) {
+  .store-filters {
+    gap: 8px;
+    margin-bottom: 20px;
+  }
+
+  .filter-btn {
+    padding: 7px 13px;
+    font-size: 0.82rem;
+  }
+
+  .filter-modal-overlay {
+    padding: 12px;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .filter-modal-content {
+    width: 100%;
+    max-height: 86vh;
+    border-radius: 18px;
+  }
+
+  .filter-modal-header {
+    padding: 14px 18px;
+  }
+
+  .filter-modal-body {
+    flex-direction: column;
+    height: auto;
+    max-height: calc(86vh - 120px);
+  }
+
+  .filter-modal-sidebar {
+    width: 100%;
+    min-width: 0;
+    flex-direction: row;
+    border-right: none;
+    border-bottom: 1px solid rgba(255, 200, 87, 0.15);
+    padding: 8px 12px;
+    gap: 8px;
+    overflow-x: auto;
+    white-space: nowrap;
+    flex-shrink: 0;
+  }
+
+  .sidebar-tab {
+    width: auto;
+    padding: 7px 14px;
+    font-size: 0.84rem;
+    border-radius: 999px;
+    display: inline-block;
+  }
+
+  .filter-modal-options {
+    width: 100%;
+    padding: 14px 16px;
+    max-height: 280px;
+    overflow-y: auto;
+  }
+
+  .filter-checkbox-label {
+    padding: 8px 10px;
+    font-size: 0.88rem;
+  }
+
+  .filter-modal-footer {
+    padding: 12px 18px;
+  }
+
+  .apply-filters-btn {
+    padding: 9px 22px;
+  }
+}

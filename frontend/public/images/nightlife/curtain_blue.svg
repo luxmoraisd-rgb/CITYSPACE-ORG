@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 800" width="100%" height="100%">
+  <defs>
+    <linearGradient id="curtainWarm" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#3d2b1f" />
+      <stop offset="35%" stop-color="#241a14" />
+      <stop offset="70%" stop-color="#140f0c" />
+      <stop offset="100%" stop-color="#0a0705" />
+    </linearGradient>
+    <radialGradient id="faceGlow" cx="50%" cy="40%" r="50%">
+      <stop offset="0%" stop-color="#fed7aa" stop-opacity="0.8" />
+      <stop offset="50%" stop-color="#ea580c" stop-opacity="0.3" />
+      <stop offset="100%" stop-color="#000000" stop-opacity="0" />
+    </radialGradient>
+  </defs>
+
+  <rect width="600" height="800" fill="url(#curtainWarm)" />
+
+  <!-- Dramatic close-up portrait looking up -->
+  <g transform="translate(300, 380)">
+    <!-- Head tilted up -->
+    <ellipse cx="0" cy="-60" rx="220" ry="240" fill="#fed7aa" />
+    <ellipse cx="0" cy="-60" rx="220" ry="240" fill="url(#faceGlow)" />
+
+    <!-- Dark Sunglasses -->
+    <g fill="#0f172a" stroke="#020617" stroke-width="6">
+      <path d="M-190 -160 C-170 -190 -40 -190 -20 -150 C-20 -100 -170 -100 -190 -160 Z" />
+      <path d="M20 -150 C40 -190 170 -190 190 -160 C170 -100 20 -100 20 -150 Z" />
+      <line x1="-20" y1="-150" x2="20" y2="-150" stroke="#334155" stroke-width="8" />
+      <!-- Sunglasses Lens Reflections -->
+      <path d="M-160 -170 L-70 -115" stroke="#f8fafc" stroke-width="8" stroke-linecap="round" opacity="0.35" />
+      <path d="M50 -170 L140 -115" stroke="#f8fafc" stroke-width="8" stroke-linecap="round" opacity="0.35" />
+    </g>
+
+    <!-- Open singing/expressive mouth and beard -->
+    <!-- Nose silhouette from bottom -->
+    <path d="M-40 -80 Q0 -65 40 -80" stroke="#9a3412" stroke-width="4" fill="none" opacity="0.4" />
+    <!-- Open Mouth -->
+    <path d="M-65 -40 Q0 30 65 -40 Q0 -10 -65 -40 Z" fill="#7f1d1d" />
+    <!-- White teeth highlight -->
+    <path d="M-45 -35 Q0 -20 45 -35" fill="#f8fafc" />
+
+    <!-- Thick Trimmed Beard & Mustache -->
+    <!-- Mustache -->
+    <path d="M-80 -55 Q0 -30 80 -55 Q0 -65 -80 -55 Z" fill="#1c1917" />
+    <!-- Full Jawline Beard and Neck -->
+    <path d="M-180 -30 C-160 120 -80 200 0 200 C80 200 160 120 180 -30 C150 40 100 120 0 130 C-100 120 -150 40 -180 -30 Z" fill="#1c1917" />
+    <path d="M-110 130 L-100 280 L100 280 L110 130 Z" fill="#292524" />
+  </g>
+</svg>

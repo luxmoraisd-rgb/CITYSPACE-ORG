@@ -1,0 +1,54 @@
+/* ====================================================
+   PaymentPage.css – CitySpace Dark Luxury & Executive Motion
+   ==================================================== */
+
+.payment-page {
+  overflow-x: hidden;
+  font-family: var(--cs-font-body, 'Inter', sans-serif);
+  animation: csPageFadeIn 0.38s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.payment-left-column {
+  animation: csPageFadeIn 0.42s cubic-bezier(0.16, 1, 0.3, 1) both;
+  will-change: transform, opacity;
+}
+
+.payment-right-column {
+  animation: csPageFadeIn 0.48s cubic-bezier(0.16, 1, 0.3, 1) both;
+  will-change: transform, opacity;
+}
+
+/* ── Interactive Transitions & Focus States ── */
+.payment-input:focus {
+  border-color: #ffc857 !important;
+  box-shadow: 0 0 0 2px rgba(255, 200, 87, 0.25) !important;
+}
+
+.payment-method-pill:hover {
+  transform: translateY(-2px);
+  border-color: rgba(255, 200, 87, 0.5) !important;
+}
+
+.payment-back-btn:hover {
+  background: #ffffff !important;
+  color: #18181b !important;
+  border-color: rgba(255, 200, 87, 0.4) !important;
+}
+
+.payment-submit-btn:hover:not(:disabled) {
+  transform: translateY(-2px);
+  filter: brightness(1.06);
+  box-shadow: 0 8px 24px rgba(255, 200, 87, 0.38) !important;
+}
+
+/* Custom placeholder color */
+.payment-input::placeholder {
+  color: #71717a;
+  opacity: 0.85;
+}
+
+/* Select element dark options */
+.payment-select option {
+  background: #ffffff;
+  color: #18181b;
+}
