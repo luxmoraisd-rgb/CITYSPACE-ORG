@@ -1,7 +1,6 @@
 import { useState } from "react";
-import { Link, useLocation, useNavigate } from "react-router-dom";
+import { useLocation, useNavigate } from "react-router-dom";
 import {
-  FiArrowLeft,
   FiArrowRight,
   FiCalendar,
   FiCheck,
@@ -71,25 +70,9 @@ export default function PlayBookingPage() {
 
   return (
     <main className="pbp-page">
-      <header className="pbp-header">
-        <button type="button" className="pbp-back-btn" onClick={() => navigate(-1)}>
-          <FiArrowLeft />
-          <span>Back</span>
-        </button>
-        <nav className="pbp-breadcrumb" aria-label="Breadcrumb">
-          <Link to="/home">Home</Link>
-          <span>/</span>
-          <Link to="/play/venues">Play</Link>
-          <span>/</span>
-          <span aria-current="page">Booking details</span>
-        </nav>
-        <Link to="/play/my-bookings" className="pbp-bookings-link">My Play Bookings</Link>
-      </header>
-
       <section className="pbp-intro">
         <div className="pbp-step-label"><FiCheck /> Booking details</div>
         <h1>Review your Play booking</h1>
-        <p>Check your venue, selected slot and total before continuing to payment.</p>
       </section>
 
       <div className="pbp-layout">

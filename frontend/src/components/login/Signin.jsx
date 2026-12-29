@@ -18,6 +18,7 @@ import {
   clearAllAuthDrafts,
   isSigninReloaded,
 } from '../../utils/authDraft';
+import { createOtpInputHandlers, sanitizeOtp } from './otpInput';
 import './Signin.css';
 
 const SIGNIN_API_URL = '/api/auth/login';
@@ -149,7 +150,7 @@ const Signin = ({ onSuccess, initialShowForgotPassword = false }) => {
   const [loginOtp, setLoginOtp] = useState(() => {
     if (isReload) return '';
     const draft = getSigninDraft();
-    return draft?.loginOtp || '';
+    return sanitizeOtp(draft?.loginOtp);
   });
   const [loginOtpResendCountdown, setLoginOtpResendCountdown] = useState(0);
   const [showPassword, setShowPassword] = useState(false);
@@ -169,6 +170,7 @@ const Signin = ({ onSuccess, initialShowForgotPassword = false }) => {
   const googleButtonRef = useRef(null);
 
   const navigate = useNavigate();
+  const loginOtpInputHandlers = createOtpInputHandlers(loginOtp, setLoginOtp);
 
   // Persist form inputs across tab switches, page changes, and reloads
   useEffect(() => {
@@ -196,7 +198,7 @@ const Signin = ({ onSuccess, initialShowForgotPassword = false }) => {
             return prev;
           });
           if (latest.awaitingLoginOtp !== undefined) setAwaitingLoginOtp(latest.awaitingLoginOtp);
-          if (latest.loginOtp !== undefined) setLoginOtp(latest.loginOtp);
+          if (latest.loginOtp !== undefined) setLoginOtp(sanitizeOtp(latest.loginOtp));
         }
       }
     };
@@ -746,8 +748,9 @@ const Signin = ({ onSuccess, initialShowForgotPassword = false }) => {
                         type="text"
                         inputMode="numeric"
                         autoComplete="one-time-code"
+                        maxLength={6}
                         value={loginOtp}
-                        onChange={(event) => setLoginOtp(event.target.value)}
+                        {...loginOtpInputHandlers}
                         className="form-input"
                         placeholder="Enter the verification code"
                       />

@@ -1,6 +1,7 @@
 import { useState, useEffect, useRef } from 'react';
 import { toast } from 'react-toastify';
-import './ForgotPasswordModal.css';
+import { createOtpInputHandlers } from './otpInput';
+import './ForgotPasswordContent.css';
 
 const SEND_OTP_URL = '/api/auth/send-reset-otp';
 const VERIFY_OTP_URL = '/api/auth/verify-reset-otp';
@@ -25,6 +26,7 @@ const ForgotPasswordModal = ({
   const [loading, setLoading] = useState(false);
 
   const otpInputRef = useRef(null);
+  const otpInputHandlers = createOtpInputHandlers(otp, setOtp);
 
   // Sync initial identifier when modal opens
   useEffect(() => {
@@ -390,14 +392,13 @@ const ForgotPasswordModal = ({
               <input
                 ref={otpInputRef}
                 type="text"
+                inputMode="numeric"
+                autoComplete="one-time-code"
                 className="fp-otp-input"
                 placeholder="••••••"
                 maxLength={6}
                 value={otp}
-                onChange={(e) => {
-                  const val = e.target.value.replace(/\D/g, '');
-                  if (val.length <= 6) setOtp(val);
-                }}
+                {...otpInputHandlers}
               />
             </div>
 

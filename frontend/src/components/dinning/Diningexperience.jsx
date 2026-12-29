@@ -105,6 +105,12 @@ const Diningexperience = () => {
             apiCategories.find((category) => categoryNames.includes(category.name.trim().toLowerCase()))?.location || "";
           const itemLocation = categoryLocation || item.eventLocation || item.location;
           const priceValue = item.eventPrice != null ? item.eventPrice : (item.price || "");
+          const shortDescription =
+            item.shortDescription ||
+            item.short_description ||
+            item.eventDescription ||
+            item.description ||
+            "";
           return {
             ...item,
             id: item.eventId || item.id,
@@ -121,6 +127,7 @@ const Diningexperience = () => {
             eventDate: item.eventDate || item.date || "",
             time: item.eventTime || item.time || "11:00 AM - 11:30 PM",
             timings: item.eventTime || item.time || "11:00 AM - 11:30 PM",
+            shortDescription,
             description: item.eventDescription || item.description || "",
             rating: item.rating != null ? item.rating : 0.0,
             offer: item.offer || item.offerText || "",

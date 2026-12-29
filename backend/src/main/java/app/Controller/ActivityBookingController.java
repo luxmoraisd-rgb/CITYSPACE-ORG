@@ -51,6 +51,15 @@ public class ActivityBookingController {
                 bookingService.getBookingsByUserId(userId));
     }
 
+    // Get Bookings By Vendor ID
+    @GetMapping("/vendor/{vendorId}")
+    public ResponseEntity<List<Map<String, Object>>> getBookingsByVendorId(
+            @PathVariable String vendorId) {
+
+        return ResponseEntity.ok(
+                bookingService.getBookingsByVendorId(vendorId));
+    }
+
     // Cancel Activity Booking
     @PatchMapping("/{bookingId}/cancel")
     public ResponseEntity<Map<String, String>> cancelBooking(

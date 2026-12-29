@@ -7,12 +7,10 @@ import java.util.List;
 import java.util.Locale;
 
 import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.beans.factory.annotation.Value;
-import org.springframework.jdbc.core.JdbcTemplate;
 import org.springframework.stereotype.Component;
 
+import app.dao.EventDao;
 import app.entity.Event;
-import app.mapper.EventRowMapper;
 
 @Component
 public class CommonEventUtil {
@@ -25,19 +23,7 @@ public class CommonEventUtil {
     };
 
     @Autowired
-    private JdbcTemplate jdbcTemplate;
-
-    @Autowired
-    private EventRowMapper eventRowMapper;
-
-    @Value("${event.getActiveEvents}")
-    private String getActiveEventsQuery;
-
-    @Value("${event.getRatings}")
-    private String getRatingsQuery;
-
-    @Value("${event.incrementClickCount}")
-    private String incrementClickCountQuery;
+    private EventDao eventDao;
 
     public static boolean isPresentOrFutureDate(String rawDate) {
         if (rawDate == null || rawDate.trim().isEmpty()) {
@@ -74,10 +60,7 @@ public class CommonEventUtil {
 
     public List<Event> getActiveEvents() {
 
-        List<Event> activeEvents = jdbcTemplate.query(
-                getActiveEventsQuery,
-                eventRowMapper
-        );
+        List<Event> activeEvents = eventDao.getActiveEvents();
         return activeEvents.stream()
                 .filter(CommonEventUtil::isPermanentOrFuture)
                 .toList();
@@ -85,19 +68,11 @@ public class CommonEventUtil {
 
     public void incrementClickCount(String eventId) {
 
-        jdbcTemplate.update(
-                incrementClickCountQuery,
-                eventId
-        );
+        eventDao.incrementClickCount(eventId);
     }
 
     public List<Double> getRatingsByEventId(String eventId) {
 
-        return jdbcTemplate.query(
-                getRatingsQuery,
-                (rs, rowNum) ->
-                        rs.getObject("rating", Double.class),
-                eventId
-        );
+        return eventDao.getRatingsByEventId(eventId);
     }
 }

@@ -1,4 +1,4 @@
-package app.Service.impl;
+package app.service.impl;
 
 import java.util.LinkedHashMap;
 import java.util.Map;
@@ -7,7 +7,7 @@ import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
 import app.dao.BookingConfirmationDao;
-import app.Service.BookingConfirmationService;
+import app.service.BookingConfirmationService;
 
 @Service
 public class BookingConfirmationServiceImpl

@@ -1,4 +1,4 @@
-package app.Controller;
+package app.controller;
 
 import java.util.List;
 import java.util.Map;
@@ -7,8 +7,8 @@ import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
-import app.Service.EventBookingService;
 import app.entity.EventBooking;
+import app.service.EventBookingService;
 
 @RestController
 @RequestMapping("/api/events/booking")

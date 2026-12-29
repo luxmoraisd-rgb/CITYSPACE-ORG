@@ -1,13 +1,12 @@
 
 package app.service.impl;
 
-import java.sql.Timestamp;
 import java.util.Arrays;
 import java.util.List;
 
-import org.springframework.jdbc.core.JdbcTemplate;
 import org.springframework.stereotype.Service;
 
+import app.dao.UserDao;
 import app.dto.HelpCenterResponse;
 import app.dto.ContactSupportRequest;
 import app.dto.SupportRequestResponse;
@@ -16,10 +15,10 @@ import app.service.HelpCenterService;
 @Service
 public class HelpCenterServiceImpl implements HelpCenterService {
 
-    private final JdbcTemplate jdbcTemplate;
+    private final UserDao userDao;
 
-    public HelpCenterServiceImpl(JdbcTemplate jdbcTemplate) {
-        this.jdbcTemplate = jdbcTemplate;
+    public HelpCenterServiceImpl(UserDao userDao) {
+        this.userDao = userDao;
     }
 
     // GET FAQs
@@ -59,20 +58,7 @@ public class HelpCenterServiceImpl implements HelpCenterService {
     @Override
     public String submitSupportRequest(ContactSupportRequest request) {
 
-        String sql = """
-            INSERT INTO support_requests
-            (user_id, name, email, subject, message, status, created_at)
-            VALUES (?, ?, ?, ?, ?, 'OPEN', CURRENT_TIMESTAMP)
-            """;
-
-        int rows = jdbcTemplate.update(
-            sql,
-            request.getUserId(),
-            request.getName(),
-            request.getEmail(),
-            request.getSubject(),
-            request.getMessage()
-        );
+        int rows = userDao.submitSupportRequest(request);
 
         if (rows > 0) {
             return "Support request submitted successfully";
@@ -85,28 +71,6 @@ public class HelpCenterServiceImpl implements HelpCenterService {
     @Override
     public List<SupportRequestResponse> getUserSupportRequests(String userId) {
 
-        String sql = """
-            SELECT id, user_id, name, email, subject,
-                   message, status, created_at
-            FROM support_requests
-            WHERE user_id = ?
-            ORDER BY created_at DESC
-            """;
-
-        return jdbcTemplate.query(sql, (rs, rowNum) -> {
-
-            Timestamp timestamp = rs.getTimestamp("created_at");
-
-            return new SupportRequestResponse(
-                rs.getInt("id"),
-                rs.getString("user_id"),
-                rs.getString("name"),
-                rs.getString("email"),
-                rs.getString("subject"),
-                rs.getString("message"),
-                rs.getString("status"),
-                timestamp != null ? timestamp.toLocalDateTime() : null
-            );
-        }, userId);
+        return userDao.getUserSupportRequests(userId);
     }
 }

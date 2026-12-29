@@ -2,6 +2,7 @@
 package app.dao;
 
 import java.util.List;
+import java.util.Map;
 import java.util.Optional;
 
 import app.entity.Booking;
@@ -14,4 +15,6 @@ public interface ActivityBookingDao {
     Optional<Booking> findByBookingId(String bookingId);
 
     List<Booking> findByUserId(String userId);
+
+    List<Map<String, Object>> findByVendorId(String vendorId);
 }

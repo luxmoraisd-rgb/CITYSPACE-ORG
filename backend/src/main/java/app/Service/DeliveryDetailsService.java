@@ -1,4 +1,4 @@
-package app.Service;
+package app.service;
 
 import app.dto.DeliveryDetailsRequest;
 import app.dto.DeliveryDetailsResponse;

@@ -4,6 +4,7 @@ package app.dao.impl;
 import java.sql.ResultSet;
 import java.sql.SQLException;
 import java.util.List;
+import java.util.Map;
 import java.util.Optional;
 
 import org.springframework.beans.factory.annotation.Value;
@@ -32,6 +33,27 @@ public class ActivityBookingDaoImpl implements ActivityBookingDao {
 
     @Value("${activity.booking.cancel}")
     private String cancelBookingSql;
+
+    @Value("${activity.booking.slotExists}")
+    private String slotExistsSql;
+
+    @Value("${activity.booking.reserveSlot}")
+    private String reserveSlotSql;
+
+    @Value("${activity.booking.categoryExists}")
+    private String categoryExistsSql;
+
+    @Value("${activity.booking.reserveCategory}")
+    private String reserveCategorySql;
+
+    @Value("${activity.booking.findByVendorId}")
+    private String findByVendorIdSql;
+
+    @Value("${activity.booking.releaseSlot}")
+    private String releaseSlotSql;
+
+    @Value("${activity.booking.releaseCategory}")
+    private String releaseCategorySql;
 
     public ActivityBookingDaoImpl(JdbcTemplate jdbcTemplate) {
         this.jdbcTemplate = jdbcTemplate;
@@ -93,15 +115,14 @@ public class ActivityBookingDaoImpl implements ActivityBookingDao {
 
         if (booking.getSlotId() != null && !booking.getSlotId().isBlank()) {
             Integer slotExists = jdbcTemplate.queryForObject(
-                "SELECT COUNT(*) FROM activity_slots WHERE slot_id = ? AND activity_id = ?",
+                slotExistsSql,
                 Integer.class,
                 booking.getSlotId(),
                 booking.getId()
             );
             if (slotExists != null && slotExists > 0) {
                 int updatedSeats = jdbcTemplate.update(
-                    "UPDATE activity_slots SET available_seats = available_seats - ? " +
-                        "WHERE slot_id = ? AND activity_id = ? AND available_seats >= ?",
+                    reserveSlotSql,
                     guests,
                     booking.getSlotId(),
                     booking.getId(),
@@ -117,8 +138,7 @@ public class ActivityBookingDaoImpl implements ActivityBookingDao {
         if (booking.getTicketCategoryId() != null
                 && !booking.getTicketCategoryId().isBlank()) {
             Integer categoryExists = jdbcTemplate.queryForObject(
-                "SELECT COUNT(*) FROM activity_ticket_categories " +
-                    "WHERE id = ? AND activity_id = ?",
+                categoryExistsSql,
                 Integer.class,
                 booking.getTicketCategoryId(),
                 booking.getId());
@@ -128,9 +148,7 @@ public class ActivityBookingDaoImpl implements ActivityBookingDao {
             }
 
             int reservedTickets = jdbcTemplate.update(
-                "UPDATE activity_ticket_categories " +
-                    "SET available_capacity = available_capacity - ? " +
-                    "WHERE id = ? AND activity_id = ? AND available_capacity >= ?",
+                reserveCategorySql,
                 guests,
                 booking.getTicketCategoryId(),
                 booking.getId(),
@@ -188,6 +206,11 @@ public class ActivityBookingDaoImpl implements ActivityBookingDao {
     }
 
     @Override
+    public List<Map<String, Object>> findByVendorId(String vendorId) {
+        return jdbcTemplate.queryForList(findByVendorIdSql, vendorId);
+    }
+
+    @Override
     @Transactional(rollbackFor = Exception.class)
     public int cancelBooking(String bookingId) {
         Optional<Booking> existingOpt = findByBookingId(bookingId);
@@ -200,7 +223,7 @@ public class ActivityBookingDaoImpl implements ActivityBookingDao {
             if (existing.getSlotId() != null && !existing.getSlotId().isBlank()) {
                 int guests = existing.getNumberOfGuests() > 0 ? existing.getNumberOfGuests() : 1;
                 jdbcTemplate.update(
-                    "UPDATE activity_slots SET available_seats = LEAST(capacity, available_seats + ?) WHERE slot_id = ?",
+                    releaseSlotSql,
                     guests,
                     existing.getSlotId()
                 );
@@ -211,9 +234,7 @@ public class ActivityBookingDaoImpl implements ActivityBookingDao {
                     ? existing.getNumberOfGuests()
                     : 1;
                 jdbcTemplate.update(
-                    "UPDATE activity_ticket_categories " +
-                        "SET available_capacity = LEAST(capacity, available_capacity + ?) " +
-                        "WHERE id = ? AND activity_id = ?",
+                    releaseCategorySql,
                     guests,
                     existing.getTicketCategoryId(),
                     existing.getId());

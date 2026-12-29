@@ -1,4 +1,4 @@
-package app.Controller;
+package app.controller;
 
 import java.util.List;
 
@@ -10,7 +10,7 @@ import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 
 import app.dto.HomeBannerResponseDto;
-import app.Service.HomeBannerService;
+import app.service.HomeBannerService;
 
 @RestController
 @RequestMapping("/api/home/banners")

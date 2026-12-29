@@ -1,7 +1,7 @@
 import { useState, useEffect, useRef } from "react";
 import "./ActivityHeroSlider.css";
 import { fetchActivityBanners } from "../../../api/activityApi";
-import fallbackBannerImage from "../../../Assets/bg.png";
+import fallbackBannerImage from "../../../Assets/activities banner.jpg";
 
 const EMPTY_SLIDES = [];
 const BRANDED_SLIDE = {

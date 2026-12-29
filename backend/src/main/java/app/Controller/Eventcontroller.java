@@ -1,25 +1,22 @@
 
-package app.Controller;
+package app.controller;
 
 import java.util.List;
 
-import org.springframework.jdbc.core.JdbcTemplate;
 import org.springframework.web.bind.annotation.*;
 
-import app.Service.EventService;
 import app.dto.CategoryResponse;
 import app.entity.Event;
+import app.service.EventService;
 
 @RestController
 @RequestMapping("/api/events")
 public class Eventcontroller {
 
     private final EventService eventService;
-    private final JdbcTemplate jdbcTemplate;
 
-    public Eventcontroller(EventService eventService, JdbcTemplate jdbcTemplate) {
+    public Eventcontroller(EventService eventService) {
         this.eventService = eventService;
-        this.jdbcTemplate = jdbcTemplate;
     }
 
     @GetMapping

@@ -2,9 +2,14 @@
 
 package app.dao.impl;
 
+import java.sql.Timestamp;
 import java.time.LocalDateTime;
+import java.util.ArrayList;
+import java.util.LinkedHashMap;
+import java.util.LinkedHashSet;
 import java.util.List;
 import java.util.Map;
+import java.util.Set;
 import java.util.UUID;
 
 import org.springframework.beans.factory.annotation.Autowired;
@@ -14,6 +19,7 @@ import org.springframework.jdbc.core.JdbcTemplate;
 import org.springframework.stereotype.Repository;
 
 import app.dao.UserDao;
+import app.dto.ContactSupportRequest;
 import app.dto.CouponApplicableDetailsResponse;
 import app.dto.NearbyStoreCandidate;
 import app.dto.ReviewRequest;
@@ -21,6 +27,7 @@ import app.dto.ReviewResponse;
 import app.dto.StatusUpdate;
 import app.dto.StoreDetailsResponse;
 import app.dto.StoreListResponse;
+import app.dto.SupportRequestResponse;
 import app.dto.UserUpdateProfileRequest;
 import app.entity.Booking;
 import app.entity.Coupon;
@@ -110,6 +117,9 @@ public class UserDaoImpl implements UserDao {
     @Value("${store.getStoreHoursByStoreId}")
     private String getStoreHoursByStoreIdQuery;
 
+    @Value("${store.getStorePhotosByVendorId}")
+    private String getStorePhotosByVendorIdQuery;
+
     @Value("${store.getProductById}")
     private String getProductByIdQuery;
 
@@ -130,6 +140,42 @@ public class UserDaoImpl implements UserDao {
 
     @Value("${coupon.getApplicableDetails}")
     private String getApplicableDetailsQuery;
+
+    @Value("${review.update}")
+    private String updateReviewQuery;
+
+    @Value("${review.getById}")
+    private String getReviewByIdQuery;
+
+    @Value("${review.getTargetIdByReviewId}")
+    private String getTargetIdByReviewIdQuery;
+
+    @Value("${review.deleteById}")
+    private String deleteReviewByIdQuery;
+
+    @Value("${review.getStatsByTargetId}")
+    private String getReviewStatsByTargetIdQuery;
+
+    @Value("${review.syncEventRating}")
+    private String syncEventRatingQuery;
+
+    @Value("${review.syncActivityRating}")
+    private String syncActivityRatingQuery;
+
+    @Value("${review.syncPlayVenueRating}")
+    private String syncPlayVenueRatingQuery;
+
+    @Value("${review.syncStoreDetailsRating}")
+    private String syncStoreDetailsRatingQuery;
+
+    @Value("${review.syncStoreProductRating}")
+    private String syncStoreProductRatingQuery;
+
+    @Value("${support.submitRequest}")
+    private String submitSupportRequestQuery;
+
+    @Value("${support.getUserRequests}")
+    private String getUserSupportRequestsQuery;
 
 
     // ==========================================
@@ -352,15 +398,14 @@ public class UserDaoImpl implements UserDao {
     @Override
     public StoreCategory getCategoryById(String categoryId) {
 
-        try {
-            return jdbcTemplate.queryForObject(
-                    getCategoryByIdQuery,
-                    storeCategoryRowMapper,
-                    categoryId);
-
-        } catch (EmptyResultDataAccessException e) {
-            return null;
-        }
+        return jdbcTemplate.query(
+                        getCategoryByIdQuery,
+                        storeCategoryRowMapper,
+                        categoryId,
+                        categoryId)
+                .stream()
+                .findFirst()
+                .orElse(null);
     }
 
     @Override
@@ -398,6 +443,9 @@ public class UserDaoImpl implements UserDao {
                 getAllStoresQuery,
                 storeListRowMapper,
                 categoryName,
+                categoryName,
+                categoryName,
+                categoryName,
                 categoryName);
     }
 
@@ -413,6 +461,10 @@ public class UserDaoImpl implements UserDao {
         return jdbcTemplate.query(
                 filterStoresByCategoryQuery,
                 storeListRowMapper,
+                storeCategory,
+                storeCategory,
+                storeCategory,
+                storeCategory,
                 storeCategory,
                 storeCategory,
                 storeCategory);
@@ -436,6 +488,10 @@ public class UserDaoImpl implements UserDao {
                 getNearbyStoresQuery,
                 nearbyStoreCandidateRowMapper,
                 location,
+                location,
+                location,
+                location,
+                location,
                 location);
     }
 
@@ -452,6 +508,10 @@ public class UserDaoImpl implements UserDao {
                 getStoresByLocationQuery,
                 nearbyStoreCandidateRowMapper,
                 location,
+                location,
+                location,
+                location,
+                location,
                 location);
     }
 
@@ -463,15 +523,73 @@ public class UserDaoImpl implements UserDao {
     @Override
     public StoreDetailsResponse getStoresDetails(String storeId) {
 
-        try {
-            return jdbcTemplate.queryForObject(
-                    getStoresDetailsQuery,
-                    userStoreDetailsRowMapper,
-                    storeId);
+        StoreDetailsResponse response = jdbcTemplate.query(
+                        getStoresDetailsQuery,
+                        userStoreDetailsRowMapper,
+                        storeId,
+                        storeId,
+                        storeId)
+                .stream()
+                .findFirst()
+                .orElse(null);
 
-        } catch (EmptyResultDataAccessException e) {
-            return null;
+        if (response != null && response.getVendorId() != null && !response.getVendorId().isBlank()) {
+            populateStorePhotos(response);
         }
+
+        return response;
+    }
+
+    private void populateStorePhotos(StoreDetailsResponse response) {
+        List<Map<String, Object>> photos = jdbcTemplate.queryForList(
+                getStorePhotosByVendorIdQuery,
+                response.getVendorId());
+
+        if (photos.isEmpty()) {
+            return;
+        }
+
+        Set<String> gallery = new LinkedHashSet<>();
+        if (response.getEventImages() != null) {
+            for (String url : response.getEventImages()) {
+                if (url != null && !url.isBlank()) {
+                    gallery.add(url.trim());
+                }
+            }
+        }
+
+        List<Map<String, Object>> catalogue = new ArrayList<>();
+        Set<String> seenCatalogueUrls = new LinkedHashSet<>();
+        if (response.getEventCatalogue() != null) {
+            for (Map<String, Object> entry : response.getEventCatalogue()) {
+                catalogue.add(entry);
+                Object existingUrl = entry.get("url") != null ? entry.get("url") : entry.get("image");
+                if (existingUrl != null) {
+                    seenCatalogueUrls.add(String.valueOf(existingUrl).trim());
+                }
+            }
+        }
+
+        for (Map<String, Object> row : photos) {
+            String url = row.get("photo_url") != null ? String.valueOf(row.get("photo_url")).trim() : "";
+            if (url.isBlank()) {
+                continue;
+            }
+            String type = row.get("photo_type") != null ? String.valueOf(row.get("photo_type")).trim().toUpperCase() : "GALLERY";
+            if ("CATALOGUE".equals(type)) {
+                if (seenCatalogueUrls.add(url)) {
+                    Map<String, Object> entry = new LinkedHashMap<>();
+                    entry.put("image", url);
+                    entry.put("url", url);
+                    catalogue.add(entry);
+                }
+            } else {
+                gallery.add(url);
+            }
+        }
+
+        response.setEventImages(new ArrayList<>(gallery));
+        response.setEventCatalogue(catalogue);
     }
 
 
@@ -540,13 +658,13 @@ public class UserDaoImpl implements UserDao {
             throw new IllegalArgumentException("reviewId is required");
         }
         jdbcTemplate.update(
-                "UPDATE review SET rating = ?, review_comment = ? WHERE review_id = ?",
+                updateReviewQuery,
                 rating,
                 reviewComment,
                 reviewId);
 
         List<ReviewResponse> rows = jdbcTemplate.query(
-                "SELECT r.review_id, r.id AS target_id, r.user_id, COALESCE(NULLIF(r.user_name, ''), u.user_name, 'Customer') AS user_name, r.rating, r.review_comment, r.created_at FROM review r LEFT JOIN user u ON r.user_id = u.user_id WHERE r.review_id = ? LIMIT 1",
+                getReviewByIdQuery,
                 (rs, rowNum) -> {
                     ReviewResponse review = new ReviewResponse();
                     review.setReviewId(rs.getString("review_id"));
@@ -581,7 +699,7 @@ public class UserDaoImpl implements UserDao {
         String targetId = null;
         try {
             List<String> ids = jdbcTemplate.queryForList(
-                    "SELECT id FROM review WHERE review_id = ? LIMIT 1",
+                    getTargetIdByReviewIdQuery,
                     String.class,
                     reviewId);
             if (!ids.isEmpty()) {
@@ -589,7 +707,7 @@ public class UserDaoImpl implements UserDao {
             }
         } catch (Exception ignored) {}
 
-        jdbcTemplate.update("DELETE FROM review WHERE review_id = ?", reviewId);
+        jdbcTemplate.update(deleteReviewByIdQuery, reviewId);
         if (targetId != null && !targetId.isBlank()) {
             syncReviewStats(targetId);
         }
@@ -598,7 +716,7 @@ public class UserDaoImpl implements UserDao {
     private void syncReviewStats(String storeId) {
         try {
             List<Map<String, Object>> statsList = jdbcTemplate.queryForList(
-                    "SELECT ROUND(AVG(rating), 1) as avg_rating, COUNT(*) as cnt FROM review WHERE id = ? AND (status = 'ACTIVE' OR status IS NULL)",
+                    getReviewStatsByTargetIdQuery,
                     storeId);
             if (!statsList.isEmpty() && statsList.get(0) != null) {
                 Map<String, Object> stats = statsList.get(0);
@@ -608,19 +726,19 @@ public class UserDaoImpl implements UserDao {
                 Integer newCount = (cntNum != null) ? cntNum.intValue() : 0;
 
                 try {
-                    jdbcTemplate.update("UPDATE event SET rating = ? WHERE id = ?", newAvg, storeId);
+                    jdbcTemplate.update(syncEventRatingQuery, newAvg, storeId);
                 } catch (Exception ignored) {}
                 try {
-                    jdbcTemplate.update("UPDATE activities SET rating = ?, review_count = ? WHERE id = ?", newAvg, newCount, storeId);
+                    jdbcTemplate.update(syncActivityRatingQuery, newAvg, newCount, storeId);
                 } catch (Exception ignored) {}
                 try {
-                    jdbcTemplate.update("UPDATE play_venue SET rating = ?, review_count = ? WHERE id = ?", newAvg, newCount, storeId);
+                    jdbcTemplate.update(syncPlayVenueRatingQuery, newAvg, newCount, storeId);
                 } catch (Exception ignored) {}
                 try {
-                    jdbcTemplate.update("UPDATE store_details SET rating = ?, review_count = ? WHERE store_id = ?", newAvg, newCount, storeId);
+                    jdbcTemplate.update(syncStoreDetailsRatingQuery, newAvg, newCount, storeId);
                 } catch (Exception ignored) {}
                 try {
-                    jdbcTemplate.update("UPDATE store_product SET rating = ?, review_count = ? WHERE product_id = ?", newAvg, newCount, storeId);
+                    jdbcTemplate.update(syncStoreProductRatingQuery, newAvg, newCount, storeId);
                 } catch (Exception ignored) {}
             }
         } catch (Exception ignored) {}
@@ -645,6 +763,10 @@ public class UserDaoImpl implements UserDao {
                 getProductsByStoreIdQuery,
                 storeProductRowMapper,
                 storeId,
+                storeId,
+                storeId,
+                storeId,
+                storeId,
                 storeId);
     }
 
@@ -653,21 +775,23 @@ public class UserDaoImpl implements UserDao {
 
         return jdbcTemplate.queryForList(
                 getStoreHoursByStoreIdQuery,
+                storeId,
+                storeId,
+                storeId,
                 storeId);
     }
 
     @Override
     public StoreProduct getProductById(String productId) {
 
-        try {
-            return jdbcTemplate.queryForObject(
-                    getProductByIdQuery,
-                    storeProductRowMapper,
-                    productId);
-
-        } catch (EmptyResultDataAccessException e) {
-            return null;
-        }
+        return jdbcTemplate.query(
+                        getProductByIdQuery,
+                        storeProductRowMapper,
+                        productId,
+                        productId)
+                .stream()
+                .findFirst()
+                .orElse(null);
     }
 
 
@@ -751,6 +875,36 @@ public class UserDaoImpl implements UserDao {
         } catch (EmptyResultDataAccessException e) {
             return null;
         }
+    }
+
+    @Override
+    public int submitSupportRequest(ContactSupportRequest request) {
+        return jdbcTemplate.update(
+                submitSupportRequestQuery,
+                request.getUserId(),
+                request.getName(),
+                request.getEmail(),
+                request.getSubject(),
+                request.getMessage()
+        );
+    }
+
+    @Override
+    public List<SupportRequestResponse> getUserSupportRequests(String userId) {
+        return jdbcTemplate.query(getUserSupportRequestsQuery, (rs, rowNum) -> {
+            Timestamp timestamp = rs.getTimestamp("created_at");
+
+            return new SupportRequestResponse(
+                    rs.getInt("id"),
+                    rs.getString("user_id"),
+                    rs.getString("name"),
+                    rs.getString("email"),
+                    rs.getString("subject"),
+                    rs.getString("message"),
+                    rs.getString("status"),
+                    timestamp != null ? timestamp.toLocalDateTime() : null
+            );
+        }, userId);
     }
 
 }

@@ -1,4 +1,6 @@
-package app.Controller;
+package app.controller;
+
+import java.util.Map;
 
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.ResponseEntity;
@@ -21,7 +23,7 @@ import app.dto.StoreNameResponse;
 import app.dto.StoreNameUpdateRequest;
 import app.entity.StoreDetails;
 import app.entity.StoreProduct;
-import app.Service.VendorService;
+import app.service.VendorService;
 import jakarta.validation.Valid;
 
 @RestController
@@ -129,6 +131,13 @@ public class VendorController {
                 vendorService.getStoreDetails(storeId);
 
         return ResponseEntity.ok(storeDetails);
+    }
+
+    @GetMapping("/bookings/{vendorId}")
+    public ResponseEntity<Map<String, Object>> getVendorBookings(
+            @PathVariable String vendorId) {
+
+        return ResponseEntity.ok(vendorService.getVendorBookings(vendorId));
     }
 
   

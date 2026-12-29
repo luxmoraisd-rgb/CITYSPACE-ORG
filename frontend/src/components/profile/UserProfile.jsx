@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import {
   FiArrowLeft,
@@ -98,6 +98,19 @@ function UserProfile() {
   // Favorites
   const [favoritesList, setFavoritesList] = useState([]);
 
+  const handleAuthenticationError = useCallback(
+    (requestError) => {
+      if (requestError.response?.status !== 401) return false;
+
+      localStorage.removeItem(AUTH_KEY);
+      setUser(null);
+      window.dispatchEvent(new Event("auth-change"));
+      navigate("/signin", { replace: true });
+      return true;
+    },
+    [navigate]
+  );
+
   useEffect(() => {
     const syncFavs = () => setFavoritesList(getFavorites() || []);
     syncFavs();
@@ -144,12 +157,14 @@ function UserProfile() {
       })
       .catch((requestError) => {
         if (isActive) {
+          if (handleAuthenticationError(requestError)) return;
           console.error("Could not load the signed-in user profile:", requestError);
           // Fall back to stored local user so profile always displays smoothly
-          setProfile(user);
-          setNameDraft(user.name || "");
-          setEmailDraft(user.email || "");
-          setPhoneDraft(user.phone || "");
+          const fallbackUser = getStoredUser() || {};
+          setProfile(fallbackUser);
+          setNameDraft(fallbackUser.name || "");
+          setEmailDraft(fallbackUser.email || "");
+          setPhoneDraft(fallbackUser.phone || "");
         }
       })
       .finally(() => {
@@ -159,7 +174,7 @@ function UserProfile() {
     return () => {
       isActive = false;
     };
-  }, [navigate, user?.token]);
+  }, [handleAuthenticationError, navigate, user?.token]);
 
   const showSuccessToast = (msg) => {
     setSuccessMessage(msg);
@@ -211,6 +226,7 @@ function UserProfile() {
       window.dispatchEvent(new Event("auth-change"));
       showSuccessToast("Profile picture updated successfully!");
     } catch (uploadError) {
+      if (handleAuthenticationError(uploadError)) return;
       console.error("Could not update the profile picture:", uploadError);
       setError(
         uploadError.response?.data?.message ||
@@ -269,6 +285,7 @@ function UserProfile() {
       setShowRemoveConfirm(false);
       showSuccessToast("Profile photo removed successfully!");
     } catch (removeError) {
+      if (handleAuthenticationError(removeError)) return;
       console.error("Could not remove profile picture:", removeError);
       setError(
         removeError.response?.data?.message ||
@@ -309,6 +326,7 @@ function UserProfile() {
       window.dispatchEvent(new Event("auth-change"));
       showSuccessToast("Name updated successfully!");
     } catch (updateError) {
+      if (handleAuthenticationError(updateError)) return;
       console.error("Could not update the profile name:", updateError);
       setError(
         updateError.response?.data?.message ||
@@ -345,6 +363,7 @@ function UserProfile() {
       window.dispatchEvent(new Event("auth-change"));
       showSuccessToast("Phone number saved successfully!");
     } catch (updateError) {
+      if (handleAuthenticationError(updateError)) return;
       console.error("Could not update phone number:", updateError);
       setError(
         updateError.response?.data?.message ||
@@ -375,6 +394,7 @@ function UserProfile() {
       setEmailOtp("");
       showSuccessToast(`Verification code sent to ${email}`);
     } catch (requestError) {
+      if (handleAuthenticationError(requestError)) return;
       console.error("Could not request email change verification:", requestError);
       setError(
         requestError.response?.data?.message ||
@@ -411,6 +431,7 @@ function UserProfile() {
       window.dispatchEvent(new Event("auth-change"));
       showSuccessToast("Email verified and updated successfully!");
     } catch (verifyError) {
+      if (handleAuthenticationError(verifyError)) return;
       console.error("Could not verify new email address:", verifyError);
       setError(
         verifyError.response?.data?.message ||

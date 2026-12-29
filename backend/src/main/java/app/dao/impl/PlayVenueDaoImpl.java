@@ -48,6 +48,7 @@ public class PlayVenueDaoImpl implements PlayVenueDao {
         List<PlayVenue> results = jdbcTemplate.query(
             getByIdQuery,
             new BeanPropertyRowMapper<>(PlayVenue.class),
+            id,
             id
         );
 
@@ -70,8 +71,7 @@ public class PlayVenueDaoImpl implements PlayVenueDao {
             playVenue.getRating(),
             playVenue.getReviewCount(),
             playVenue.getStartingPrice(),
-            playVenue.getEventId(),
-            playVenue.getImage()
+            playVenue.getEventId()
         );
     }
 
@@ -91,7 +91,6 @@ public class PlayVenueDaoImpl implements PlayVenueDao {
             playVenue.getReviewCount(),
             playVenue.getStartingPrice(),
             playVenue.getEventId(),
-            playVenue.getImage(),
             playVenue.getId()
         );
     }

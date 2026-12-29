@@ -1,4 +1,4 @@
-package app.Service.impl;
+package app.service.impl;
 
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
@@ -7,7 +7,7 @@ import app.dao.DeliveryDetailsDao;
 import app.dto.DeliveryDetailsRequest;
 import app.dto.DeliveryDetailsResponse;
 import app.exception.ResourceNotFoundException;
-import app.Service.DeliveryDetailsService;
+import app.service.DeliveryDetailsService;
 
 @Service
 public class DeliveryDetailsServiceImpl

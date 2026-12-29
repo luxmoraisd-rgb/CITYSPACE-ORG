@@ -118,17 +118,36 @@ export default function PlayVenuesPage() {
     let filtered = [...allVenues];
 
     // Selected sport filter (Strict matching: ensures NO mixing across sports)
-    if (selectedSport) {
-      const target = selectedSport.toLowerCase().trim();
-      filtered = filtered.filter((v) => {
-        const vSport = (v.sport || "").toLowerCase().trim();
-        if (vSport === target) return true;
-        if (Array.isArray(v.sports) && v.sports.map(s => s.toLowerCase()).includes(target)) {
-          return true;
-        }
-        return false;
-      });
-    }
+   // Selected sport filter
+if (selectedSport) {
+
+  const target = selectedSport
+    .toLowerCase()
+    .trim()
+    .replace(/[_\s]+/g, '-');
+
+  filtered = filtered.filter((v) => {
+
+    const sportValues = [
+      v.sport,
+      v.sportName,
+      v.category,
+      ...(Array.isArray(v.sports) ? v.sports : [])
+    ];
+
+    return sportValues.some((sport) => {
+
+      const normalized = String(sport || '')
+        .toLowerCase()
+        .trim()
+        .replace(/[_\s]+/g, '-');
+
+      return normalized === target;
+
+    });
+
+  });
+}
 
     // Search query filter within the selected sport / venues
     if (searchQuery.trim()) {
@@ -407,13 +426,6 @@ export default function PlayVenuesPage() {
                         }}
                       />
 
-                        {/* Next Slot ribbon */}
-                        {venue.nextSlot && (
-                          <div className="card-slot-banner">
-                            <span className="slot-dot" />
-                            <span>Next Slot: {venue.nextSlot}</span>
-                          </div>
-                        )}
                       </div>
 
                       {/* Venue Details */}

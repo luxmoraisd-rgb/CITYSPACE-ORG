@@ -778,6 +778,7 @@
   background: #ffefc2;
   color: #78350f;
 }
+
 /* Modals */
 .bookings-modal-overlay {
   position: fixed;
@@ -788,58 +789,19 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  padding: 16px;
+  padding: 20px;
 }
 
 .bookings-modal-dialog {
-  background: #ffffff;
-  border-radius: 16px;
+  background: linear-gradient(160deg, #ffffff 0%, #ffffff 52%, #ffffff 100%);
+  border-radius: 24px;
   width: 100%;
-  max-width: 450px;
-  max-height: calc(100vh - 32px);
-  overflow-y: auto;
+  max-width: 580px;
   box-shadow: 0 25px 50px -12px rgba(24, 24, 27, 0.1);
+  overflow: hidden;
   animation: modalPopIn 0.25s cubic-bezier(0.16, 1, 0.3, 1);
 }
 
-/* Compact inner layout */
-.bookings-modal-dialog .modal-top-bar { padding: 10px 14px; }
-.bookings-modal-dialog .modal-brand { font-size: 11px; }
-.bookings-modal-dialog .modal-ticket-pass { padding: 12px 14px; margin: 0; }
-
-.bookings-modal-dialog .pass-header { margin-bottom: 10px; padding-bottom: 0; }
-.bookings-modal-dialog .pass-tag { font-size: 10px; padding: 2px 8px; }
-.bookings-modal-dialog .pass-title { font-size: 16px; margin: 4px 0; }
-.bookings-modal-dialog .pass-status { font-size: 11px; }
-
-.bookings-modal-dialog .pass-qr-row {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-  padding: 10px;
-  margin-bottom: 10px;
-}
-.bookings-modal-dialog .qr-box { padding: 4px; flex-shrink: 0; }
-.bookings-modal-dialog .qr-info { min-width: 0; }
-.bookings-modal-dialog .qr-scan-label,
-.bookings-modal-dialog .qr-sub { font-size: 11px; }
-.bookings-modal-dialog .qr-conf-code { font-size: 14px; word-break: break-all; }
-
-.bookings-modal-dialog .pass-meta-grid {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 8px 12px;
-  padding: 10px 0;
-  margin: 0;
-}
-.bookings-modal-dialog .meta-lbl { font-size: 10px; }
-.bookings-modal-dialog .meta-val { font-size: 12px; }
-
-.bookings-modal-dialog .pass-footer-notes { font-size: 10px; padding: 8px; margin-top: 4px; }
-
-.bookings-modal-dialog .modal-actions-bar { padding: 10px 14px; gap: 8px; }
-.bookings-modal-dialog .modal-print-btn,
-.bookings-modal-dialog .modal-dismiss-btn { padding: 8px 12px; font-size: 13px; }
 .bookings-receipt-dialog {
   max-width: 640px;
 }

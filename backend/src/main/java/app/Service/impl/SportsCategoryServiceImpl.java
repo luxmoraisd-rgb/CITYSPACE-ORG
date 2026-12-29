@@ -1,4 +1,4 @@
-package app.Service.impl;
+package app.service.impl;
 
 import java.util.List;
 
@@ -7,7 +7,7 @@ import org.springframework.stereotype.Service;
 import app.dao.SportsCategoryDao;
 import app.dto.SportsCategoryRequestDto;
 import app.dto.SportsCategoryResponseDto;
-import app.Service.SportsCategoryService;
+import app.service.SportsCategoryService;
 
 @Service
 public class SportsCategoryServiceImpl implements SportsCategoryService {

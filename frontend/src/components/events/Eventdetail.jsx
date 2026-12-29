@@ -12,9 +12,8 @@ import {
   HiOutlineInformationCircle,
   HiOutlineExternalLink,
   HiOutlineX,
-  HiOutlineArrowLeft,
 } from "react-icons/hi";
-import { fetchEventById, fetchAllEvents, fetchEventSlots, fetchEventTicketCategories, fetchEventGuidelines, normalizeBackendEvents } from "../../api/eventsApi";
+import { fetchEventById, fetchAllEvents, fetchEventSlots, fetchEventTicketCategories, fetchEventGuidelines, fetchArtistsByEvent, normalizeBackendEvents, normalizeEventImageUrl } from "../../api/eventsApi";
 import ReviewsSection from "../common/ReviewsSection";
 import { isUserLoggedIn, requireAuthForBooking } from "../../utils/authCheck";
 import {
@@ -58,22 +57,15 @@ const Eventdetail = () => {
   const navigate = useNavigate();
   const location = useLocation();
   const stateEvent = location.state?.event || location.state?.experience || null;
-  const handleBackToActivities = () => {
-    const returnTo = location.state?.returnTo;
-    if (typeof returnTo === "string" && returnTo.startsWith("/")) {
-      navigate(returnTo, { state: location.state?.returnToState });
-    } else if (location.key !== "default") {
-      navigate(-1);
-    } else {
-      navigate("/activities");
-    }
-  };
+  const handleBackToEvents = () => navigate("/events");
   const [event, setEvent] = useState(
     stateEvent ? (normalizeBackendEvents([stateEvent])[0] || stateEvent) : null
   );
   const [loading, setLoading] = useState(!stateEvent && Boolean(cleanId));
   const [ticketQuantity, setTicketQuantity] = useState(1);
   const [selectedTier, setSelectedTier] = useState("general");
+  const [selectedSlotId, setSelectedSlotId] = useState("");
+  const [activeImageIdx, setActiveImageIdx] = useState(0);
   const [authWarning, setAuthWarning] = useState("");
 
   useEffect(() => {
@@ -88,17 +80,20 @@ const Eventdetail = () => {
         let slots = [];
         let ticketCategories = [];
         let eventGuidelines = null;
+        let artists = [];
         try {
-          const [eventRes, slotsRes, ticketCatsRes, guidelinesRes] = await Promise.all([
+          const [eventRes, slotsRes, ticketCatsRes, guidelinesRes, artistsRes] = await Promise.all([
             fetchEventById(cleanId),
             fetchEventSlots(cleanId).catch(() => []),
             fetchEventTicketCategories(cleanId).catch(() => []),
             fetchEventGuidelines(cleanId).catch(() => null),
+            fetchArtistsByEvent(cleanId).catch(() => []),
           ]);
           selected = eventRes;
           slots = Array.isArray(slotsRes) ? slotsRes : [];
           ticketCategories = Array.isArray(ticketCatsRes) ? ticketCatsRes : [];
           eventGuidelines = guidelinesRes;
+          artists = Array.isArray(artistsRes) ? artistsRes : [];
         } catch {
           const allEvents = normalizeBackendEvents(await fetchAllEvents());
           selected = allEvents.find((item) => String(item.id) === String(cleanId)) || null;
@@ -109,7 +104,11 @@ const Eventdetail = () => {
           if (cleanId) {
             ticketCategories = await fetchEventTicketCategories(cleanId).catch(() => []);
             eventGuidelines = await fetchEventGuidelines(cleanId).catch(() => null);
+            artists = await fetchArtistsByEvent(cleanId).catch(() => []);
           }
+        }
+        if (slots.length > 0) {
+          setSelectedSlotId(slots[0].slotId || "");
         }
         if (ticketCategories.length > 0) {
           const firstKey = ticketCategories[0].ticketCategoryId || ticketCategories[0].tier;
@@ -126,7 +125,7 @@ const Eventdetail = () => {
             : selected;
           const normalized = normalizeBackendEvents([slotMergedSelected])[0];
           if (normalized) {
-            setEvent((prev) => ({ ...(prev || {}), ...normalized, slots, ticketCategories, eventGuidelines }));
+            setEvent((prev) => ({ ...(prev || {}), ...normalized, slots, ticketCategories, eventGuidelines, artists }));
           } else {
             const rawDate = slotMergedSelected.eventDate || slotMergedSelected.date || "";
             const timeText = slotMergedSelected.eventTime ? formatTimeSlot(slotMergedSelected.eventTime) : "05:00 PM";
@@ -136,6 +135,7 @@ const Eventdetail = () => {
               slots,
               ticketCategories,
               eventGuidelines,
+              artists,
               id: slotMergedSelected.eventId || slotMergedSelected.id || cleanId,
               title: slotMergedSelected.eventName || slotMergedSelected.title || "CitySpace Event",
               category: slotMergedSelected.categoryName || slotMergedSelected.category || "Events",
@@ -181,7 +181,7 @@ const Eventdetail = () => {
         <div className="event-detail-empty">
           <h2>Event Not Found</h2>
           <p>We couldn't find the event you were looking for.</p>
-          <button onClick={handleBackToActivities}>Back to Activities</button>
+          <button onClick={handleBackToEvents}>Back to Events</button>
         </div>
       </div>
     );
@@ -197,13 +197,20 @@ const Eventdetail = () => {
       .filter(Boolean);
   };
   const vendorInclusions = parseGuidelineLines(event.eventGuidelines?.inclusions);
+  const vendorGuidelines = parseGuidelineLines(event.eventGuidelines?.guidelines);
+  const vendorCancellation = parseGuidelineLines(event.eventGuidelines?.cancellationPolicy);
   const vendorFaqs = parseGuidelineLines(event.eventGuidelines?.faqs);
+  const combinedVendorGuidelines = [
+    ...vendorGuidelines,
+    ...vendorCancellation,
+    ...vendorFaqs,
+  ];
   const hasVendorGuidelinesRecord = Boolean(
     event.eventGuidelines &&
     (event.eventGuidelines.guidelineId != null ||
       event.eventGuidelines.eventId ||
       vendorInclusions.length > 0 ||
-      vendorFaqs.length > 0)
+      combinedVendorGuidelines.length > 0)
   );
   const inclusionsList = hasVendorGuidelinesRecord
     ? vendorInclusions
@@ -214,13 +221,33 @@ const Eventdetail = () => {
         "Convenient parking and transit connectivity",
       ]);
   const guidelinesList = hasVendorGuidelinesRecord
-    ? vendorFaqs
+    ? combinedVendorGuidelines
     : [
         "Please arrive at least 30 minutes before showtime to complete security check-in.",
         "A valid digital ticket with QR code and government photo ID must be presented at the gate.",
         "Professional cameras, outside food, and beverages are not permitted inside the arena.",
         "Free cancellation available up to 48 hours prior to event commencement.",
       ];
+  const eventSlots = Array.isArray(event.slots) ? event.slots : [];
+  const activeSlot =
+    eventSlots.find((s) => s.slotId === selectedSlotId) || eventSlots[0] || null;
+  const eventGallery = Array.isArray(event.eventImages) && event.eventImages.length > 0
+    ? event.eventImages
+    : (event.image ? [event.image] : []);
+  const artistsList = (() => {
+    const rows = Array.isArray(event.artists) ? event.artists : [];
+    if (rows.length > 0) return rows;
+    if (event.artistName) {
+      return [{
+        id: 'primary-artist',
+        artistName: event.artistName,
+        artistBio: event.artistBio || '',
+        artistImage: event.artistImage || '',
+        highlights: event.artistHighlights || '',
+      }];
+    }
+    return [];
+  })();
   const basePriceNumber =
     Number(String(event.price || "").replace(/[^0-9]/g, "")) ||
     Number(event.priceValue) ||
@@ -256,14 +283,18 @@ const Eventdetail = () => {
     const finalTotal = subtotal + taxesAndFees;
 
     const eventParsed = parseEventDateTime(event.date);
-    const finalBookingDate = eventParsed.datePart || event.date;
-    const finalBookingTime = eventParsed.timePart || "05:00 PM";
+    const finalBookingDate = activeSlot?.slotDate
+      ? formatIsoOrDisplayDate(activeSlot.slotDate)
+      : (eventParsed.datePart || event.date);
+    const finalBookingTime = activeSlot?.slotTime
+      ? formatTimeSlot(activeSlot.slotTime)
+      : (eventParsed.timePart || "05:00 PM");
     const finalLocation = event.location || "Gurugram";
 
     return {
       eventId: event.eventId || event.id || "",
       vendorId: event.vendorId || "",
-      slotId: event.slots?.[0]?.slotId || "",
+      slotId: activeSlot?.slotId || "",
       ticketCategoryId: matchedCategory?.ticketCategoryId || "",
       ticketTier: tierName,
       ticketQuantity: clampedTicketQuantity,
@@ -362,15 +393,6 @@ const Eventdetail = () => {
   return (
     <div className="event-detail-page-root events-page-theme-dark">
       <main className="event-detail-page">
-      <button
-        className="event-detail-back-btn"
-        type="button"
-        onClick={handleBackToActivities}
-        aria-label="Back to Activities"
-      >
-        <HiOutlineArrowLeft aria-hidden="true" />
-        <span>Back to Activities</span>
-      </button>
       {/* Main Two-Column Layout */}
       <div className="event-detail-main-layout">
         {/* Left Column: Media Banner & Extensive Information */}
@@ -378,9 +400,9 @@ const Eventdetail = () => {
           {/* Section 1 (Picture 1): Hero Poster Banner & Main Title */}
           <div className="event-detail-slide-panel event-detail-slide-1">
             <div className="event-detail-hero-media">
-              {event.image && (
+              {eventGallery[activeImageIdx] && (
                 <img
-                  src={event.image}
+                  src={eventGallery[activeImageIdx]}
                   alt={event.title}
                   className="event-detail-banner-img"
                   onError={(e) => {
@@ -399,10 +421,39 @@ const Eventdetail = () => {
                 </span>
               </div>
             </div>
+            {eventGallery.length > 1 && (
+              <div style={{ display: "flex", gap: "8px", marginTop: "10px", overflowX: "auto", paddingBottom: "4px" }}>
+                {eventGallery.map((imgUrl, idx) => (
+                  <button
+                    key={`${imgUrl}-${idx}`}
+                    type="button"
+                    onClick={() => setActiveImageIdx(idx)}
+                    style={{
+                      border: idx === activeImageIdx ? "2px solid #ffc857" : "1px solid rgba(24,24,27,0.14)",
+                      borderRadius: "10px",
+                      padding: 0,
+                      overflow: "hidden",
+                      width: "74px",
+                      height: "52px",
+                      flexShrink: 0,
+                      cursor: "pointer",
+                      background: "#fff",
+                    }}
+                  >
+                    <img src={imgUrl} alt={`${event.title} ${idx + 1}`} style={{ width: "100%", height: "100%", objectFit: "cover" }} />
+                  </button>
+                ))}
+              </div>
+            )}
 
             {/* Title and Quick Badges */}
             <div className="event-detail-heading-block">
               <h1 className="event-detail-main-title">{event.title}</h1>
+              {(event.shortDescription || event.organizer) && (
+                <p style={{ margin: "6px 0 0", color: "#52525b", fontSize: "14px", lineHeight: 1.5 }}>
+                  {[event.shortDescription, event.organizer ? `Organized by ${event.organizer}` : ""].filter(Boolean).join(" • ")}
+                </p>
+              )}
             </div>
           </div>
 
@@ -484,17 +535,65 @@ const Eventdetail = () => {
             </div>
 
             {/* Event Inclusions & Highlights */}
-            <div className="event-detail-section-card">
-              <h2 className="event-detail-section-title">What to Expect & Inclusions</h2>
-              <div className="event-detail-highlights-list">
-                {inclusionsList.map((highlight, index) => (
-                  <div className="event-detail-highlight-row" key={index}>
-                    <HiOutlineCheckCircle aria-hidden="true" />
-                    <span>{highlight}</span>
-                  </div>
-                ))}
+            {inclusionsList.length > 0 && (
+              <div className="event-detail-section-card">
+                <h2 className="event-detail-section-title">What to Expect & Inclusions</h2>
+                <div className="event-detail-highlights-list">
+                  {inclusionsList.map((highlight, index) => (
+                    <div className="event-detail-highlight-row" key={index}>
+                      <HiOutlineCheckCircle aria-hidden="true" />
+                      <span>{highlight}</span>
+                    </div>
+                  ))}
+                </div>
               </div>
-            </div>
+            )}
+
+            {/* Artists & Lineup */}
+            {artistsList.length > 0 && (
+              <div className="event-detail-section-card">
+                <h2 className="event-detail-section-title">Artists & Lineup</h2>
+                <div style={{ display: "grid", gap: "12px" }}>
+                  {artistsList.map((artist, idx) => (
+                    <div
+                      key={artist.id || artist.artistId || idx}
+                      style={{
+                        display: "flex",
+                        gap: "14px",
+                        alignItems: "center",
+                        padding: "12px",
+                        borderRadius: "14px",
+                        border: "1px solid rgba(24, 24, 27, 0.1)",
+                        background: "#fafafa",
+                      }}
+                    >
+                      {artist.artistImage && (
+                        <img
+                          src={normalizeEventImageUrl(artist.artistImage)}
+                          alt={artist.artistName}
+                          style={{ width: "56px", height: "56px", borderRadius: "50%", objectFit: "cover", flexShrink: 0 }}
+                        />
+                      )}
+                      <div>
+                        <strong style={{ fontSize: "15px", color: "#18181b", display: "block" }}>
+                          {artist.artistName}
+                        </strong>
+                        {artist.highlights && (
+                          <span style={{ fontSize: "12px", color: "#b45309", fontWeight: 600, display: "block", marginTop: "2px" }}>
+                            {artist.highlights}
+                          </span>
+                        )}
+                        {artist.artistBio && (
+                          <p style={{ margin: "4px 0 0", fontSize: "13px", color: "#52525b", lineHeight: 1.45 }}>
+                            {artist.artistBio}
+                          </p>
+                        )}
+                      </div>
+                    </div>
+                  ))}
+                </div>
+              </div>
+            )}
           </div>
 
           {/* Section 3 (Picture 3): Venue & Directions & Important Guidelines/FAQs */}
@@ -566,6 +665,37 @@ const Eventdetail = () => {
               </div>
               <span className="ticket-tax-badge">Taxes & fees included</span>
             </div>
+
+            {/* Select Slot (when vendor added slots) */}
+            {eventSlots.length > 0 && (
+              <div className="ticket-tier-selector" style={{ marginBottom: "14px" }}>
+                <label className="ticket-tier-label">Choose Date & Time Slot</label>
+                <div className="ticket-tier-options">
+                  {eventSlots.map((slot, idx) => {
+                    const key = slot.slotId || `slot-${idx}`;
+                    const isSelected = (activeSlot?.slotId || "") === slot.slotId;
+                    const slotAvail = slot.availableCapacity ?? slot.totalCapacity;
+                    const isSoldOut = slotAvail != null && Number(slotAvail) <= 0;
+                    return (
+                      <button
+                        key={key}
+                        type="button"
+                        disabled={isSoldOut}
+                        className={`ticket-tier-btn${isSelected ? " is-selected" : ""}`}
+                        onClick={() => setSelectedSlotId(slot.slotId)}
+                      >
+                        <span className="tier-name">
+                          {formatIsoOrDisplayDate(slot.slotDate)} · {formatTimeSlot(slot.slotTime)}
+                        </span>
+                        <span className="tier-price">
+                          {isSoldOut ? "Sold Out" : (slotAvail != null ? `${slotAvail} left` : "Open")}
+                        </span>
+                      </button>
+                    );
+                  })}
+                </div>
+              </div>
+            )}
 
             {/* Select Tier */}
             <div className="ticket-tier-selector">

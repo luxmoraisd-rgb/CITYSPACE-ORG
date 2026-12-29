@@ -4,10 +4,11 @@ import axiosInstance from "../../api/axios";
 import { executeEventBookingAndPayment } from "../../api/eventsApi";
 import { cancelPlayBooking, createPlayBooking } from "../../api/playApi";
 import { loadRazorpayCheckout, createPaymentOrder, verifyPayment } from "../../api/paymentApi";
-import BookingSteps from "../booking/BookingSteps";
+import BookingSteps from "./Booking/PlayBookingSteps";
 import { getCurrentLocationName } from "../../utils/location";
 import { getUpcomingIsoDate } from "../../utils/eventSchedule";
 import { isUserLoggedIn, requireAuthForBooking } from "../../utils/authCheck";
+import { isPlayBookingSlotPast } from "../../utils/playSlotTime";
 
 const INDIAN_STATES = [
   "Andhra Pradesh",
@@ -253,6 +254,17 @@ export default function PaymentPage() {
   );
 
   const handleCompletePayment = async () => {
+    if (
+      isPlayCheckout &&
+      isPlayBookingSlotPast(
+        bookingData?.bookingDateIso || bookingData?.bookingDate || experience?.date,
+        bookingData?.bookingTime || experience?.time
+      )
+    ) {
+      setErrors({ submit: "This slot has already started. Please select a future slot." });
+      return;
+    }
+
     if (!isUserLoggedIn()) {
       setErrors({ submit: "First sign in, then proceed with booking." });
       requireAuthForBooking(navigate, "Please sign in first to proceed with booking.");
@@ -328,7 +340,7 @@ export default function PaymentPage() {
     let paymentCallbackStarted = false;
     let razorpayPaymentId = null;
     const finalEventId = experience?.id || experience?.eventId || "CSEVT001";
-    const finalVendorId = experience?.vendorId || bookingData?.vendorId || "VND001";
+    const finalVendorId = bookingData?.vendorId || experience?.vendorId || experience?.id || "VND001";
     const guestCount = guests?.adult || guests?.total || (parseInt(guestSummary, 10) || 1);
     const resolvedUserId = String(
       storedUserProfile?.userId ||
@@ -359,6 +371,54 @@ export default function PaymentPage() {
         });
         if (res.data && res.data.bookingId) {
           backendBookingId = res.data.bookingId;
+          backendStatus = res.data.paymentStatus === "PENDING" ? "CONFIRMED" : "PENDING";
+        }
+        if (selectedMethodId !== "cod" && res.data?.razorpayOrderId && res.data?.razorpayKeyId) {
+          const RazorpayCheckout = await loadRazorpayCheckout();
+          const storePayRes = await new Promise((resolve, reject) => {
+            let settled = false;
+            const settle = (cb, val) => {
+              if (settled) return;
+              settled = true;
+              cb(val);
+            };
+            const checkout = new RazorpayCheckout({
+              key: res.data.razorpayKeyId,
+              amount: res.data.amount,
+              currency: res.data.currency || "INR",
+              name: location.state?.storeName || "CitySpace Store",
+              description: "Store order payment",
+              order_id: res.data.razorpayOrderId,
+              prefill: {
+                name: trimmedName,
+                email: trimmedEmail,
+                contact: cleanPhone,
+              },
+              handler: async (response) => {
+                paymentCallbackStarted = true;
+                try {
+                  const verification = await verifyPayment(response);
+                  if (verification?.paymentStatus !== "SUCCESS") {
+                    throw new Error("Payment verification failed.");
+                  }
+                  settle(resolve, response);
+                } catch (err) {
+                  settle(reject, err);
+                }
+              },
+              modal: {
+                ondismiss: () =>
+                  settle(reject, new Error("Payment was cancelled. Your order was not confirmed.")),
+              },
+              theme: { color: "#ffc857" },
+            });
+            checkout.on("payment.failed", (resp) =>
+              settle(reject, new Error(resp?.error?.description || "Store payment failed."))
+            );
+            checkout.open();
+          });
+          razorpayPaymentId = storePayRes.razorpay_payment_id;
+          backendStatus = "CONFIRMED";
         }
       } else if (isPlayCheckout) {
         const bookingDetailsSummary = [
@@ -379,7 +439,9 @@ export default function PaymentPage() {
           state: billingState.trim(),
           bookingDetails: bookingDetailsSummary,
           bookingDate: bookingData?.bookingDateIso || bookingData?.bookingDate || experience?.date,
+          bookingTime: bookingData?.bookingTime || experience?.time,
           amount: totalAmount,
+          paymentMethod: selectedMethodId === "cod" ? "PAY_AT_VENUE" : selectedMethod.label,
         });
         if (playRes && (playRes.bookingId || playRes.id)) {
           backendBookingId = playRes.bookingId || playRes.id;
@@ -547,17 +609,6 @@ export default function PaymentPage() {
       state: {
         paymentMethod: selectedMethod.label,
         booking: bookingPayload,
-      },
-    });
-  };
-
-  const handleBackToGuests = () => {
-    navigate("/guestcount", {
-      state: {
-        experience,
-        guests,
-        bookingDate: bookingData?.bookingDate || experience.date,
-        bookingTime: bookingData?.bookingTime || experience.time,
       },
     });
   };
@@ -1272,24 +1323,6 @@ export default function PaymentPage() {
 
           {/* Action Buttons */}
           <div style={{ display: "flex", alignItems: "center", gap: "14px", flexWrap: "wrap" }}>
-            <button
-              type="button"
-              onClick={handleBackToGuests}
-              style={{
-                padding: "14px 28px",
-                borderRadius: "30px",
-                border: "1.5px solid rgba(24, 24, 27, 0.18)",
-                background: "#ffffff",
-                color: "#18181b",
-                fontSize: "14px",
-                fontWeight: 700,
-                cursor: "pointer",
-                transition: "all 0.2s cubic-bezier(0.16, 1, 0.3, 1)",
-              }}
-            >
-              ← Back to Guests
-            </button>
-
             <button
               type="button"
               disabled={isProcessing}

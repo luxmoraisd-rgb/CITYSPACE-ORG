@@ -1,4 +1,4 @@
-package app.Service.impl;
+package app.service.impl;
 
 import java.util.List;
 
@@ -8,7 +8,7 @@ import org.springframework.transaction.annotation.Transactional;
 import app.dao.TimeSlotDao;
 import app.dto.TimeSlotRequestDto;
 import app.dto.TimeSlotResponseDto;
-import app.Service.TimeSlotService;
+import app.service.TimeSlotService;
 
 @Service
 @Transactional

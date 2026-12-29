@@ -1,9 +1,8 @@
 import React, { useState, useEffect } from "react";
 import { useNavigate } from "react-router-dom";
-import ExploreSports from "./ExploreSports/ExploreSports";
 import CommonHeroBanner from "../common/CommonHeroBanner";
 import CategoryHeroBanner from "../common/CategoryHeroBanner";
-import Footer from "../footer/Footer";
+import Footer from "../home/Footer";
 import FavoriteButton from "../home/FavoriteButton";
 import Eventscard from "../events/Eventscard";
 import { useLocationContext } from "../home/LocationContext";
@@ -12,7 +11,6 @@ import { localizeVenues, localizeSportingEvents } from "../../utils/citySportsDa
 import { formatIsoOrDisplayDate } from "../../utils/eventSchedule";
 import {
   fetchAllVenues,
-  fetchExploreSports,
   fetchSportingEvents,
   fetchPlayBanner,
 } from "../../api/playApi";
@@ -27,9 +25,7 @@ export default function Playscreen() {
   const [rawVenues, setRawVenues] = useState([]);
   const [rawSportingEvents, setRawSportingEvents] = useState([]);
   const [allVenues, setAllVenues] = useState([]);
-  const [sportsList, setSportsList] = useState([]);
   const [sportingEvents, setSportingEvents] = useState([]);
-  const [selectedSport, setSelectedSport] = useState(null);
   const [selectedArea, setSelectedArea] = useState("");
   const [selectedAmenity, setSelectedAmenity] = useState("");
   const [isUnder5km, setIsUnder5km] = useState(false);
@@ -61,7 +57,7 @@ export default function Playscreen() {
   const [visibleCount, setVisibleCount] = useState(8);
   const navigate = useNavigate();
 
-  // Fetch Play venues, ExploreSports, SportingEvents and PlayBanner from backend via Axios
+  // Fetch Play venues, sporting events and banner from the backend.
   useEffect(() => {
     let cancelled = false;
 
@@ -69,9 +65,8 @@ export default function Playscreen() {
       try {
         setLoading(true);
         const locationOpts = { location: currentCity };
-        const [venuesRes, sportsRes, eventsRes, bannerRes] = await Promise.allSettled([
+        const [venuesRes, eventsRes, bannerRes] = await Promise.allSettled([
           fetchAllVenues(locationOpts),
-          fetchExploreSports(locationOpts),
           fetchSportingEvents(locationOpts),
           fetchPlayBanner(locationOpts),
         ]);
@@ -83,9 +78,6 @@ export default function Playscreen() {
           const localized = localizeVenues(venuesRes.value, currentCity);
           setAllVenues(localized);
           setVenues(localized);
-        }
-        if (sportsRes.status === "fulfilled" && Array.isArray(sportsRes.value) && sportsRes.value.length > 0) {
-          setSportsList(sportsRes.value);
         }
         if (eventsRes.status === "fulfilled" && Array.isArray(eventsRes.value) && eventsRes.value.length > 0) {
           setRawSportingEvents(eventsRes.value);
@@ -122,18 +114,6 @@ export default function Playscreen() {
         (v.sportName || "").toLowerCase().includes(q) ||
         (v.courts || "").toLowerCase().includes(q)
       );
-    }
-
-    if (selectedSport) {
-      const target = selectedSport.toLowerCase().trim();
-      filtered = filtered.filter((v) => {
-        const vSport = (v.sport || "").toLowerCase().trim();
-        if (vSport === target) return true;
-        if (Array.isArray(v.sports) && v.sports.map(s => s.toLowerCase()).includes(target)) {
-          return true;
-        }
-        return false;
-      });
     }
 
     if (isUnder5km) {
@@ -179,7 +159,7 @@ export default function Playscreen() {
 
     setVenues(filtered);
     setVisibleCount(8);
-  }, [selectedSport, selectedArea, selectedAmenity, isUnder5km, selectedCourtType, selectedDimension, sortBy, searchQuery, allVenues, currentCity]);
+  }, [selectedArea, selectedAmenity, isUnder5km, selectedCourtType, selectedDimension, sortBy, searchQuery, allVenues, currentCity]);
 
   const handleBookVenue = (venue) => {
     navigate(`/play/venue/${venue.id}`, {
@@ -217,20 +197,7 @@ export default function Playscreen() {
 
       <div className="play-page-container">
 
-        {/* Explore Sports Component */}
-        <ExploreSports
-          sports={sportsList}
-          selectedSport={selectedSport}
-          onSelectSport={(sportId) => {
-            if (sportId) {
-              navigate(`/play/venues?sport=${sportId}`, { state: { selectedSport: sportId } });
-            } else {
-              setSelectedSport(null);
-            }
-          }}
-        />
-
-        {/* Sporting Events near you (Directly below Explore Sports) */}
+        {/* Sporting Events near you */}
         {sportingEvents && sportingEvents.length > 0 && (
           <section className="sporting-events-section">
             <div className="section-header-row">
@@ -313,16 +280,23 @@ export default function Playscreen() {
             <div className="venues-title-row">
               <h2 className="section-main-title">All Sports Venues</h2>
             </div>
+            <button
+              type="button"
+              className="play-my-bookings-btn"
+              onClick={() => navigate("/play/my-bookings")}
+            >
+              View My Bookings
+              <span aria-hidden="true">→</span>
+            </button>
           </div>
 
           {/* Clear button (shown only when a filter is active) */}
-          {(selectedSport || isUnder5km || searchQuery || sortBy || selectedCourtType || selectedDimension || selectedArea || selectedAmenity) && (
+          {(isUnder5km || searchQuery || sortBy || selectedCourtType || selectedDimension || selectedArea || selectedAmenity) && (
             <div className="venues-filter-bar">
               <button
                 type="button"
                 className="district-clear-all-btn"
                 onClick={() => {
-                  setSelectedSport(null);
                   setIsUnder5km(false);
                   setSearchQuery("");
                   setSortBy("");
@@ -347,7 +321,6 @@ export default function Playscreen() {
                 type="button"
                 className="reset-filter-btn"
                 onClick={() => {
-                  setSelectedSport(null);
                   setIsUnder5km(false);
                 }}
               >
@@ -358,9 +331,6 @@ export default function Playscreen() {
             <>
               <div className="district-venues-grid">
                 {venues.slice(0, visibleCount).map((venue) => {
-                  const slotText = venue.nextSlot
-                    ? `Next Slot: ${venue.nextSlot}`
-                    : venue.todayHoursLabel || venue.timing || "";
                   const favoriteItem = {
                     id: `experience:${venue.id}`,
                     eventId: venue.id,
@@ -380,7 +350,6 @@ export default function Playscreen() {
                       id={venue.id}
                       title={venue.title || venue.name}
                       location={`${venue.location || "Chennai"}${venue.distance ? ` • ${venue.distance} km` : ""}`}
-                      date={slotText}
                       price={venue.price || `₹${venue.priceNum || 500} / hr`}
                       image={venue.image || venue.images?.[0]}
                       fallbackImage={playBannerImg}
@@ -390,7 +359,7 @@ export default function Playscreen() {
                       actionText="Book Arena"
                       targetRoute={`/play/venue/${venue.id}`}
                       priceLabel="STARTING FROM"
-                      showDateChip={Boolean(slotText)}
+                      showDateChip={false}
                       favoriteItem={favoriteItem}
                       onCardClick={() => handleBookVenue(venue)}
                       onActionClick={() => handleBookVenue(venue)}

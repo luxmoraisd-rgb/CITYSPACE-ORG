@@ -1,4 +1,4 @@
-package app.Service.impl;
+package app.service.impl;
 
 import java.math.BigDecimal;
 import java.time.LocalDateTime;
@@ -17,7 +17,7 @@ import app.dto.DirectBookingProduct;
 import app.dto.DirectBookingRequest;
 import app.exception.InsufficientQuantityException;
 import app.exception.ResourceNotFoundException;
-import app.Service.BookingService;
+import app.service.BookingService;
 
 @Service
 public class BookingServiceImpl implements BookingService {

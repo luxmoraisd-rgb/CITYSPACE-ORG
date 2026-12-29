@@ -129,7 +129,7 @@ public class UserDiningDaoImpl implements UserDiningDao {
     @Value("${event.getReviews}")
     private String getReviewsQuery;
 
-    @Value("${event.getRestaurantDetails}")
+    @Value("${event.getRestaurantDetailsByVendorId}")
     private String getRestaurantDetailsQuery;
 
     @Value("${booking.getEventForBooking}")
@@ -143,6 +143,9 @@ public class UserDiningDaoImpl implements UserDiningDao {
 
     @Value("${dining.getRestaurantDetails}")
     private String getDiningRestaurantDetailsQuery;
+
+    @Value("${dining.getBookingsByVendor}")
+    private String getDiningBookingsByVendorQuery;
 
     @Value("${dining.getSeatingZones}")
     private String getSeatingZonesQuery;
@@ -158,6 +161,15 @@ public class UserDiningDaoImpl implements UserDiningDao {
 
     @Value("${user.getActiveUserByEmail}")
     private String getActiveUserByEmailQuery;
+
+    @Value("${user.getActiveUserAuthIdByEmail}")
+    private String getActiveUserAuthIdByEmailQuery;
+
+    @Value("${user.getByEmail}")
+    private String getUserByEmailQuery;
+
+    @Value("${user.create}")
+    private String createUserQuery;
 
 
     // =====================================================
@@ -502,12 +514,12 @@ public class UserDiningDaoImpl implements UserDiningDao {
     // RESTAURANT DETAILS
   
     @Override
-    public RestaurantDetails getRestaurantDetails(String eventId) {
+    public RestaurantDetails getRestaurantDetailsByVendorId(String vendorId) {
 
         List<RestaurantDetails> details = jdbcTemplate.query(
                 getRestaurantDetailsQuery,
                 restaurantDetailsRowMapper,
-                eventId
+                vendorId
         );
 
         return details.isEmpty() ? null : details.get(0);
@@ -612,6 +624,18 @@ public class UserDiningDaoImpl implements UserDiningDao {
         );
     }
 
+    @Override
+    public List<Map<String, Object>> getDiningBookingsByVendor(String vendorId) {
+        if (vendorId == null || vendorId.isBlank()) {
+            return List.of();
+        }
+
+        return jdbcTemplate.queryForList(
+                getDiningBookingsByVendorQuery,
+                vendorId.trim()
+        );
+    }
+
 
     // =====================================================
     // USER METHODS
@@ -643,6 +667,44 @@ public class UserDiningDaoImpl implements UserDiningDao {
         );
 
         return users.isEmpty() ? null : users.get(0);
+    }
+
+    @Override
+    public User getOrCreateActiveUserByEmail(String email) {
+        if (email == null || email.isBlank()) {
+            return null;
+        }
+
+        String normalizedEmail = email.trim();
+        List<Long> authIds = jdbcTemplate.queryForList(
+                getActiveUserAuthIdByEmailQuery,
+                Long.class,
+                normalizedEmail
+        );
+        if (authIds.isEmpty()) {
+            return null;
+        }
+
+        User activeUser = getActiveUserByEmail(normalizedEmail);
+        if (activeUser != null) {
+            return activeUser;
+        }
+
+        List<User> existingUsers = jdbcTemplate.query(
+                getUserByEmailQuery,
+                userRowMapper,
+                normalizedEmail
+        );
+        if (!existingUsers.isEmpty()) {
+            return null;
+        }
+
+        jdbcTemplate.update(
+                createUserQuery,
+                authIds.get(0)
+        );
+
+        return getActiveUserByEmail(normalizedEmail);
     }
 }
 

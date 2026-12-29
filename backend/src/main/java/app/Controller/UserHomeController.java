@@ -1,4 +1,4 @@
-package app.Controller;
+package app.controller;
 
 
 import org.springframework.beans.factory.annotation.Autowired;
@@ -15,8 +15,7 @@ import org.springframework.web.bind.annotation.RestController;
 
 
 import app.dto.HomeResponse;
-
-import app.Service.impl.UserHomeServiceImpl;
+import app.service.impl.UserHomeServiceImpl;
 
 
 

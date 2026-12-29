@@ -2,6 +2,7 @@
 package app.dao;
 
 import java.util.List;
+import java.util.Map;
 import java.util.Optional;
 
 import app.dto.PlayBookingRequest;
@@ -14,6 +15,10 @@ public interface PlayBookingDao {
     Optional<PlayBookingResponse> findByBookingId(String bookingId);
 
     List<PlayBookingResponse> findByUserId(String userId);
+
+    List<Map<String, Object>> findByVendorId(String vendorId);
+
+    List<Map<String, Object>> findAvailabilityByVendorId(String vendorId);
 
     int cancelBooking(String bookingId);
 

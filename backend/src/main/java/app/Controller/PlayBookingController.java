@@ -2,6 +2,7 @@
 package app.controller;
 
 import java.util.List;
+import java.util.Map;
 
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
@@ -9,6 +10,7 @@ import org.springframework.web.bind.annotation.*;
 
 import app.dto.PlayBookingRequest;
 import app.dto.PlayBookingResponse;
+import app.dto.PlayBookingAvailabilityResponse;
 import app.service.PlayBookingService;
 
 @RestController
@@ -50,6 +52,25 @@ public class PlayBookingController {
 
         return ResponseEntity.ok(
             playBookingService.getBookingsByUserId(userId)
+        );
+    }
+
+    // GET BOOKINGS BY VENDOR ID
+    @GetMapping("/vendor/{vendorId}")
+    public ResponseEntity<List<Map<String, Object>>> getBookingsByVendorId(
+            @PathVariable String vendorId) {
+
+        return ResponseEntity.ok(
+            playBookingService.getBookingsByVendorId(vendorId)
+        );
+    }
+
+    @GetMapping("/vendor/{vendorId}/availability")
+    public ResponseEntity<List<PlayBookingAvailabilityResponse>> getBookingAvailabilityByVendorId(
+            @PathVariable String vendorId) {
+
+        return ResponseEntity.ok(
+            playBookingService.getBookingAvailabilityByVendorId(vendorId)
         );
     }
 

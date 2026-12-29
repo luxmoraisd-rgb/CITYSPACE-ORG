@@ -177,6 +177,92 @@ function CityLandmarkVector({ name }) {
           <path d="M 28 48 V 40 A 4 4 0 0 1 36 40 V 48 Z" fill="#713f12" />
         </svg>
       );
+    case "Pune":
+      return (
+        <svg viewBox="0 0 64 64" className="city-svg-badge" aria-label="Shaniwar Wada, Pune">
+          <rect width="64" height="64" rx="32" fill="#fff7ed" />
+          <path d="M 10 52 V 28 L 18 22 L 26 28 V 52 Z" fill="#c2410c" />
+          <path d="M 38 52 V 28 L 46 22 L 54 28 V 52 Z" fill="#c2410c" />
+          <path d="M 16 52 V 31 L 32 23 L 48 31 V 52 Z" fill="#ea580c" />
+          <path d="M 12 28 H 52 V 23 H 48 V 20 H 43 V 23 H 37 V 19 H 32 V 23 H 26 V 20 H 21 V 23 H 16 V 20 H 12 Z" fill="#9a3412" />
+          <path d="M 25 52 V 39 A 7 7 0 0 1 39 39 V 52 Z" fill="#7c2d12" />
+          <rect x="17" y="34" width="4" height="6" rx="1" fill="#ffedd5" />
+          <rect x="43" y="34" width="4" height="6" rx="1" fill="#ffedd5" />
+          <rect x="29" y="28" width="6" height="3" rx="1.5" fill="#fed7aa" />
+        </svg>
+      );
+    case "Surat":
+      return (
+        <svg viewBox="0 0 64 64" className="city-svg-badge" aria-label="Surat Castle">
+          <rect width="64" height="64" rx="32" fill="#ecfeff" />
+          <path d="M 8 49 Q 20 45 32 49 T 56 49" stroke="#38bdf8" strokeWidth="2" fill="none" />
+          <path d="M 8 54 Q 20 50 32 54 T 56 54" stroke="#7dd3fc" strokeWidth="2" fill="none" />
+          <path d="M 13 48 V 29 H 19 V 25 H 24 V 29 H 40 V 25 H 45 V 29 H 51 V 48 Z" fill="#b45309" />
+          <path d="M 20 29 V 20 L 25 16 L 30 20 V 29 Z" fill="#d97706" />
+          <path d="M 34 29 V 18 L 40 13 L 46 18 V 29 Z" fill="#c2410c" />
+          <path d="M 25 48 V 38 A 7 7 0 0 1 39 38 V 48 Z" fill="#78350f" />
+          <rect x="22" y="32" width="4" height="6" rx="1" fill="#ffedd5" />
+          <rect x="41" y="32" width="4" height="6" rx="1" fill="#ffedd5" />
+          <circle cx="40" cy="12" r="1.5" fill="#f59e0b" />
+        </svg>
+      );
+    case "Lucknow":
+      return (
+        <svg viewBox="0 0 64 64" className="city-svg-badge" aria-label="Rumi Darwaza, Lucknow">
+          <rect width="64" height="64" rx="32" fill="#f0fdfa" />
+          <path d="M 14 52 V 30 Q 14 18 25 16 L 25 11 L 32 7 L 39 11 L 39 16 Q 50 18 50 30 V 52 Z" fill="#0f766e" />
+          <path d="M 20 52 V 31 Q 20 22 32 21 Q 44 22 44 31 V 52 Z" fill="#ccfbf1" />
+          <path d="M 25 52 V 36 A 7 10 0 0 1 39 36 V 52 Z" fill="#115e59" />
+          <path d="M 24 20 Q 32 16 40 20" stroke="#fbbf24" strokeWidth="2" fill="none" />
+          <circle cx="32" cy="13" r="2" fill="#fbbf24" />
+          <path d="M 10 52 H 54" stroke="#134e4a" strokeWidth="3" strokeLinecap="round" />
+          <circle cx="21" cy="28" r="1.5" fill="#fef3c7" />
+          <circle cx="43" cy="28" r="1.5" fill="#fef3c7" />
+        </svg>
+      );
+    case "Chandigarh":
+      return (
+        <svg viewBox="0 0 64 64" className="city-svg-badge" aria-label="Rock Garden, Chandigarh">
+          <rect width="64" height="64" rx="32" fill="#f5f3ff" />
+          <path d="M 8 51 Q 20 47 32 51 T 56 51" stroke="#38bdf8" strokeWidth="2" fill="none" />
+          <path d="M 13 47 L 18 37 L 25 39 L 28 31 L 35 33 L 39 24 L 47 28 L 52 47 Z" fill="#6b7280" />
+          <path d="M 18 37 L 24 30 L 30 33 L 32 25 L 39 28 L 42 21 L 48 27 L 46 34 L 39 36 L 37 43 L 28 41 L 25 47 Z" fill="#9ca3af" />
+          <circle cx="24" cy="35" r="1.5" fill="#374151" />
+          <circle cx="39" cy="32" r="1.5" fill="#374151" />
+          <path d="M 27 39 Q 32 43 37 39" stroke="#374151" strokeWidth="1.5" fill="none" strokeLinecap="round" />
+          <circle cx="15" cy="24" r="2" fill="#a78bfa" />
+          <circle cx="51" cy="18" r="2" fill="#c4b5fd" />
+        </svg>
+      );
+    case "Goa":
+      return (
+        <svg viewBox="0 0 64 64" className="city-svg-badge" aria-label="Basilica of Bom Jesus, Goa">
+          <rect width="64" height="64" rx="32" fill="#fff7ed" />
+          <path d="M 15 52 V 24 L 32 14 L 49 24 V 52 Z" fill="#9a3412" />
+          <path d="M 20 52 V 27 L 32 20 L 44 27 V 52 Z" fill="#c2410c" />
+          <path d="M 27 52 V 39 A 5 7 0 0 1 37 39 V 52 Z" fill="#7c2d12" />
+          <path d="M 22 32 A 3 4 0 0 1 28 32 V 39 H 22 Z" fill="#ffedd5" />
+          <path d="M 36 32 A 3 4 0 0 1 42 32 V 39 H 36 Z" fill="#ffedd5" />
+          <path d="M 29 18 V 10 H 35 V 18 Z" fill="#9a3412" />
+          <path d="M 32 7 V 15 M 29 10 H 35" stroke="#fbbf24" strokeWidth="1.8" strokeLinecap="round" />
+          <path d="M 12 52 H 52" stroke="#7c2d12" strokeWidth="3" strokeLinecap="round" />
+        </svg>
+      );
+    case "Varanasi":
+      return (
+        <svg viewBox="0 0 64 64" className="city-svg-badge" aria-label="Ganga Ghats, Varanasi">
+          <rect width="64" height="64" rx="32" fill="#eff6ff" />
+          <path d="M 8 51 Q 18 47 28 51 T 48 51 T 64 51" stroke="#38bdf8" strokeWidth="2" fill="none" />
+          <path d="M 8 55 Q 18 51 28 55 T 48 55 T 64 55" stroke="#7dd3fc" strokeWidth="2" fill="none" />
+          <path d="M 11 47 V 42 H 18 V 37 H 25 V 32 H 32 V 28 H 52 V 47 Z" fill="#d97706" />
+          <path d="M 35 28 V 20 L 42 13 L 49 20 V 28 Z" fill="#b45309" />
+          <path d="M 38 19 H 46 M 40 15 H 44" stroke="#fbbf24" strokeWidth="1.5" strokeLinecap="round" />
+          <path d="M 39 47 V 36 A 3 4 0 0 1 45 36 V 47 Z" fill="#7c2d12" />
+          <path d="M 12 42 H 25 M 19 37 H 32 M 26 32 H 35" stroke="#ffedd5" strokeWidth="1.5" />
+          <circle cx="17" cy="24" r="2" fill="#f59e0b" />
+          <path d="M 17 26 V 31" stroke="#92400e" strokeWidth="1.5" strokeLinecap="round" />
+        </svg>
+      );
     default:
       return (
         <svg viewBox="0 0 64 64" className="city-svg-badge" aria-label={name}>

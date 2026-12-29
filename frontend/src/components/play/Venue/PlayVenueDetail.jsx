@@ -2,9 +2,16 @@
 import React, { useEffect, useState, useRef, useMemo } from "react";
 import { createPortal } from "react-dom";
 import { useLocation, useNavigate, useParams } from "react-router-dom";
-import { fetchVenueById, fetchPlayVenueReviews } from "../../../api/playApi";
+import {
+  fetchPlayVendorAvailability,
+  fetchVenueById,
+  fetchPlayVenueReviews,
+  isPlayTimeSlotConfirmedBooked,
+  markConfirmedPlayVendorSlots,
+} from "../../../api/playApi";
 import ReviewsSection from "../../common/ReviewsSection";
 import { isUserLoggedIn, requireAuthForBooking } from "../../../utils/authCheck";
+import { isSlotStartPast } from "../../../utils/playSlotTime";
 import playBannerImg from "../../../Assets/play banner.jpg";
 import "./PlayVenueDetail.css";
 
@@ -122,6 +129,20 @@ const computeSlotDurationHours = (startHHMM, endHHMM) => {
   return diffMins > 0 ? Math.max(1, Math.round((diffMins / 60) * 10) / 10) : 1;
 };
 
+const isVendorSlotUnavailable = (slot) =>
+  slot.isConfirmedBooked === true ||
+  slot.availability === false ||
+  ["FALSE", "0", "UNAVAILABLE", "BOOKED", "INACTIVE"].includes(
+    String(slot.availability ?? "").trim().toUpperCase()
+  );
+
+const formatStartHourForAvailability = (startHour) => {
+  const totalMinutes = Math.round(Number(startHour) * 60);
+  const hour = Math.floor(totalMinutes / 60) % 24;
+  const minutes = totalMinutes % 60;
+  return `${String(hour).padStart(2, "0")}:${String(minutes).padStart(2, "0")}`;
+};
+
 // Slot period tabs & timelines matching design specification
 const SLOT_PERIODS = [
   { id: "twilight", label: "Twilight", icon: "" },
@@ -137,15 +158,15 @@ const PERIOD_TIMELINES = {
       slots: [
         { id: "tw-1", startHour: 5, label: "05:00 AM - 06:00 AM", isBooked: false },
         { id: "tw-2", startHour: 6, label: "06:00 AM - 07:00 AM", isBooked: false },
-        { id: "tw-3", startHour: 7, label: "07:00 AM - 08:00 AM", isBooked: true },
+        { id: "tw-3", startHour: 7, label: "07:00 AM - 08:00 AM", isBooked: false },
       ],
     },
     row2: {
       markers: ["9 pm", "10 pm", "11 pm", "12 am"],
       slots: [
-        { id: "tw-4", startHour: 21, label: "09:00 PM - 10:00 PM", isBooked: true },
+        { id: "tw-4", startHour: 21, label: "09:00 PM - 10:00 PM", isBooked: false },
         { id: "tw-5", startHour: 22, label: "10:00 PM - 11:00 PM", isBooked: false },
-        { id: "tw-6", startHour: 23, label: "11:00 PM - 12:00 AM", isBooked: true },
+        { id: "tw-6", startHour: 23, label: "11:00 PM - 12:00 AM", isBooked: false },
       ],
     },
   },
@@ -153,7 +174,7 @@ const PERIOD_TIMELINES = {
     row1: {
       markers: ["6 am", "7 am", "8 am", "9 am"],
       slots: [
-        { id: "mo-1", startHour: 6, label: "06:00 AM - 07:00 AM", isBooked: true },
+        { id: "mo-1", startHour: 6, label: "06:00 AM - 07:00 AM", isBooked: false },
         { id: "mo-2", startHour: 7, label: "07:00 AM - 08:00 AM", isBooked: false },
         { id: "mo-3", startHour: 8, label: "08:00 AM - 09:00 AM", isBooked: false },
       ],
@@ -162,8 +183,8 @@ const PERIOD_TIMELINES = {
       markers: ["9 am", "10 am", "11 am", "12 pm"],
       slots: [
         { id: "mo-4", startHour: 9, label: "09:00 AM - 10:00 AM", isBooked: false },
-        { id: "mo-5", startHour: 10, label: "10:00 AM - 11:00 AM", isBooked: true },
-        { id: "mo-6", startHour: 11, label: "11:00 AM - 12:00 PM", isBooked: true },
+        { id: "mo-5", startHour: 10, label: "10:00 AM - 11:00 AM", isBooked: false },
+        { id: "mo-6", startHour: 11, label: "11:00 AM - 12:00 PM", isBooked: false },
       ],
     },
   },
@@ -172,16 +193,16 @@ const PERIOD_TIMELINES = {
       markers: ["12 pm", "1 pm", "2 pm", "3 pm"],
       slots: [
         { id: "no-1", startHour: 12, label: "12:00 PM - 01:00 PM", isBooked: false },
-        { id: "no-2", startHour: 13, label: "01:00 PM - 02:00 PM", isBooked: true },
-        { id: "no-3", startHour: 14, label: "02:00 PM - 03:00 PM", isBooked: true },
+        { id: "no-2", startHour: 13, label: "01:00 PM - 02:00 PM", isBooked: false },
+        { id: "no-3", startHour: 14, label: "02:00 PM - 03:00 PM", isBooked: false },
       ],
     },
     row2: {
       markers: ["3 pm", "4 pm", "5 pm", "6 pm"],
       slots: [
-        { id: "no-4", startHour: 15, label: "03:00 PM - 04:00 PM", isBooked: true },
-        { id: "no-5", startHour: 16, label: "04:00 PM - 05:00 PM", isBooked: true },
-        { id: "no-6", startHour: 17, label: "05:00 PM - 06:00 PM", isBooked: true },
+        { id: "no-4", startHour: 15, label: "03:00 PM - 04:00 PM", isBooked: false },
+        { id: "no-5", startHour: 16, label: "04:00 PM - 05:00 PM", isBooked: false },
+        { id: "no-6", startHour: 17, label: "05:00 PM - 06:00 PM", isBooked: false },
       ],
     },
   },
@@ -191,15 +212,15 @@ const PERIOD_TIMELINES = {
       slots: [
         { id: "ev-1", startHour: 18, label: "06:00 PM - 07:00 PM", isBooked: false },
         { id: "ev-2", startHour: 19, label: "07:00 PM - 08:00 PM", isBooked: false },
-        { id: "ev-3", startHour: 20, label: "08:00 PM - 09:00 PM", isBooked: true },
+        { id: "ev-3", startHour: 20, label: "08:00 PM - 09:00 PM", isBooked: false },
       ],
     },
     row2: {
       markers: ["9 pm", "10 pm", "11 pm", "12 am"],
       slots: [
         { id: "ev-4", startHour: 21, label: "09:00 PM - 10:00 PM", isBooked: false },
-        { id: "ev-5", startHour: 22, label: "10:00 PM - 11:00 PM", isBooked: true },
-        { id: "ev-6", startHour: 23, label: "11:00 PM - 12:00 AM", isBooked: true },
+        { id: "ev-5", startHour: 22, label: "10:00 PM - 11:00 PM", isBooked: false },
+        { id: "ev-6", startHour: 23, label: "11:00 PM - 12:00 AM", isBooked: false },
       ],
     },
   },
@@ -252,6 +273,7 @@ export default function PlayVenueDetail() {
 
   const stateVenue = location.state?.venue || location.state?.event || location.state?.experience || null;
   const [venue, setVenue] = useState(stateVenue || null);
+  const [confirmedBookings, setConfirmedBookings] = useState([]);
   const [loading, setLoading] = useState(!stateVenue && Boolean(cleanId));
   const [isFullscreenModalOpen, setIsFullscreenModalOpen] = useState(false);
   const [showMapPreview, setShowMapPreview] = useState(false);
@@ -297,6 +319,7 @@ export default function PlayVenueDetail() {
   const [activeSlotPeriod, setActiveSlotPeriod] = useState("noon"); // Default "noon" matching reference image
   const [activePhotoIdx, setActivePhotoIdx] = useState(0);
   const [selectedCourtId, setSelectedCourtId] = useState(null);
+  const [currentTimeMs, setCurrentTimeMs] = useState(() => Date.now());
   const hasAutoSelectedVendorDateRef = useRef(false);
 
   // Month Calendar view state
@@ -345,6 +368,10 @@ export default function PlayVenueDetail() {
 
   // Center clicked date in horizontal view
   const handleSelectDate = (item, e) => {
+    if (!item?.dateObj) return;
+    const today = new Date();
+    today.setHours(0, 0, 0, 0);
+    if (item.dateObj < today) return;
     setSelectedDate(item);
     setSelectedStartHour(null);
     setSelectedSlotText("");
@@ -384,7 +411,7 @@ export default function PlayVenueDetail() {
 
   // Slot toggle handler
   const handleToggleSlot = (slot) => {
-    if (slot.isBooked) return;
+    if (isFallbackSlotBooked(slot) || isSlotStartPast(slot.startHour, selectedDateISO)) return;
     if (selectedStartHour === slot.startHour) {
       setSelectedStartHour(null);
       setSelectedSlotText("");
@@ -423,6 +450,23 @@ export default function PlayVenueDetail() {
     return `${yyyy}-${mm}-${dd}`;
   }, [selectedDate]);
 
+  const isFallbackSlotBooked = (slot) =>
+    slot.isBooked ||
+    isPlayTimeSlotConfirmedBooked(
+      {
+        slotDate: selectedDateISO,
+        startTime: formatStartHourForAvailability(slot.startHour),
+        courtName: selectedCourt?.courtName,
+      },
+      confirmedBookings
+    );
+
+  const getAvailabilityAwareTimelineSlots = (slots) =>
+    slots.map((slot) => ({
+      ...slot,
+      isBooked: isFallbackSlotBooked(slot),
+    }));
+
   const vendorCourtSlots = useMemo(() => {
     const all = Array.isArray(venue?.vendorTimeSlots) ? venue.vendorTimeSlots : [];
     if (all.length === 0) return [];
@@ -433,13 +477,22 @@ export default function PlayVenueDetail() {
 
   const vendorSlotsForSelection = useMemo(() => {
     if (vendorCourtSlots.length === 0) return [];
+    const todayISO = (() => {
+      const d = new Date();
+      return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
+    })();
     return selectedDateISO
-      ? vendorCourtSlots.filter((s) => String(s.slotDate || "").slice(0, 10) === selectedDateISO)
-      : vendorCourtSlots;
-  }, [vendorCourtSlots, selectedDateISO]);
+      ? vendorCourtSlots
+          .filter((s) => String(s.slotDate || "").slice(0, 10) === selectedDateISO)
+          .filter((s) => String(s.slotDate || "").slice(0, 10) >= todayISO)
+          .filter((s) => !isSlotStartPast(s.startTime, selectedDateISO, currentTimeMs))
+      : [];
+  }, [vendorCourtSlots, selectedDateISO, currentTimeMs]);
 
   const availableVendorDates = useMemo(() => {
     if (vendorCourtSlots.length === 0) return [];
+    const today = new Date();
+    today.setHours(0, 0, 0, 0);
     const dateSet = new Set(
       vendorCourtSlots
         .map((s) => String(s.slotDate || "").slice(0, 10))
@@ -451,7 +504,12 @@ export default function PlayVenueDetail() {
         const iso = `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
         return { item, idx, iso };
       })
-      .filter((entry) => dateSet.has(entry.iso));
+      .filter((entry) => entry.item.dateObj >= today)
+      .filter((entry) => dateSet.has(entry.iso))
+      .filter((entry) => vendorCourtSlots.some((s) =>
+        String(s.slotDate || "").slice(0, 10) === entry.iso &&
+        !isSlotStartPast(s.startTime, entry.iso)
+      ));
   }, [vendorCourtSlots, upcomingDates]);
 
   useEffect(() => {
@@ -470,6 +528,12 @@ export default function PlayVenueDetail() {
   const selectedSlot =
     selectedSlotText ||
     (selectedStartHour !== null ? formatSlotRange(selectedStartHour, durationHours) : "");
+  const hasSelectedSlotPassed = (nowMs) =>
+    Boolean(selectedVendorSlot && selectedDateISO &&
+      isSlotStartPast(selectedVendorSlot.startTime, selectedDateISO, nowMs)) ||
+    Boolean(selectedStartHour !== null && selectedDateISO &&
+      isSlotStartPast(selectedStartHour, selectedDateISO, nowMs));
+  const selectedSlotIsPast = hasSelectedSlotPassed(currentTimeMs);
 
   // Price calculations based on duration, selected date/hour (weekend/peak), and selected vendor slot
   const basePriceNum = Number(selectedCourt?.pricePerHour || venue?.priceNum || 800);
@@ -486,6 +550,11 @@ export default function PlayVenueDetail() {
     selectedVendorSlot?.price != null && Number(selectedVendorSlot.price) > 0
       ? Number(selectedVendorSlot.price)
       : getCourtEffectiveHourlyPrice(selectedStartHour) * durationHours;
+
+  useEffect(() => {
+    const timerId = setInterval(() => setCurrentTimeMs(Date.now()), 10000);
+    return () => clearInterval(timerId);
+  }, []);
 
   // Fetch venue and live reviews from backend via Axios
   useEffect(() => {
@@ -549,6 +618,74 @@ export default function PlayVenueDetail() {
     };
   }, [cleanId, stateVenue]);
 
+  const playVendorId = venue?.vendorId || venue?.id;
+
+  useEffect(() => {
+    if (!playVendorId) return undefined;
+
+    let active = true;
+    let requestInProgress = false;
+    const refreshAvailability = async () => {
+      if (requestInProgress) return;
+      requestInProgress = true;
+      try {
+        const confirmedBookings = await fetchPlayVendorAvailability(playVendorId);
+        if (active) {
+          setConfirmedBookings((previousBookings) => {
+            const nextKeys = new Set(
+              confirmedBookings.map(
+                (booking) =>
+                  `${booking.bookingDate}|${booking.courtName}|${booking.bookingTime}`
+              )
+            );
+            const hasSameBookings =
+              previousBookings.length === confirmedBookings.length &&
+              previousBookings.every((booking) =>
+                nextKeys.has(
+                  `${booking.bookingDate}|${booking.courtName}|${booking.bookingTime}`
+                )
+              );
+            return hasSameBookings ? previousBookings : confirmedBookings;
+          });
+          setVenue((prev) => {
+            if (!prev) return prev;
+            const currentSlots = prev.vendorTimeSlots || [];
+            if (currentSlots.length === 0) return prev;
+            const updatedSlots = markConfirmedPlayVendorSlots(
+              currentSlots,
+              confirmedBookings
+            );
+            const availabilityChanged = currentSlots.some(
+              (slot, index) =>
+                slot.isConfirmedBooked !== updatedSlots[index]?.isConfirmedBooked
+            );
+            return availabilityChanged
+              ? { ...prev, vendorTimeSlots: updatedSlots }
+              : prev;
+          });
+        }
+      } catch (requestError) {
+        console.error("Could not refresh Play slot availability:", requestError);
+      } finally {
+        requestInProgress = false;
+      }
+    };
+    const handleVisibilityChange = () => {
+      if (document.visibilityState === "visible") refreshAvailability();
+    };
+
+    refreshAvailability();
+    const intervalId = window.setInterval(refreshAvailability, 15000);
+    window.addEventListener("focus", refreshAvailability);
+    document.addEventListener("visibilitychange", handleVisibilityChange);
+    return () => {
+      active = false;
+      window.clearInterval(intervalId);
+      window.removeEventListener("focus", refreshAvailability);
+      document.removeEventListener("visibilitychange", handleVisibilityChange);
+    };
+  }, [playVendorId]);
+
   // Backspace key navigation back to venues
   useEffect(() => {
     const handleKeyDown = (e) => {
@@ -576,6 +713,14 @@ export default function PlayVenueDetail() {
     window.addEventListener("keydown", handleLightboxKeys);
     return () => window.removeEventListener("keydown", handleLightboxKeys);
   }, [isFullscreenModalOpen]);
+
+  const singleImage = useMemo(() => {
+    if (Array.isArray(venue?.images) && venue.images.length > 0) {
+      return venue.images[activePhotoIdx] || venue.images[0];
+    }
+    if (venue?.image && typeof venue.image === "string") return venue.image;
+    return "";
+  }, [venue?.image, venue?.images, activePhotoIdx]);
 
   if (loading) {
     return (
@@ -616,21 +761,38 @@ export default function PlayVenueDetail() {
   const sportKey = venue.sport || "default";
   const defaultList = SPORT_FALLBACK_IMAGES[sportKey] || SPORT_FALLBACK_IMAGES.default;
 
-  const singleImage = useMemo(() => {
-    if (Array.isArray(venue.images) && venue.images.length > 0) {
-      return venue.images[activePhotoIdx] || venue.images[0];
-    }
-    if (venue.image && typeof venue.image === "string") return venue.image;
-    return "";
-  }, [venue.image, venue.images, activePhotoIdx]);
-
   const displayTags =
     Array.isArray(venue.tags) && venue.tags.length > 0
       ? venue.tags
       : [venue.sportName || "Sports"];
 
   // Proceed to Play payment/checkout with selected court, date, duration, slot, and price
-  const handleProceedBooking = () => {
+  const handleProceedBooking = async () => {
+    if (hasSelectedSlotPassed(Date.now())) {
+      setToastMessage("This slot has already started. Please select a future slot.");
+      setTimeout(() => setToastMessage(""), 3500);
+      return;
+    }
+    const refreshedSelectedSlot = selectedVendorSlot
+      ? vendorCourtSlots.find(
+          (slot) => String(slot.slotId) === String(selectedVendorSlot.slotId)
+        )
+      : null;
+    const fallbackSelectionIsBooked =
+      !selectedVendorSlot &&
+      selectedStartHour !== null &&
+      isFallbackSlotBooked({ startHour: selectedStartHour });
+    if (
+      (refreshedSelectedSlot && isVendorSlotUnavailable(refreshedSelectedSlot)) ||
+      fallbackSelectionIsBooked
+    ) {
+      setSelectedVendorSlot(null);
+      setSelectedSlotText("");
+      setSelectedStartHour(null);
+      setToastMessage("This slot was just booked. Please select another slot.");
+      setTimeout(() => setToastMessage(""), 3500);
+      return;
+    }
     if (!selectedSlot) {
       setToastMessage("Please select an available time slot to proceed.");
       setTimeout(() => setToastMessage(""), 3500);
@@ -642,6 +804,31 @@ export default function PlayVenueDetail() {
       return;
     }
     const vendorIdVal = venue.vendorId || venue.id;
+    if (vendorIdVal) {
+      try {
+        const latestBookings = await fetchPlayVendorAvailability(vendorIdVal);
+        const slotToVerify = selectedVendorSlot || {
+          slotDate: selectedDateISO,
+          startTime: formatStartHourForAvailability(selectedStartHour),
+          courtName: selectedCourt?.courtName,
+        };
+        if (isPlayTimeSlotConfirmedBooked(slotToVerify, latestBookings)) {
+          setSelectedVendorSlot(null);
+          setSelectedSlotText("");
+          setSelectedStartHour(null);
+          setConfirmedBookings(latestBookings);
+          setToastMessage("This slot was just booked. Please select another slot.");
+          setTimeout(() => setToastMessage(""), 3500);
+          return;
+        }
+        setConfirmedBookings(latestBookings);
+      } catch (requestError) {
+        console.error("Could not verify Play slot availability:", requestError);
+        setToastMessage("Could not verify this slot. Please try again.");
+        setTimeout(() => setToastMessage(""), 3500);
+        return;
+      }
+    }
     const bookingTimeLabel = `${selectedSlot} (${durationHours} hr${durationHours > 1 ? "s" : ""})`;
     const bookingPayload = {
       experience: {
@@ -1009,13 +1196,15 @@ export default function PlayVenueDetail() {
                   <div className="play-vendor-slots-header">
                     <span className="play-vendor-slots-title">Available Slots</span>
                     <span className="play-vendor-slots-count">
-                      {vendorSlotsForSelection.length} {vendorSlotsForSelection.length === 1 ? "slot" : "slots"}
+                      {vendorSlotsForSelection.filter((slot) => !isVendorSlotUnavailable(slot)).length} available
                     </span>
                   </div>
                   <div className="play-vendor-slots-grid">
                     {vendorSlotsForSelection.map((slot) => {
                       const label = `${formatHHMMTo12Hr(slot.startTime)} - ${formatHHMMTo12Hr(slot.endTime)}`;
-                      const isBooked = String(slot.availability || "").toLowerCase() !== "available";
+                      const isBooked = isVendorSlotUnavailable(slot);
+                      const isExpired = isSlotStartPast(slot.startTime, selectedDateISO, currentTimeMs);
+                      const isUnavailable = isBooked || isExpired;
                       const isSelected =
                         selectedVendorSlot?.slotId != null
                           ? selectedVendorSlot.slotId === slot.slotId
@@ -1024,10 +1213,10 @@ export default function PlayVenueDetail() {
                         <button
                           key={slot.slotId}
                           type="button"
-                          disabled={isBooked}
-                          className={`play-vendor-slot-btn ${isSelected ? "selected" : ""} ${isBooked ? "booked" : ""}`}
+                          disabled={isUnavailable}
+                          className={`play-vendor-slot-btn ${isSelected ? "selected" : ""} ${isUnavailable ? "booked" : ""}`}
                           onClick={() => {
-                            if (isBooked) return;
+                            if (isUnavailable) return;
                             if (isSelected) {
                               setSelectedSlotText("");
                               setSelectedStartHour(null);
@@ -1043,8 +1232,10 @@ export default function PlayVenueDetail() {
                         >
                           <span className="play-vendor-slot-time">{label}</span>
                           <span className="play-vendor-slot-price">
-                            {isBooked
-                              ? slot.availability
+                            {isExpired
+                              ? "Closed"
+                              : isBooked
+                              ? "Unavailable"
                               : `₹${slot.price != null && Number(slot.price) > 0 ? slot.price : getCourtEffectiveHourlyPrice(String(slot.startTime || "0").split(":")[0])}`}
                           </span>
                         </button>
@@ -1133,15 +1324,21 @@ export default function PlayVenueDetail() {
                   </div>
 
                   <div className="play-slots-grid">
-                    {groupSlotsForDisplay(currentTimeline.row1.slots).map((group, gIdx) => {
+                    {groupSlotsForDisplay(getAvailabilityAwareTimelineSlots(currentTimeline.row1.slots)).map((group, gIdx) => {
+                      if (group.slots.every((slot) =>
+                        isSlotStartPast(slot.startHour, selectedDateISO, currentTimeMs)
+                      )) return null;
                       if (group.isBooked) {
                         return (
                           <div
                             key={`booked-r1-${gIdx}`}
                             className="play-slot-booked-bar"
-                            style={{ gridColumn: `span ${group.span}` }}
-                            title="Booked / Unavailable"
-                          />
+                            style={{ gridColumn: `${group.startIndex + 1} / span ${group.span}` }}
+                            title="Unavailable"
+                            aria-label="Unavailable"
+                          >
+                            <span>Unavailable</span>
+                          </div>
                         );
                       }
                       const slot = group.slots[0];
@@ -1151,7 +1348,7 @@ export default function PlayVenueDetail() {
                           key={slot.id}
                           type="button"
                           className={`play-slot-pill ${isSelected ? "selected" : ""}`}
-                          style={{ gridColumn: `span 1` }}
+                          style={{ gridColumn: `${group.startIndex + 1} / span 1` }}
                           onClick={() => handleToggleSlot(slot)}
                           title={`${slot.label} • Click to select`}
                           aria-pressed={isSelected}
@@ -1177,15 +1374,21 @@ export default function PlayVenueDetail() {
                   </div>
 
                   <div className="play-slots-grid">
-                    {groupSlotsForDisplay(currentTimeline.row2.slots).map((group, gIdx) => {
+                    {groupSlotsForDisplay(getAvailabilityAwareTimelineSlots(currentTimeline.row2.slots)).map((group, gIdx) => {
+                      if (group.slots.every((slot) =>
+                        isSlotStartPast(slot.startHour, selectedDateISO, currentTimeMs)
+                      )) return null;
                       if (group.isBooked) {
                         return (
                           <div
                             key={`booked-r2-${gIdx}`}
                             className="play-slot-booked-bar"
-                            style={{ gridColumn: `span ${group.span}` }}
-                            title="Booked / Unavailable"
-                          />
+                            style={{ gridColumn: `${group.startIndex + 1} / span ${group.span}` }}
+                            title="Unavailable"
+                            aria-label="Unavailable"
+                          >
+                            <span>Unavailable</span>
+                          </div>
                         );
                       }
                       const slot = group.slots[0];
@@ -1195,7 +1398,7 @@ export default function PlayVenueDetail() {
                           key={slot.id}
                           type="button"
                           className={`play-slot-pill ${isSelected ? "selected" : ""}`}
-                          style={{ gridColumn: `span 1` }}
+                          style={{ gridColumn: `${group.startIndex + 1} / span 1` }}
                           onClick={() => handleToggleSlot(slot)}
                           title={`${slot.label} • Click to select`}
                           aria-pressed={isSelected}
@@ -1244,11 +1447,11 @@ export default function PlayVenueDetail() {
 
               <button
                 type="button"
-                className={`play-ui-confirm-btn ${!selectedSlot ? "disabled" : ""}`}
-                disabled={!selectedSlot}
+                className={`play-ui-confirm-btn ${!selectedSlot || selectedSlotIsPast ? "disabled" : ""}`}
+                disabled={!selectedSlot || selectedSlotIsPast}
                 onClick={handleProceedBooking}
               >
-                {selectedSlot ? (
+                {selectedSlot && !selectedSlotIsPast ? (
                   <>Book Slot for {selectedDate.dayName}, {selectedDate.dateNum} {selectedDate.monthName} (₹{totalPrice.toLocaleString("en-IN")}) →</>
                 ) : (
                   <>Select a Time Slot to Book</>

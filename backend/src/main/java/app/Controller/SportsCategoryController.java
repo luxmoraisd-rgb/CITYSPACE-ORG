@@ -1,4 +1,4 @@
-package app.Controller;
+package app.controller;
 
 import java.util.List;
 
@@ -6,7 +6,7 @@ import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
 import app.dto.SportsCategoryResponseDto;
-import app.Service.SportsCategoryService;
+import app.service.SportsCategoryService;
 
 @RestController
 @RequestMapping("/api/sports-categories")

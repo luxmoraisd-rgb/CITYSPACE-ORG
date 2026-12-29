@@ -9,7 +9,6 @@ import java.time.ZoneId;
 import java.time.format.DateTimeFormatter;
 import java.util.ArrayList;
 import java.util.HashSet;
-import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Locale;
 import java.util.Map;
@@ -34,10 +33,8 @@ import app.dto.DiningAvailabilityResponse;
 import app.dto.DiningBookingRequest;
 import app.dto.DiningBookingResponse;
 import app.dto.DiningEventResponse;
-import app.dto.SeatingZoneResponse;
 
 // Entity
-import app.entity.Auth;
 import app.entity.AvailableTable;
 import app.entity.Booking;
 import app.entity.Category;
@@ -53,6 +50,7 @@ import app.exception.AccessDeniedException;
 import app.exception.BookingNotFoundException;
 import app.exception.EventNotAvailableException;
 import app.exception.SlotExpiredException;
+import app.exception.SlotNotAvailableException;
 
 // Mappers
 import app.mapper.DiningBookingResponseMapper;
@@ -60,11 +58,11 @@ import app.mapper.DiningEventResponseMapper;
 import app.mapper.EventResponseMapper;
 
 // Service
-import app.repository.AuthRepository;
 import app.service.UserDiningService;
 
 // Utilities
 import app.util.CommonEventUtil;
+import app.util.CloudinaryImageUrlService;
 import app.util.DiningBookingValidator;
 import app.util.GetNearByEvents;
 import app.util.RatingCalculation;
@@ -101,7 +99,7 @@ public class UserDiningServiceImpl implements UserDiningService {
     private TableAllocationHandling tableAllocationHandling;
 
     @Autowired
-    private AuthRepository authRepository;
+    private CloudinaryImageUrlService cloudinaryImageUrlService;
 
 
     // =========================================================
@@ -170,7 +168,9 @@ public class UserDiningServiceImpl implements UserDiningService {
             if ("Dining".equalsIgnoreCase(categoryName)) {
 
                 RestaurantDetails restaurantDetails =
-                        userDao.getRestaurantDetails(event.getId());
+                        userDao.getRestaurantDetailsByVendorId(
+                                event.getVendorId()
+                        );
 
                 String restaurantType =
                         userDao.getDiningRestaurantType(
@@ -213,6 +213,16 @@ public class UserDiningServiceImpl implements UserDiningService {
                                 )) {
                     events.add(event);
                 }
+            }
+        }
+
+        if ("Dining".equalsIgnoreCase(categoryName)) {
+            for (Event event : allCategoryEvents) {
+                event.setEventImages(
+                        cloudinaryImageUrlService.toSignedUrls(
+                                event.getEventImages()
+                        )
+                );
             }
         }
 
@@ -268,80 +278,6 @@ public class UserDiningServiceImpl implements UserDiningService {
             }
         }
 
-        // Add restaurant types and cuisines for Dining.
-        if ("Dining".equalsIgnoreCase(categoryName)) {
-
-            Set<String> seenNames = new HashSet<>();
-
-            for (CategoryResponse category : categories) {
-
-                if (category.getCategoryName() != null) {
-                    seenNames.add(
-                            category.getCategoryName()
-                                    .trim()
-                                    .toLowerCase(Locale.ROOT)
-                    );
-                }
-            }
-
-            for (Event event : allCategoryEvents) {
-
-                String fallbackImg =
-                        (event.getEventImages() != null
-                                && !event.getEventImages().isEmpty())
-                                ? event.getEventImages().get(0)
-                                : null;
-
-                String restaurantType =
-                        userDao.getDiningRestaurantType(
-                                event.getVendorId()
-                        );
-
-                if (restaurantType != null
-                        && !restaurantType.isBlank()
-                        && seenNames.add(
-                                restaurantType.trim()
-                                        .toLowerCase(Locale.ROOT))) {
-
-                    categories.add(
-                            new CategoryResponse(
-                                    restaurantType.trim(),
-                                    restaurantType.trim(),
-                                    fallbackImg,
-                                    null
-                            )
-                    );
-                }
-
-                RestaurantDetails restaurantDetails =
-                        userDao.getRestaurantDetails(event.getId());
-
-                if (restaurantDetails != null
-                        && restaurantDetails.getCuisine() != null) {
-
-                    for (String cuisine :
-                            restaurantDetails.getCuisine()) {
-
-                        if (cuisine != null
-                                && !cuisine.isBlank()
-                                && seenNames.add(
-                                        cuisine.trim()
-                                                .toLowerCase(Locale.ROOT))) {
-
-                            categories.add(
-                                    new CategoryResponse(
-                                            cuisine.trim(),
-                                            cuisine.trim(),
-                                            fallbackImg,
-                                            null
-                                    )
-                            );
-                        }
-                    }
-                }
-            }
-        }
-
         return new CategoryPageResponse(
                 banners,
                 categories,
@@ -382,20 +318,29 @@ public class UserDiningServiceImpl implements UserDiningService {
 
         // Fetch restaurant details.
         RestaurantDetails restaurantDetails =
-                userDao.getRestaurantDetails(eventId);
+                userDao.getRestaurantDetailsByVendorId(
+                        diningEvent.getVendorId()
+                );
 
-        // Fetch available seating zones from vendor tables.
-        List<String> seatingZones =
-                userDao.getSeatingZonesByVendor(diningEvent.getVendorId());
-
-        return diningEventResponseMapper.eventDiningResponse(
-                diningEvent,
-                offers,
-                reviews,
-                restaurantDetails,
-                averageRating,
-                seatingZones
+        DiningEventResponse response =
+                diningEventResponseMapper.eventDiningResponse(
+                        diningEvent,
+                        offers,
+                        reviews,
+                        restaurantDetails,
+                        averageRating
+                );
+        response.setEventImages(
+                cloudinaryImageUrlService.toSignedUrls(
+                        response.getEventImages()
+                )
         );
+        response.setMenuImages(
+                cloudinaryImageUrlService.toSignedUrls(
+                        response.getMenuImages()
+                )
+        );
+        return response;
     }
 
 
@@ -492,18 +437,8 @@ public class UserDiningServiceImpl implements UserDiningService {
         // 9. Generate booking ID.
         String bookingId = generateBookingId();
 
-        // 10. Create booking (kept PENDING until Razorpay payment verification confirms it).
+        // 10. Create booking.
         Booking booking = new Booking();
-
-        String attendeeName = request.getAttendeeName() != null && !request.getAttendeeName().isBlank()
-                ? request.getAttendeeName().trim()
-                : user.getUserName();
-        String attendeeEmail = request.getAttendeeEmail() != null && !request.getAttendeeEmail().isBlank()
-                ? request.getAttendeeEmail().trim()
-                : user.getEmail();
-        String attendeePhone = request.getAttendeePhone() != null && !request.getAttendeePhone().isBlank()
-                ? request.getAttendeePhone().trim()
-                : (user.getPhoneno() != null ? String.valueOf(user.getPhoneno()) : null);
 
         booking.setBookingId(bookingId);
         booking.setUserId(authenticatedUserId);
@@ -513,9 +448,9 @@ public class UserDiningServiceImpl implements UserDiningService {
         booking.setSlotId(request.getSlotId());
         booking.setNumberOfGuests(request.getNumberOfGuests());
         booking.setTotalAmount(BigDecimal.valueOf(100));
-        booking.setAttendeeName(attendeeName);
-        booking.setAttendeeEmail(attendeeEmail);
-        booking.setAttendeePhone(attendeePhone);
+        booking.setAttendeeName(request.getAttendeeName());
+        booking.setAttendeeEmail(request.getAttendeeEmail());
+        booking.setAttendeePhone(request.getAttendeePhone());
         booking.setPaymentMethod("RAZORPAY");
         booking.setBookingStatus("PENDING");
         booking.setCreatedAt(LocalDateTime.now());
@@ -526,23 +461,21 @@ public class UserDiningServiceImpl implements UserDiningService {
         // 11. Save booking.
         userDao.saveBooking(booking);
 
-        // 12. Allocate tables as RESERVED until Razorpay payment confirmation marks them BOOKED.
-        AvailableTable allocatedTable = tableAllocationHandling.allocateTables(
+        // 12. Allocate tables.
+        tableAllocationHandling.allocateTables(
                 event.getVendorId(),
                 bookingId,
                 request.getBookingDate(),
                 request.getSlotId(),
                 request.getNumberOfGuests(),
-                request.getZoneName(),
-                request.getTableId()
+                request.getZoneName()
         );
 
-        // 13. Return PENDING booking response for Razorpay order creation & verification.
+        // 13. Return the pending booking; payment verification confirms it.
         return diningBookingResponseMapper.map(
                 booking,
                 slot,
-                event,
-                allocatedTable
+                event
         );
     }
 
@@ -645,21 +578,6 @@ public class UserDiningServiceImpl implements UserDiningService {
             String eventId,
             String bookingDate,
             String zoneName,
-            int numberOfGuests) {
-        return getDiningAvailability(
-                eventId,
-                bookingDate,
-                zoneName,
-                numberOfGuests,
-                null
-        );
-    }
-
-    @Override
-    public DiningAvailabilityResponse getDiningAvailability(
-            String eventId,
-            String bookingDate,
-            String zoneName,
             int numberOfGuests,
             String slotId) {
 
@@ -698,6 +616,8 @@ public class UserDiningServiceImpl implements UserDiningService {
 
         List<AvailableSlotResponse> slotResponses =
                 new ArrayList<>();
+        List<AvailableTable> selectedSlotTables =
+                new ArrayList<>();
 
         // 6. Prepare date and time.
         LocalDate parsedDate = LocalDate.parse(bookingDate);
@@ -721,19 +641,13 @@ public class UserDiningServiceImpl implements UserDiningService {
                     continue;
                 }
 
-                if (slot.getSlotDate() != null
-                        && !slot.getSlotDate().isBlank()
-                        && !slot.getSlotDate().trim().equals(bookingDate)) {
-                    continue;
-                }
-
                 // Skip expired slots.
                 try {
                     diningBookingValidator.validateBookingDate(
                             bookingDate,
                             slot
                     );
-                } catch (SlotExpiredException | app.exception.SlotNotAvailableException exception) {
+                } catch (SlotExpiredException | SlotNotAvailableException exception) {
                     continue;
                 }
 
@@ -777,6 +691,9 @@ public class UserDiningServiceImpl implements UserDiningService {
                                                     expandedSlotId,
                                                     zoneName
                                             );
+                            if (expandedSlotId.equals(slotId)) {
+                                selectedSlotTables = tables;
+                            }
 
                             int availableTables =
                                     countSuitableTables(
@@ -828,6 +745,9 @@ public class UserDiningServiceImpl implements UserDiningService {
                                         slot.getSlotId(),
                                         zoneName
                                 );
+                if (slot.getSlotId().equals(slotId)) {
+                    selectedSlotTables = tables;
+                }
 
                 int availableTables = countSuitableTables(
                         tables,
@@ -852,77 +772,17 @@ public class UserDiningServiceImpl implements UserDiningService {
             }
         }
 
-        // 8. Build table & zone availability metadata for this vendor.
-        List<AvailableTable> vendorTables =
-                userDao.getVendorTables(event.getVendorId());
-
-        int maxGuests = vendorTables == null
-                ? 0
-                : vendorTables.stream()
-                        .mapToInt(AvailableTable::getCapacity)
-                        .max()
-                        .orElse(0);
-
-        Map<String, Integer> zoneTableCounts = new LinkedHashMap<>();
-
-        if (vendorTables != null) {
-            for (AvailableTable table : vendorTables) {
-                String zName = table.getZoneName();
-                if (zName != null && !zName.isBlank()) {
-                    String trimmedZone = zName.trim();
-                    zoneTableCounts.putIfAbsent(trimmedZone, 0);
-                    if (table.getCapacity() >= numberOfGuests) {
-                        zoneTableCounts.put(
-                                trimmedZone,
-                                zoneTableCounts.get(trimmedZone) + 1
-                        );
-                    }
-                }
-            }
-        }
-
-        List<AvailableTable> responseTables;
-        if (slotResponses.isEmpty()) {
-            responseTables = List.of();
-        } else if (slotId != null && !slotId.isBlank()) {
-            responseTables = (zoneName == null || zoneName.isBlank())
-                    ? userDao.getAvailableTables(event.getVendorId(), bookingDate, slotId.trim())
-                    : userDao.getAvailableTablesByZone(event.getVendorId(), bookingDate, slotId.trim(), zoneName.trim());
-        } else {
-            responseTables = new ArrayList<>();
-            if (vendorTables != null) {
-                for (AvailableTable table : vendorTables) {
-                    String zName = table.getZoneName();
-                    if (zoneName == null
-                            || zoneName.isBlank()
-                            || (zName != null && zName.trim().equalsIgnoreCase(zoneName.trim()))) {
-                        responseTables.add(table);
-                    }
-                }
-            }
-        }
-
-        List<String> seatingAreas = new ArrayList<>(zoneTableCounts.keySet());
-        List<SeatingZoneResponse> seatingZones = new ArrayList<>();
-        for (Map.Entry<String, Integer> entry : zoneTableCounts.entrySet()) {
-            SeatingZoneResponse zoneDto = new SeatingZoneResponse();
-            zoneDto.setZoneName(entry.getKey());
-            zoneDto.setAvailableTables(entry.getValue());
-            zoneDto.setAvailable(entry.getValue() > 0);
-            seatingZones.add(zoneDto);
-        }
-
-        // 9. Build availability response.
+        // 8. Build availability response.
         DiningAvailabilityResponse response =
                 new DiningAvailabilityResponse();
 
         response.setEventId(eventId);
         response.setBookingDate(bookingDate);
         response.setNumberOfGuests(numberOfGuests);
-        response.setMaxGuests(maxGuests);
-        response.setSeatingAreas(seatingAreas);
-        response.setSeatingZones(seatingZones);
-        response.setTables(responseTables);
+        response.setSeatingAreas(
+                userDao.getSeatingZonesByVendor(event.getVendorId())
+        );
+        response.setTables(selectedSlotTables);
         response.setTimeSlots(slotResponses);
 
         return response;
@@ -965,7 +825,7 @@ public class UserDiningServiceImpl implements UserDiningService {
 
         String email = getAuthenticatedEmail();
 
-        User user = resolveUserByEmail(email);
+        User user = userDao.getOrCreateActiveUserByEmail(email);
 
         if (user == null) {
             throw new AccessDeniedException(
@@ -980,50 +840,6 @@ public class UserDiningServiceImpl implements UserDiningService {
         }
 
         return user;
-    }
-
-    private User resolveUserByEmail(String email) {
-        if (email == null || email.isBlank()) {
-            return null;
-        }
-
-        String trimmedEmail = email.trim();
-        User user = userDao.getActiveUserByEmail(trimmedEmail);
-        if (user != null) {
-            return user;
-        }
-
-        Auth auth = authRepository.getByEmail(trimmedEmail);
-        if (auth == null || !auth.isEmailVerified()) {
-            return null;
-        }
-
-        String authStatus = auth.getStatus() == null ? "" : auth.getStatus().trim().toUpperCase(Locale.ROOT);
-        if ("PENDING".equals(authStatus)
-                || "REJECTED".equals(authStatus)
-                || "SUSPENDED".equals(authStatus)
-                || "BLOCKED".equals(authStatus)
-                || "INACTIVE".equals(authStatus)) {
-            return null;
-        }
-
-        User fallbackUser = new User();
-        fallbackUser.setUserId(String.valueOf(auth.getId()));
-        fallbackUser.setUserName(auth.getName());
-        fallbackUser.setEmail(auth.getEmail());
-        fallbackUser.setRole(
-                auth.getRole() != null && !auth.getRole().isBlank()
-                        ? auth.getRole().trim()
-                        : "USER"
-        );
-        fallbackUser.setStatus("ACTIVE");
-        if (auth.getPhone() != null && !auth.getPhone().isBlank()) {
-            try {
-                fallbackUser.setPhoneno(Long.parseLong(auth.getPhone().trim()));
-            } catch (NumberFormatException ignored) {
-            }
-        }
-        return fallbackUser;
     }
 
 
@@ -1055,7 +871,7 @@ public class UserDiningServiceImpl implements UserDiningService {
             return null;
         }
 
-        User user = resolveUserByEmail(email.trim());
+        User user = userDao.getActiveUserByEmail(email.trim());
 
         return user == null ? null : user.getUserId();
     }
@@ -1128,6 +944,14 @@ public class UserDiningServiceImpl implements UserDiningService {
                 "CSBK%03d",
                 nextNumber
         );
+    }
+
+    @Override
+    public List<Map<String, Object>> getDiningBookingsByVendor(String vendorId) {
+        if (vendorId == null || vendorId.isBlank()) {
+            return List.of();
+        }
+        return userDao.getDiningBookingsByVendor(vendorId.trim());
     }
 }
 

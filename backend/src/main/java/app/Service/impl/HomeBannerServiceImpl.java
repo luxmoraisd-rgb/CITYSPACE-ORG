@@ -1,4 +1,4 @@
-package app.Service.impl;
+package app.service.impl;
 
 import java.util.Collections;
 import java.util.List;
@@ -6,7 +6,7 @@ import java.util.List;
 import org.springframework.stereotype.Service;
 
 import app.dto.HomeBannerResponseDto;
-import app.Service.HomeBannerService;
+import app.service.HomeBannerService;
 
 @Service
 public class HomeBannerServiceImpl implements HomeBannerService {

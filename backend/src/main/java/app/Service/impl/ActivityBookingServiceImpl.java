@@ -3,14 +3,18 @@ package app.service.impl;
 
 import java.math.BigDecimal;
 import java.util.List;
+import java.util.Map;
 import java.util.UUID;
 
+import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
 import app.dao.ActivityBookingDao;
+import app.dao.ActivityDao;
 import app.dto.ActivityBookingRequest;
 import app.dto.ActivityBookingResponse;
+import app.entity.Activity;
 import app.entity.Booking;
 import app.mapper.ActivityBookingMapper;
 import app.service.ActivityBookingService;
@@ -19,6 +23,9 @@ import app.service.ActivityBookingService;
 public class ActivityBookingServiceImpl implements ActivityBookingService {
 
     private final ActivityBookingDao bookingDao;
+
+    @Autowired(required = false)
+    private ActivityDao activityDao;
 
     public ActivityBookingServiceImpl(ActivityBookingDao bookingDao) {
         this.bookingDao = bookingDao;
@@ -39,7 +46,17 @@ public class ActivityBookingServiceImpl implements ActivityBookingService {
                 .toUpperCase()
         );
 
-        booking.setBookingStatus("PENDING");
+        if ((booking.getVendorId() == null || booking.getVendorId().isBlank() || "VND001".equals(booking.getVendorId()))
+                && activityDao != null && request.getActivityId() != null) {
+            activityDao.findById(request.getActivityId())
+                .map(Activity::getVendorId)
+                .filter(v -> v != null && !v.isBlank())
+                .ifPresent(booking::setVendorId);
+        }
+
+        boolean isPayAtVenue = "PAY_AT_VENUE".equalsIgnoreCase(request.getPaymentMethod());
+        boolean isFree = request.getTotalAmount() != null && request.getTotalAmount().compareTo(BigDecimal.ZERO) == 0;
+        booking.setBookingStatus((isPayAtVenue || isFree) ? "CONFIRMED" : "PENDING");
         booking.setCreatedBy(request.getUserId());
 
         int result = bookingDao.save(booking);
@@ -74,6 +91,14 @@ public class ActivityBookingServiceImpl implements ActivityBookingService {
             .stream()
             .map(ActivityBookingMapper::toResponse)
             .toList();
+    }
+
+    @Override
+    public List<Map<String, Object>> getBookingsByVendorId(String vendorId) {
+        if (isBlank(vendorId)) {
+            throw new IllegalArgumentException("Vendor ID is required");
+        }
+        return bookingDao.findByVendorId(vendorId.trim());
     }
 
     @Override

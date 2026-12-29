@@ -121,35 +121,62 @@ const resolveLocationQueryParams = (options = {}) => {
   return params;
 };
 
-const inferPlaySportMeta = (item = {}) => {
-  if (item.sport && item.sportName) {
-    return {
-      sport: item.sport,
-      sportName: item.sportName,
-      sportIcon: item.sportIcon || '🏅',
-    };
+const normalizeSportKey = (value = '') => {
+  const text = String(value)
+    .toLowerCase()
+    .trim()
+    .replace(/[_\s]+/g, '-');
+
+  if (!text) return '';
+
+  if (text.includes('badminton')) return 'badminton';
+  if (text.includes('pickleball')) return 'pickleball';
+  if (text.includes('snooker')) return 'snooker';
+  if (text.includes('basketball')) return 'basketball';
+  if (text.includes('squash')) return 'squash';
+  if (text.includes('tennis')) return 'tennis';
+
+  if (text.includes('cricket')) {
+    return text.includes('box') ? 'box-cricket' : 'cricket';
   }
 
-  const text = `${item.sport || ''} ${item.sportName || ''} ${item.subcategoryName || ''} ${item.eventName || item.title || ''} ${item.eventDescription || item.description || ''}`.toLowerCase();
+  if (text.includes('football')) {
+    return text.includes('turf') ? 'turf-football' : 'football';
+  }
 
-  if (text.includes('badminton')) return { sport: 'badminton', sportName: 'Badminton', sportIcon: '🏸' };
-  if (text.includes('football') || text.includes('turf')) return { sport: 'turf-football', sportName: 'Turf Football', sportIcon: '⚽' };
-  if (text.includes('cricket')) return { sport: 'box-cricket', sportName: 'Box Cricket', sportIcon: '🏏' };
-  if (text.includes('pickleball')) return { sport: 'pickleball', sportName: 'Pickleball', sportIcon: '🏓' };
-  if (text.includes('swim')) return { sport: 'swimming', sportName: 'Swimming', sportIcon: '🏊' };
-  if (text.includes('padel')) return { sport: 'padel', sportName: 'Padel', sportIcon: '🎾' };
-  if (text.includes('table tennis')) return { sport: 'table-tennis', sportName: 'Table Tennis', sportIcon: '🏓' };
-  if (text.includes('tennis')) return { sport: 'tennis', sportName: 'Tennis', sportIcon: '🎾' };
-  if (text.includes('bowling')) return { sport: 'bowling', sportName: 'Bowling', sportIcon: '🎳' };
-  if (text.includes('virtual reality') || text.includes(' vr ')) return { sport: 'vr', sportName: 'VR Experience', sportIcon: '🥽' };
-  if (text.includes('escape room')) return { sport: 'escape-room', sportName: 'Escape Room', sportIcon: '🔐' };
-  if (text.includes('adventure zone') || text.includes('adventure')) return { sport: 'adventure', sportName: 'Adventure Zone', sportIcon: '🧗' };
-  if (text.includes('gaming') || text.includes('arcade') || text.includes('e-sport')) return { sport: 'gaming', sportName: 'Gaming Arena', sportIcon: '🎮' };
+  return text;
+};
+
+const inferPlaySportMeta = (item = {}) => {
+
+  const rawSport =
+    item.category ||
+    item.sportName ||
+    item.sport ||
+    item.subcategoryName ||
+    '';
+
+  const sport = normalizeSportKey(rawSport);
+
+  const sportDetails = {
+    badminton: ['Badminton', '🏸'],
+    tennis: ['Tennis', '🎾'],
+    cricket: ['Cricket', '🏏'],
+    'box-cricket': ['Box Cricket', '🏏'],
+    snooker: ['Snooker', '🎱'],
+    basketball: ['Basketball', '🏀'],
+    football: ['Football', '⚽'],
+    'turf-football': ['Turf Football', '⚽'],
+    pickleball: ['Pickleball', '🏓'],
+    squash: ['Squash', '🎾'],
+  };
+
+  const details = sportDetails[sport];
 
   return {
-    sport: item.sport || 'indoor-games',
-    sportName: item.subcategoryName || item.sportName || 'Indoor Games',
-    sportIcon: '🎮',
+    sport: sport || 'indoor-games',
+    sportName: details?.[0] || rawSport || 'Indoor Games',
+    sportIcon: details?.[1] || '🎮',
   };
 };
 
@@ -219,11 +246,7 @@ export const mapPlayVenue = (item = {}) => {
 
   const id = String(item.id || item.eventId || '');
   const title = item.name || item.venueName || item.title || item.eventName || 'Sports Arena';
-  const sportMeta = inferPlaySportMeta({
-    ...item,
-    sportName: item.sportName || item.sport || item.category,
-    sport: item.sport || item.sportName || item.category,
-  });
+ const sportMeta = inferPlaySportMeta(item);
   const priceNum = Number(item.startingPrice ?? item.priceNum ?? item.eventPrice ?? item.price ?? 0);
   const imageList = (Array.isArray(item.eventImages)
     ? item.eventImages.filter(Boolean)
@@ -258,11 +281,18 @@ export const mapPlayVenue = (item = {}) => {
     name: title,
     venueName: item.venueName || title,
     sport: sportMeta.sport,
-    sports: Array.isArray(item.sports)
-      ? item.sports
-      : [...new Set([sportMeta.sport, item.subcategoryName, item.sportName].filter(Boolean))],
-    sportName: item.sportName || sportMeta.sportName,
-    sportIcon: sportMeta.sportIcon,
+
+sports: [
+  ...new Set([
+    sportMeta.sport,
+    ...(Array.isArray(item.sports)
+      ? item.sports.map(normalizeSportKey)
+      : [])
+  ].filter(Boolean))
+],
+
+sportName: sportMeta.sportName,
+sportIcon: sportMeta.sportIcon,
     courts: item.courtDetails || item.courts || item.subcategoryName || '',
     courtDetails: item.courtDetails || item.courts || '',
     location: locationText,
@@ -358,6 +388,15 @@ const normalizeVendorSlotTime = (value) => {
     return `${String(value[0]).padStart(2, '0')}:${String(value[1]).padStart(2, '0')}`;
   }
   const str = String(value || '').trim();
+  const amPmMatch = str.match(/^(\d{1,2})(?::(\d{2}))?\s*(AM|PM)\b/i);
+  if (amPmMatch) {
+    let hour = Number(amPmMatch[1]);
+    const minute = amPmMatch[2] || '00';
+    const period = amPmMatch[3].toUpperCase();
+    if (period === 'PM' && hour < 12) hour += 12;
+    if (period === 'AM' && hour === 12) hour = 0;
+    return `${String(hour).padStart(2, '0')}:${minute}`;
+  }
   const commaMatch = str.match(/^(\d{1,2}),\s*(\d{1,2})/);
   if (commaMatch) {
     return `${commaMatch[1].padStart(2, '0')}:${commaMatch[2].padStart(2, '0')}`;
@@ -388,6 +427,53 @@ export const fetchPlayVendorTimeSlots = async (vendorId, courtId) => {
   }
 };
 
+const normalizeBookingDate = (value) => {
+  if (Array.isArray(value) && value.length >= 3) {
+    return `${String(value[0]).padStart(4, '0')}-${String(value[1]).padStart(2, '0')}-${String(value[2]).padStart(2, '0')}`;
+  }
+  return normalizeVendorSlotDate(value);
+};
+
+const normalizeBookingTime = (value) => {
+  const match = String(value || '').trim().match(/^(\d{1,2})(?::(\d{2}))?\s*(AM|PM)\b/i);
+  if (match) {
+    let hour = Number(match[1]);
+    const minute = match[2] || '00';
+    const period = match[3].toUpperCase();
+    if (period === 'PM' && hour < 12) hour += 12;
+    if (period === 'AM' && hour === 12) hour = 0;
+    return `${String(hour).padStart(2, '0')}:${minute}`;
+  }
+  return normalizeVendorSlotTime(value);
+};
+
+export const fetchPlayVendorAvailability = async (vendorId) => {
+  if (!vendorId) return [];
+  const response = await axiosInstance.get(
+    `/play/bookings/vendor/${encodeURIComponent(vendorId)}/availability`
+  );
+  return Array.isArray(response.data) ? response.data : [];
+};
+
+export const isPlayTimeSlotConfirmedBooked = (slot, confirmedBookings = []) => {
+  const slotDate = normalizeBookingDate(slot.slotDate);
+  const slotTime = normalizeBookingTime(slot.startTime);
+  const slotCourtName = String(slot.courtName || '').trim().toLowerCase();
+  return confirmedBookings.some((booking) => {
+    if (normalizeBookingDate(booking.bookingDate) !== slotDate) return false;
+    if (normalizeBookingTime(booking.bookingTime) !== slotTime) return false;
+
+    const bookedCourtName = String(booking.courtName || '').trim().toLowerCase();
+    return !bookedCourtName || !slotCourtName || bookedCourtName === slotCourtName;
+  });
+};
+
+export const markConfirmedPlayVendorSlots = (slots, confirmedBookings) =>
+  slots.map((slot) => ({
+    ...slot,
+    isConfirmedBooked: isPlayTimeSlotConfirmedBooked(slot, confirmedBookings),
+  }));
+
 const normalizePhotoUrl = (rawPath = '') => {
   if (!rawPath) return '';
   if (/^https?:\/\//i.test(rawPath) || rawPath.startsWith('data:')) return rawPath;
@@ -398,7 +484,7 @@ const normalizePhotoUrl = (rawPath = '') => {
 export const fetchPlayVendorDetails = async (vendorId) => {
   if (!vendorId) return null;
 
-  const [profileRes, courtsRes, amenitiesRes, hoursRes, policiesRes, photosRes] =
+  const [profileRes, courtsRes, amenitiesRes, hoursRes, policiesRes, photosRes, bookingsRes] =
     await Promise.allSettled([
       vendorAxiosInstance.post('/play/venue-profile/details', { vendorId }),
       vendorAxiosInstance.post('/play/courts/list', { vendorId }),
@@ -406,6 +492,7 @@ export const fetchPlayVendorDetails = async (vendorId) => {
       vendorAxiosInstance.post('/play/operating-hours/details', null, { params: { vendorId } }),
       vendorAxiosInstance.post('/play/policies-faqs/details', { vendorId }),
       vendorAxiosInstance.post('/play/photos/list', null, { params: { vendorId } }),
+      fetchPlayVendorAvailability(vendorId),
     ]);
 
   const profile = profileRes.status === 'fulfilled' ? profileRes.value?.data : null;
@@ -414,6 +501,9 @@ export const fetchPlayVendorDetails = async (vendorId) => {
   const operatingHours = hoursRes.status === 'fulfilled' ? hoursRes.value?.data?.weeklyAvailability : null;
   const policies = policiesRes.status === 'fulfilled' ? policiesRes.value?.data : null;
   const rawPhotos = photosRes.status === 'fulfilled' && Array.isArray(photosRes.value?.data) ? photosRes.value.data : [];
+  const confirmedBookings = bookingsRes.status === 'fulfilled' && Array.isArray(bookingsRes.value)
+    ? bookingsRes.value
+    : [];
 
   const photos = rawPhotos
     .filter((p) => !String(p?.imageName || '').startsWith('dining-photo-'))
@@ -425,11 +515,16 @@ export const fetchPlayVendorDetails = async (vendorId) => {
     const slotLists = await Promise.all(
       courtsList.map((c) =>
         fetchPlayVendorTimeSlots(vendorId, c.courtId).then((slots) =>
-          slots.map((s) => ({ ...s, courtName: c.courtName }))
+          slots.map((slot) => {
+            return {
+              ...slot,
+              courtName: c.courtName,
+            };
+          })
         )
       )
     );
-    vendorTimeSlots = slotLists.flat();
+    vendorTimeSlots = markConfirmedPlayVendorSlots(slotLists.flat(), confirmedBookings);
   }
 
   const amenitiesList = [];
@@ -821,7 +916,9 @@ export const createPlayBooking = async (bookingData = {}) => {
     state,
     bookingDetails,
     bookingDate,
+    bookingTime: String(bookingData.bookingTime || '').trim(),
     amount,
+    ...(bookingData.paymentMethod ? { paymentMethod: String(bookingData.paymentMethod).trim() } : {}),
   };
 
   const res = await axiosInstance.post('/play/bookings', payload);

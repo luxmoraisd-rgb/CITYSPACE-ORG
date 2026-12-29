@@ -1,4 +1,4 @@
-package app.Service;
+package app.service;
 
 public interface EmailService {
 

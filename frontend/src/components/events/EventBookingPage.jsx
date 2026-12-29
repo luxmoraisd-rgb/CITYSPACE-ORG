@@ -12,10 +12,7 @@ import {
   HiOutlineMail,
   HiOutlinePhone,
   HiOutlineSparkles,
-  HiOutlineX,
-  HiOutlineSearch,
   HiOutlinePrinter,
-  HiOutlineRefresh,
   HiOutlineLightningBolt,
   HiOutlineLockClosed,
   HiOutlineLibrary,
@@ -198,9 +195,6 @@ function EventBookingPage() {
     DEFAULT_EVENT;
 
   const [selectedEvent, setSelectedEvent] = useState(initialEvent);
-  const [isEventModalOpen, setIsEventModalOpen] = useState(false);
-  const [catalogSearch, setCatalogSearch] = useState("");
-  const [catalogList, setCatalogList] = useState(FEATURED_CATALOG);
 
   // Dynamically compute exact schedule matching event details
   const schedule = useMemo(() => {
@@ -776,11 +770,6 @@ function EventBookingPage() {
     }
   };
 
-  const normalizedCatalogSearch = catalogSearch.trim().toLowerCase();
-  const filteredCatalog = catalogList.filter((item) =>
-    String(item.title || item.eventName || "").toLowerCase().includes(normalizedCatalogSearch)
-  );
-
   return (
     <main className="event-booking-page">
       <div className="event-booking-container">
@@ -803,11 +792,6 @@ function EventBookingPage() {
             <span className="current">Book Tickets</span>
           </div>
 
-          <div className="event-booking-top-actions">
-            <Link to="/my-bookings" className="cancellation-quick-link">
-              🎟️ View My Bookings →
-            </Link>
-          </div>
         </div>
 
         {/* Main Booking Grid */}
@@ -830,15 +814,6 @@ function EventBookingPage() {
                 <div className="event-card-content">
                   <div className="event-card-top-row">
                     <span className="event-tag">{selectedEvent.category || "Live Event"}</span>
-                    <button
-                      type="button"
-                      className="change-event-btn"
-                      onClick={() => setIsEventModalOpen(true)}
-                      title="Choose a different event"
-                    >
-                      <HiOutlineRefresh aria-hidden="true" />
-                      <span>Change Event</span>
-                    </button>
                   </div>
 
                   <h1 className="selected-event-title">{selectedEvent.title}</h1>
@@ -1715,73 +1690,6 @@ function EventBookingPage() {
           </aside>
         </div>
 
-        {/* Change Event Modal */}
-        {isEventModalOpen && (
-          <div className="event-modal-backdrop" onClick={() => setIsEventModalOpen(false)}>
-            <div className="event-modal-dialog" onClick={(e) => e.stopPropagation()}>
-              <div className="event-modal-header">
-                <div>
-                  <h3>Select an Event to Book</h3>
-                  <p>Choose from our full catalog of city experiences</p>
-                </div>
-                <button
-                  type="button"
-                  className="modal-close-btn"
-                  onClick={() => setIsEventModalOpen(false)}
-                >
-                  <HiOutlineX aria-hidden="true" />
-                </button>
-              </div>
-
-              <div className="modal-search-box">
-                <HiOutlineSearch aria-hidden="true" />
-                <input
-                  type="text"
-                  placeholder="Search events by name..."
-                  aria-label="Search events by name"
-                  value={catalogSearch}
-                  onChange={(e) => setCatalogSearch(e.target.value)}
-                  autoFocus
-                />
-              </div>
-
-              <div className="modal-events-list">
-                {filteredCatalog.length === 0 ? (
-                  <p className="modal-events-empty" role="status">
-                    No events match "{catalogSearch.trim()}".
-                  </p>
-                ) : filteredCatalog.map((item) => (
-                  <div
-                    key={item.id}
-                    className={`modal-event-item ${selectedEvent.id === item.id ? "current-selected" : ""}`}
-                    onClick={() => {
-                      setSelectedEvent(item);
-                      setIsEventModalOpen(false);
-                    }}
-                  >
-                    <img
-                      src={item.image}
-                      alt={item.title}
-                      onError={(e) => {
-                        e.target.onerror = null;
-                        e.target.src = eventsBannerImg;
-                      }}
-                    />
-                    <div className="modal-item-details">
-                      <span className="modal-cat-tag">{item.category}</span>
-                      <h4>{item.title}</h4>
-                      <p className="modal-loc">{item.location}</p>
-                      <span className="modal-price">{item.price}</span>
-                    </div>
-                    <button type="button" className="modal-select-action">
-                      {selectedEvent.id === item.id ? "Selected" : "Select"}
-                    </button>
-                  </div>
-                ))}
-              </div>
-            </div>
-          </div>
-        )}
       </div>
     </main>
   );

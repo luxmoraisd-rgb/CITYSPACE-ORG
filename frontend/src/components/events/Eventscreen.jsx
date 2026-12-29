@@ -1,7 +1,6 @@
 
 import { useEffect, useRef, useState, useMemo } from "react";
 import { Link, useParams, useSearchParams } from "react-router-dom";
-import { HiOutlineArrowRight } from "react-icons/hi";
 import CategoryArtwork from "./CategoryArtwork";
 import Eventscard from "./Eventscard";
 import AllEventsSection from "./AllEventsSection";
@@ -561,12 +560,6 @@ const Events = () => {
           activeCategoryKey={activeCategoryKey}
           onCategorySelect={handleCategorySelect}
           title="Explore Events"
-          headerAction={
-            <Link to="/events/my-bookings" className="ev-cat-bookings-link">
-              <span>View My Bookings</span>
-              <HiOutlineArrowRight aria-hidden="true" />
-            </Link>
-          }
         />
         {categoriesLoading && (
           <p className="events-message">Loading event categories...</p>

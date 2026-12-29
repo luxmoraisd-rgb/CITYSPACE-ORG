@@ -1,4 +1,4 @@
-package app.Controller;
+package app.controller;
 
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.ResponseEntity;
@@ -9,7 +9,7 @@ import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.RestController;
 
 import app.dto.response.GlobalSearchResponse;
-import app.Service.SearchExperienceService;
+import app.service.SearchExperienceService;
 
 @CrossOrigin(origins = "http://localhost:5173")
 @RestController

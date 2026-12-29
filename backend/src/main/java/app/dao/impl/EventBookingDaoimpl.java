@@ -20,20 +20,6 @@ import app.entity.EventBooking;
 
 @Repository
 public class EventBookingDaoimpl implements EventBookingDao {
-    private static final String SQL_GET_EVENT_BY_ID =
-            "SELECT id, vendor_id, event_name, event_date, event_location, event_status, event_price, category_name FROM event WHERE id = ?";
-    private static final String SQL_EXISTS_TICKET_CATEGORY =
-            "SELECT COUNT(*) FROM event_ticket_category WHERE ticket_category_id = ? AND event_id = ? AND COALESCE(status, 'ACTIVE') <> 'DELETED'";
-    private static final String SQL_RESERVE_TICKET_CATEGORY =
-            "UPDATE event_ticket_category SET available_capacity = COALESCE(available_capacity, capacity, 0) - ? WHERE ticket_category_id = ? AND event_id = ? AND COALESCE(status, 'ACTIVE') <> 'DELETED' AND COALESCE(available_capacity, capacity, 0) >= ?";
-    private static final String SQL_RELEASE_TICKET_CATEGORY =
-            "UPDATE event_ticket_category SET available_capacity = LEAST(COALESCE(capacity, COALESCE(available_capacity, 0) + ?), COALESCE(available_capacity, 0) + ?) WHERE ticket_category_id = ? AND event_id = ?";
-    private static final String SQL_EXISTS_EVENT_SLOT =
-            "SELECT COUNT(*) FROM event_slot WHERE slot_id = ? AND event_id = ? AND (available_capacity IS NOT NULL OR total_capacity IS NOT NULL) AND UPPER(COALESCE(status, 'ACTIVE')) NOT IN ('DELETED', 'CANCELLED')";
-    private static final String SQL_RESERVE_EVENT_SLOT =
-            "UPDATE event_slot SET available_capacity = COALESCE(available_capacity, total_capacity, 0) - ? WHERE slot_id = ? AND event_id = ? AND (available_capacity IS NOT NULL OR total_capacity IS NOT NULL) AND UPPER(COALESCE(status, 'ACTIVE')) NOT IN ('DELETED', 'CANCELLED') AND COALESCE(available_capacity, total_capacity, 0) >= ?";
-    private static final String SQL_RELEASE_EVENT_SLOT =
-            "UPDATE event_slot SET available_capacity = LEAST(COALESCE(total_capacity, COALESCE(available_capacity, 0) + ?), COALESCE(available_capacity, 0) + ?) WHERE slot_id = ? AND event_id = ?";
 
     private final JdbcTemplate jdbcTemplate;
 
@@ -49,6 +35,13 @@ public class EventBookingDaoimpl implements EventBookingDao {
     @Value("${booking.create}") private String createQuery;
     @Value("${booking.cancel}") private String cancelQuery;
     @Value("${booking.getByStatus}") private String getByStatusQuery;
+    @Value("${event.booking.getEventById}") private String getEventByIdQuery;
+    @Value("${event.booking.existsTicketCategory}") private String existsTicketCategoryQuery;
+    @Value("${event.booking.reserveTicketCategory}") private String reserveTicketCategoryQuery;
+    @Value("${event.booking.releaseTicketCategory}") private String releaseTicketCategoryQuery;
+    @Value("${event.booking.existsEventSlot}") private String existsEventSlotQuery;
+    @Value("${event.booking.reserveEventSlot}") private String reserveEventSlotQuery;
+    @Value("${event.booking.releaseEventSlot}") private String releaseEventSlotQuery;
 
     private static Set<String> extractColumns(ResultSet rs) throws SQLException {
         ResultSetMetaData metaData = rs.getMetaData();
@@ -180,40 +173,40 @@ public class EventBookingDaoimpl implements EventBookingDao {
 
     @Override
     public Event findEventById(String eventId) {
-        List<Event> events = jdbcTemplate.query(SQL_GET_EVENT_BY_ID, eventMapper, eventId);
+        List<Event> events = jdbcTemplate.query(getEventByIdQuery, eventMapper, eventId);
         return events.isEmpty() ? null : events.get(0);
     }
 
     @Override
     public boolean existsTicketCategory(String ticketCategoryId, String eventId) {
-        Integer count = jdbcTemplate.queryForObject(SQL_EXISTS_TICKET_CATEGORY, Integer.class, ticketCategoryId, eventId);
+        Integer count = jdbcTemplate.queryForObject(existsTicketCategoryQuery, Integer.class, ticketCategoryId, eventId);
         return count != null && count > 0;
     }
 
     @Override
     public boolean reserveTicketCategoryCapacity(String ticketCategoryId, String eventId, int tickets) {
-        return jdbcTemplate.update(SQL_RESERVE_TICKET_CATEGORY, tickets, ticketCategoryId, eventId, tickets) > 0;
+        return jdbcTemplate.update(reserveTicketCategoryQuery, tickets, ticketCategoryId, eventId, tickets) > 0;
     }
 
     @Override
     public void releaseTicketCategoryCapacity(String ticketCategoryId, String eventId, int tickets) {
-        jdbcTemplate.update(SQL_RELEASE_TICKET_CATEGORY, tickets, tickets, ticketCategoryId, eventId);
+        jdbcTemplate.update(releaseTicketCategoryQuery, tickets, tickets, ticketCategoryId, eventId);
     }
 
     @Override
     public boolean existsEventSlot(String slotId, String eventId) {
-        Integer count = jdbcTemplate.queryForObject(SQL_EXISTS_EVENT_SLOT, Integer.class, slotId, eventId);
+        Integer count = jdbcTemplate.queryForObject(existsEventSlotQuery, Integer.class, slotId, eventId);
         return count != null && count > 0;
     }
 
     @Override
     public boolean reserveSlotCapacity(String slotId, String eventId, int tickets) {
-        return jdbcTemplate.update(SQL_RESERVE_EVENT_SLOT, tickets, slotId, eventId, tickets) > 0;
+        return jdbcTemplate.update(reserveEventSlotQuery, tickets, slotId, eventId, tickets) > 0;
     }
 
     @Override
     public void releaseSlotCapacity(String slotId, String eventId, int tickets) {
-        jdbcTemplate.update(SQL_RELEASE_EVENT_SLOT, tickets, tickets, slotId, eventId);
+        jdbcTemplate.update(releaseEventSlotQuery, tickets, tickets, slotId, eventId);
     }
 
     @Override

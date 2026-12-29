@@ -26,6 +26,26 @@ function PaymentPage() {
   const [cardNumber, setCardNumber] = useState("");
   const [upiId, setUpiId] = useState("");
   const [selectedBank, setSelectedBank] = useState("HDFC Bank");
+  const [billingEmail, setBillingEmail] = useState(() => {
+    try {
+      const saved = JSON.parse(sessionStorage.getItem("cityspace_current_booking") || "{}");
+      const user = JSON.parse(localStorage.getItem("cityspace_user") || "null");
+      return saved?.attendee?.email || saved?.contact?.email || user?.email || "";
+    } catch {
+      return "";
+    }
+  });
+  const [billingPhone, setBillingPhone] = useState(() => {
+    try {
+      const saved = JSON.parse(sessionStorage.getItem("cityspace_current_booking") || "{}");
+      const user = JSON.parse(localStorage.getItem("cityspace_user") || "null");
+      const raw = saved?.attendee?.phone || saved?.contact?.phone || user?.phoneno || user?.mobile || user?.phone || "";
+      return String(raw).replace(/\D/g, "").slice(-10);
+    } catch {
+      return "";
+    }
+  });
+  const [billingAddress, setBillingAddress] = useState("");
   const [isProcessing, setIsProcessing] = useState(false);
   const [paymentError, setPaymentError] = useState("");
 
@@ -347,18 +367,41 @@ function PaymentPage() {
               </div>
             )}
 
-            {selectedMethod !== "cod" && (
-              <>
-                <div>
-                  <label style={{ display: "block", marginBottom: "8px", fontWeight: 700 }}>Billing email</label>
-                  <input type="email" placeholder="you@example.com" style={inputStyle} />
-                </div>
+            <div>
+              <label style={{ display: "block", marginBottom: "8px", fontWeight: 700 }}>Billing email</label>
+              <input
+                type="email"
+                value={billingEmail}
+                onChange={(e) => setBillingEmail(e.target.value)}
+                placeholder="you@example.com"
+                style={inputStyle}
+              />
+            </div>
 
-                <div>
-                  <label style={{ display: "block", marginBottom: "8px", fontWeight: 700 }}>Billing address</label>
-                  <textarea rows="3" placeholder="Street address, city, postal code" style={{ ...inputStyle, resize: "vertical" }} />
-                </div>
-              </>
+            <div>
+              <label style={{ display: "block", marginBottom: "8px", fontWeight: 700 }}>Mobile number (10 digits)</label>
+              <input
+                type="tel"
+                inputMode="numeric"
+                maxLength={10}
+                value={billingPhone}
+                onChange={(e) => setBillingPhone(e.target.value.replace(/\D/g, "").slice(0, 10))}
+                placeholder="9876543210"
+                style={inputStyle}
+              />
+            </div>
+
+            {selectedMethod !== "cod" && (
+              <div>
+                <label style={{ display: "block", marginBottom: "8px", fontWeight: 700 }}>Billing address</label>
+                <textarea
+                  rows="2"
+                  value={billingAddress}
+                  onChange={(e) => setBillingAddress(e.target.value)}
+                  placeholder="Street address, city, postal code"
+                  style={{ ...inputStyle, resize: "vertical" }}
+                />
+              </div>
             )}
           </div>
 
@@ -482,18 +525,31 @@ function PaymentPage() {
                     storedUser?.name ||
                     "Guest User";
                   const attendeeEmail =
+                    billingEmail.trim() ||
                     booking?.attendee?.email ||
                     booking?.contact?.email ||
                     storedUser?.email ||
                     "";
                   const attendeePhone = String(
+                    billingPhone ||
                     booking?.attendee?.phone ||
                     booking?.contact?.phone ||
                     storedUser?.phoneno ||
                     storedUser?.mobile ||
                     storedUser?.phone ||
                     ""
-                  ).replace(/\D/g, "");
+                  ).replace(/\D/g, "").slice(-10);
+
+                  if (!attendeeEmail || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(attendeeEmail)) {
+                    setPaymentError("Please enter a valid email address for your booking confirmation.");
+                    setIsProcessing(false);
+                    return;
+                  }
+                  if (!/^[6-9]\d{9}$/.test(attendeePhone)) {
+                    setPaymentError("Please enter a valid 10-digit Indian mobile number.");
+                    setIsProcessing(false);
+                    return;
+                  }
 
                   const ticketQuantity = Number(
                     booking?.ticketQuantity ||

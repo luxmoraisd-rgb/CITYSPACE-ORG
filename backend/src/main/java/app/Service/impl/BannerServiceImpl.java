@@ -1,5 +1,5 @@
 
-package app.Service.impl;
+package app.service.impl;
 
 import java.util.List;
 import java.util.UUID;
@@ -12,7 +12,7 @@ import app.dao.BannerDao;
 import app.dto.BannerRequestDto;
 import app.dto.BannerResponseDto;
 import app.entity.Banner;
-import app.Service.BannerService;
+import app.service.BannerService;
 
 @Service
 @Transactional

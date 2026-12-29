@@ -1,5 +1,5 @@
 import React, { useState, useEffect, useRef } from "react";
-import fallbackBannerImage from "../../Assets/bg.png";
+import fallbackBannerImage from "../../Assets/home banner.jpg";
 import "./CommonHeroBanner.css";
 
 const DEFAULT_FALLBACK_IMAGE = fallbackBannerImage;

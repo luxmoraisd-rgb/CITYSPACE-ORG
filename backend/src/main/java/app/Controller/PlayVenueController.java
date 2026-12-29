@@ -1,5 +1,5 @@
 
-package app.Controller;
+package app.controller;
 
 import java.util.List;
 
@@ -8,7 +8,7 @@ import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
 import app.entity.PlayVenue;
-import app.Service.PlayVenueService;
+import app.service.PlayVenueService;
 
 @RestController
 @RequestMapping("/api/play-venues")

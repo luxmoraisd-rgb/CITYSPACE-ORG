@@ -1,5 +1,5 @@
 
-package app.Controller;
+package app.controller;
 
 import java.util.List;
 
@@ -11,7 +11,7 @@ import org.springframework.web.bind.annotation.*;
 
 import app.dto.PlayBookingMembersRequestDto;
 import app.dto.PlayBookingMembersResponseDto;
-import app.Service.PlayBookingMembersService;
+import app.service.PlayBookingMembersService;
 
 @RestController
 @RequestMapping("/api/booking-members")

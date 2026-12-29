@@ -1,4 +1,4 @@
-package app.Service.impl;
+package app.service.impl;
 
 import java.util.List;
 import java.util.UUID;
@@ -7,7 +7,7 @@ import org.springframework.stereotype.Service;
 
 import app.dao.GameDao;
 import app.entity.Game;
-import app.Service.GameService;
+import app.service.GameService;
 
 @Service
 public class GameServiceImpl implements GameService {

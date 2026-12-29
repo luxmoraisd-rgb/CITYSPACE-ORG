@@ -1,8 +1,7 @@
+package app.service.impl;
 
-package app.Service.impl;
-
-import app.Service.AuthService;
-import app.Service.EmailService;
+import app.service.AuthService;
+import app.service.EmailService;
 
 import java.security.SecureRandom;
 import java.util.LinkedHashMap;
@@ -18,11 +17,12 @@ import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
-import app.config.JwtUtil;
+import app.configuration.JwtUtil;
+import app.dao.impl.AuthDaoImpl;
 import app.dto.LoginResponse;
 import app.entity.Auth;
 import app.exception.ResourceNotFoundException;
-import app.repository.AuthRepository;
+
 
 @Service
 public class AuthServiceimpl implements AuthService {
@@ -34,7 +34,7 @@ public class AuthServiceimpl implements AuthService {
                     + "\\.[A-Za-z]{2,63}$";
 
     @Autowired
-    private AuthRepository authRepository;
+    private AuthDaoImpl authDao;
 
     @Autowired
     private JwtUtil jwtUtil;
@@ -79,7 +79,7 @@ public class AuthServiceimpl implements AuthService {
             return "Password is required";
         }
 
-        Auth existingUser = authRepository.getByEmail(email);
+        Auth existingUser = authDao.getByEmail(email);
 
         if (existingUser != null) {
             return "Email already registered";
@@ -101,7 +101,7 @@ public class AuthServiceimpl implements AuthService {
             auth.setStatus("APPROVED");
         }
 
-        int result = authRepository.register(auth);
+        int result = authDao.register(auth);
 
         if (result > 0) {
             emailService.sendEmailVerificationOtp(auth.getEmail(), otp);
@@ -144,7 +144,7 @@ public class AuthServiceimpl implements AuthService {
     @Override
     public String verifyEmail(String email, String otp) {
 
-        Auth auth = authRepository.getByEmail(email);
+        Auth auth = authDao.getByEmail(email);
 
         if (auth == null) {
             return "Email not found";
@@ -158,7 +158,7 @@ public class AuthServiceimpl implements AuthService {
             return "Invalid or expired verification code";
         }
 
-        int result = authRepository.verifyEmail(email, otp, now);
+        int result = authDao.verifyEmail(email, otp, now);
 
         if (result > 0) {
             return "Email verified successfully";
@@ -174,7 +174,7 @@ public class AuthServiceimpl implements AuthService {
         }
 
         String normalizedEmail = email.trim().toLowerCase(Locale.ROOT);
-        Auth auth = authRepository.getByEmail(normalizedEmail);
+        Auth auth = authDao.getByEmail(normalizedEmail);
         if (auth == null) {
             return "If an account exists for this email, a password reset code has been sent.";
         }
@@ -222,7 +222,7 @@ public class AuthServiceimpl implements AuthService {
             return false;
         }
 
-        int updated = authRepository.updatePassword(
+        int updated = authDao.updatePassword(
                 normalizedEmail,
                 passwordEncoder.encode(newPassword)
         );
@@ -241,7 +241,7 @@ public class AuthServiceimpl implements AuthService {
             String password,
             boolean rememberMe) {
 
-        Auth auth = authRepository.getByEmail(email);
+        Auth auth = authDao.getByEmail(email);
 
         if (auth == null) {
             return "Email not found";
@@ -279,7 +279,7 @@ public class AuthServiceimpl implements AuthService {
             }
 
             String otp = generateOtp();
-            int result = authRepository.updateOtp(
+            int result = authDao.updateOtp(
                     email,
                     otp,
                     now + OTP_LIFETIME_MILLIS
@@ -315,7 +315,7 @@ public class AuthServiceimpl implements AuthService {
             String otp,
             boolean rememberMe) {
 
-        Auth auth = authRepository.getByEmail(email);
+        Auth auth = authDao.getByEmail(email);
 
         if (auth == null) {
             return new LoginResponse(
@@ -395,14 +395,14 @@ public class AuthServiceimpl implements AuthService {
         }
 
         if (changedBasicFields) {
-            authRepository.updateProfile(auth.getId(), auth.getName(), auth.getPhone());
+        	authDao.updateProfile(auth.getId(), auth.getName(), auth.getPhone());
         }
 
         if (updates.containsKey("profilePicture")) {
             Object rawPicture = updates.get("profilePicture");
             String picture = rawPicture == null ? null : String.valueOf(rawPicture).trim();
             auth.setProfilePicture(picture);
-            authRepository.updateProfilePicture(auth.getId(), picture);
+            authDao.updateProfilePicture(auth.getId(), picture);
         }
 
         return buildProfileResponse(auth);
@@ -422,7 +422,7 @@ public class AuthServiceimpl implements AuthService {
             throw new IllegalArgumentException("Enter a different email address from your current email.");
         }
 
-        Auth existing = authRepository.getByEmail(trimmedEmail);
+        Auth existing = authDao.getByEmail(trimmedEmail);
         if (existing != null && !existing.getId().equals(currentUser.getId())) {
             throw new IllegalArgumentException("Email is already registered to another account.");
         }
@@ -465,12 +465,12 @@ public class AuthServiceimpl implements AuthService {
             throw new IllegalArgumentException("Invalid verification code.");
         }
 
-        Auth existing = authRepository.getByEmail(challenge.newEmail);
+        Auth existing = authDao.getByEmail(challenge.newEmail);
         if (existing != null && !existing.getId().equals(currentUser.getId())) {
             throw new IllegalArgumentException("Email is already registered to another account.");
         }
 
-        authRepository.updateEmail(currentUser.getId(), challenge.newEmail);
+        authDao.updateEmail(currentUser.getId(), challenge.newEmail);
         emailChangeChallenges.remove(currentUser.getId(), challenge);
         currentUser.setEmail(challenge.newEmail);
 
@@ -487,9 +487,9 @@ public class AuthServiceimpl implements AuthService {
     }
 
     private Auth resolveAccount(Long authId, String email) {
-        Auth auth = authId != null ? authRepository.getById(authId) : null;
+        Auth auth = authId != null ? authDao.getById(authId) : null;
         if (auth == null && email != null && !email.isBlank()) {
-            auth = authRepository.getByEmail(email.trim());
+            auth = authDao.getByEmail(email.trim());
         }
         if (auth == null) {
             throw new ResourceNotFoundException("Account not found.");

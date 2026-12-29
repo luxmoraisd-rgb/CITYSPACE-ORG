@@ -1,5 +1,5 @@
 
-package app.Service.impl;
+package app.service.impl;
 
 import java.util.List;
 
@@ -7,7 +7,7 @@ import org.springframework.stereotype.Service;
 
 import app.dao.PlayVenueDao;
 import app.entity.PlayVenue;
-import app.Service.PlayVenueService;
+import app.service.PlayVenueService;
 
 @Service
 public class PlayVenueServiceImpl implements PlayVenueService {

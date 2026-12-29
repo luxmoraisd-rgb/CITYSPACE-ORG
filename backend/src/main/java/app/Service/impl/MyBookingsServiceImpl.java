@@ -1,4 +1,4 @@
-package app.Service.impl;
+package app.service.impl;
 
 import java.util.List;
 import java.util.Map;
@@ -7,7 +7,7 @@ import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
 import app.dao.MyBookingsDao;
-import app.Service.MyBookingsService;
+import app.service.MyBookingsService;
 
 @Service
 public class MyBookingsServiceImpl implements MyBookingsService {

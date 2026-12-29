@@ -1,5 +1,5 @@
 
-package app.Controller;
+package app.controller;
 
 import java.util.Map;
 
@@ -16,12 +16,12 @@ import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 
-import app.Service.AuthService;
 import app.dto.LoginRequest;
 import app.dto.LoginResponse;
 import app.dto.OtpVerificationRequest;
 import app.dto.PasswordResetRequest;
 import app.entity.Auth;
+import app.service.AuthService;
 
 @RestController
 @RequestMapping("/api/auth")

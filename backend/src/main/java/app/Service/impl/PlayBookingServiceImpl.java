@@ -1,14 +1,18 @@
-
 package app.service.impl;
 
 import java.math.BigDecimal;
+import java.sql.Date;
+import java.time.LocalDate;
+import java.util.ArrayList;
 import java.util.List;
+import java.util.Map;
 import java.util.UUID;
 import java.util.regex.Pattern;
 
 import org.springframework.stereotype.Service;
 
 import app.dao.PlayBookingDao;
+import app.dto.PlayBookingAvailabilityResponse;
 import app.dto.PlayBookingRequest;
 import app.dto.PlayBookingResponse;
 import app.service.PlayBookingService;
@@ -88,6 +92,39 @@ public class PlayBookingServiceImpl implements PlayBookingService {
         validateRequired(userId, "User ID");
 
         return playBookingDao.findByUserId(userId.trim());
+    }
+
+    @Override
+    public List<Map<String, Object>> getBookingsByVendorId(String vendorId) {
+
+        validateRequired(vendorId, "Vendor ID");
+
+        return playBookingDao.findByVendorId(vendorId.trim());
+    }
+
+    @Override
+    public List<PlayBookingAvailabilityResponse> getBookingAvailabilityByVendorId(String vendorId) {
+        validateRequired(vendorId, "Vendor ID");
+
+        List<PlayBookingAvailabilityResponse> availability = new ArrayList<>();
+        for (Map<String, Object> row : playBookingDao.findAvailabilityByVendorId(vendorId.trim())) {
+            Object rawDate = row.get("bookingDate");
+            LocalDate bookingDate = rawDate instanceof Date date
+                    ? date.toLocalDate()
+                    : LocalDate.parse(String.valueOf(rawDate).substring(0, 10));
+
+            String[] details = String.valueOf(row.getOrDefault("bookingDetails", ""))
+                    .split("\\|", -1);
+            String courtName = details.length > 1
+                    ? details[1].split("•", 2)[0].trim()
+                    : "";
+            String bookingTime = details.length > 2 ? details[2].trim() : "";
+            availability.add(new PlayBookingAvailabilityResponse(
+                    bookingDate,
+                    courtName,
+                    bookingTime));
+        }
+        return availability;
     }
 
     @Override

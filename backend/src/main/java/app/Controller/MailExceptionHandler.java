@@ -1,4 +1,4 @@
-package app.Controller;
+package app.controller;
 
 import java.util.Map;
 

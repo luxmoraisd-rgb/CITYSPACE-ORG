@@ -1,6 +1,6 @@
 import React, { useEffect, useState, useMemo } from "react";
 import { useParams, useNavigate, useLocation } from "react-router-dom";
-import Footer from "../footer/Footer";
+import Footer from "../home/Footer";
 import { fetchVenueById } from "../../api/playApi";
 import { formatIsoOrDisplayDate, isPresentOrFutureDateStr } from "../../utils/eventSchedule";
 import "./SportingEventDetail.css";

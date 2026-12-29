@@ -45,4 +45,3 @@ public class EventSlotServiceimpl implements EventSlotService {
         );
     }
 }
-

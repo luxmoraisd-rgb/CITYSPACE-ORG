@@ -2,6 +2,7 @@ import { useEffect, useState } from "react";
 import { useLocation, useNavigate, useParams } from "react-router-dom";
 import { FiArrowLeft, FiCheck, FiMinus, FiPlus } from "react-icons/fi";
 import axiosInstance from "../../api/axios";
+import { fetchEventSlots, fetchEventTicketCategories, normalizeEventImageUrl } from "../../api/eventsApi";
 import "./EventBooking.css";
 
 const defaultAreas = [
@@ -19,6 +20,12 @@ function EventBooking() {
   const { id } = useParams();
   const passedExperience = location.state?.experience || location.state?.event;
   const [loadedExperience, setLoadedExperience] = useState(null);
+  const [vendorCategories, setVendorCategories] = useState(
+    Array.isArray(passedExperience?.ticketCategories) ? passedExperience.ticketCategories : []
+  );
+  const [vendorSlots, setVendorSlots] = useState(
+    Array.isArray(passedExperience?.slots) ? passedExperience.slots : []
+  );
   const [isLoadingEvent, setIsLoadingEvent] = useState(!passedExperience && Boolean(id));
   const [selectedAreaId, setSelectedAreaId] = useState(
     location.state?.selectedAreaId || "general"
@@ -28,9 +35,37 @@ function EventBooking() {
   );
 
   useEffect(() => {
-    if (passedExperience || !id) return;
+    const targetId = id || passedExperience?.eventId || passedExperience?.id;
+    if (!targetId) return;
 
     let isMounted = true;
+
+    const loadExtras = async () => {
+      const [cats, slots] = await Promise.all([
+        fetchEventTicketCategories(targetId).catch(() => []),
+        fetchEventSlots(targetId).catch(() => []),
+      ]);
+      if (!isMounted) return;
+      if (Array.isArray(cats) && cats.length > 0) {
+        setVendorCategories(cats);
+        setSelectedAreaId((prev) =>
+          cats.some((c) => (c.ticketCategoryId || c.tier) === prev)
+            ? prev
+            : (cats[0].ticketCategoryId || cats[0].tier || prev)
+        );
+      }
+      if (Array.isArray(slots) && slots.length > 0) {
+        setVendorSlots(slots);
+      }
+    };
+
+    loadExtras();
+
+    if (passedExperience || !id) {
+      return () => {
+        isMounted = false;
+      };
+    }
 
     const loadExperienceData = async () => {
       try {
@@ -45,8 +80,9 @@ function EventBooking() {
             category: res.data.categoryName,
             location: res.data.eventLocation,
             date: res.data.eventDate || "Upcoming",
+            time: res.data.eventTime || "",
             price: res.data.eventPrice != null ? `₹${res.data.eventPrice}` : "Free",
-            image: res.data.eventImage,
+            image: normalizeEventImageUrl(res.data.eventImage),
             description: res.data.eventDescription,
             vipMultiplier: Number(res.data.vipMultiplier) || 2.0,
             premiumMultiplier: Number(res.data.premiumMultiplier) || 1.5,
@@ -72,8 +108,9 @@ function EventBooking() {
               category: found.categoryName,
               location: found.eventLocation,
               date: found.eventDate || "Upcoming",
+              time: found.eventTime || "",
               price: found.eventPrice != null ? `₹${found.eventPrice}` : "Free",
-              image: found.eventImage,
+              image: normalizeEventImageUrl(found.eventImage),
               description: found.eventDescription,
               vipMultiplier: Number(found.vipMultiplier) || 2.0,
               premiumMultiplier: Number(found.premiumMultiplier) || 1.5,
@@ -101,7 +138,15 @@ function EventBooking() {
 
   const experience = passedExperience || (String(loadedExperience?.id) === id ? loadedExperience : null);
   const basePrice = toPrice(experience?.price);
-  const areas = experience?.ticketAreas?.length
+  const areas = vendorCategories.length > 0
+    ? vendorCategories.map((tc, index) => ({
+        id: tc.ticketCategoryId || tc.tier || `tier-${index}`,
+        ticketCategoryId: tc.ticketCategoryId || "",
+        name: tc.tier || `Tier ${index + 1}`,
+        price: Number(tc.price) || basePrice,
+        description: tc.perks || (tc.availableCapacity != null ? `${tc.availableCapacity} tickets remaining` : "Event ticket tier"),
+      }))
+    : experience?.ticketAreas?.length
     ? experience.ticketAreas.map((area, index) => ({
         ...area,
         id: area.id || `area-${index}`,
@@ -123,12 +168,14 @@ function EventBooking() {
   const continueToPayment = () => {
     if (!experience || !selectedArea) return;
     const guestSummary = `${ticketQuantity} ${ticketQuantity === 1 ? "ticket" : "tickets"}`;
+    const primarySlot = vendorSlots[0] || experience?.slots?.[0] || null;
 
     navigate("/payment", {
       state: {
         booking: {
           eventId: experience.eventId || experience.id,
           vendorId: experience.vendorId || "",
+          slotId: primarySlot?.slotId || experience.slotId || "",
           ticketCategoryId: selectedArea.ticketCategoryId || "",
           ticketTier: selectedArea.name,
           guests: { adult: ticketQuantity, child: 0, infant: 0 },

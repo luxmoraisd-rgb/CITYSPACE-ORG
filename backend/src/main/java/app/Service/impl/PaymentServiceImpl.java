@@ -1,4 +1,4 @@
-package app.Service.impl;
+package app.service.impl;
 
 import java.math.BigDecimal;
 import java.math.RoundingMode;
@@ -6,11 +6,18 @@ import java.time.LocalDateTime;
 import java.util.List;
 import java.util.UUID;
 
+import org.json.JSONObject;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.beans.factory.annotation.Value;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
+import com.razorpay.Order;
+import com.razorpay.RazorpayClient;
+import com.razorpay.RazorpayException;
+
 import app.dao.BookingDao;
+import app.dao.BookingHistoryDao;
 import app.dao.DeliveryDetailsDao;
 import app.dao.PaymentDao;
 import app.dto.BookingCartItem;
@@ -18,7 +25,8 @@ import app.dto.DeliveryDetailsRequest;
 import app.dto.DirectBookingProduct;
 import app.dto.PaymentRequest;
 import app.dto.PaymentResponse;
-import app.Service.PaymentService;
+import app.exception.PaymentProcessingException;
+import app.service.PaymentService;
 
 @Service
 public class PaymentServiceImpl implements PaymentService {
@@ -31,6 +39,15 @@ public class PaymentServiceImpl implements PaymentService {
 
     @Autowired
     private DeliveryDetailsDao deliveryDetailsDao;
+
+    @Autowired(required = false)
+    private BookingHistoryDao bookingHistoryDao;
+
+    @Autowired
+    private RazorpayClient razorpayClient;
+
+    @Value("${razorpay.key.id}")
+    private String razorpayKeyId;
 
     @Override
     @Transactional
@@ -81,7 +98,7 @@ public class PaymentServiceImpl implements PaymentService {
                         "Requested quantity is not available");
             }
 
-            // Product price × quantity
+            // Product price � quantity
             bookingAmount =
                     product.getProductPrice()
                             .multiply(
@@ -95,7 +112,7 @@ public class PaymentServiceImpl implements PaymentService {
                 request.getCheckoutType())) {
 
             // =========================
-            // ADD TO CART → CHECKOUT
+            // ADD TO CART ? CHECKOUT
             // =========================
 
             cartItems =
@@ -191,17 +208,47 @@ public class PaymentServiceImpl implements PaymentService {
                         .substring(0, 8)
                         .toUpperCase();
 
-        // For our current simple flow,
-        // payment is considered successful immediately.
-        String paymentStatus = "SUCCESS";
+        boolean isCod = "COD".equalsIgnoreCase(request.getPaymentMethod())
+                || "PAY_AT_VENUE".equalsIgnoreCase(request.getPaymentMethod());
+        String bookingStatus = isCod ? "CONFIRMED" : "PENDING";
+        String paymentStatus = isCod ? "PENDING" : "CREATED";
+        String razorpayOrderId = null;
+        long amountInPaise = totalAmount
+                .multiply(BigDecimal.valueOf(100))
+                .longValueExact();
+
+        if (!isCod) {
+            try {
+                JSONObject orderRequest = new JSONObject();
+                orderRequest.put("amount", amountInPaise);
+                orderRequest.put("currency", "INR");
+                orderRequest.put("receipt", paymentId);
+                orderRequest.put("payment_capture", 1);
+
+                JSONObject notes = new JSONObject();
+                notes.put("bookingId", bookingId);
+                notes.put("userId", request.getUserId());
+                notes.put("category", "STORE");
+                notes.put("checkoutType", request.getCheckoutType());
+                orderRequest.put("notes", notes);
+
+                Order order = razorpayClient.orders.create(orderRequest);
+                razorpayOrderId = order.get("id");
+            } catch (RazorpayException e) {
+                throw new PaymentProcessingException(
+                        "Unable to create Razorpay payment order for store checkout", e);
+            }
+        }
 
         // -------------------------------------------------
         // 6. SAVE PAYMENT
         // -------------------------------------------------
 
-        paymentDao.savePayment(
+        paymentDao.saveStoreOrderPayment(
                 paymentId,
                 bookingId,
+                request.getUserId(),
+                razorpayOrderId,
                 bookingAmount,
                 gstPercentage,
                 gstAmount,
@@ -209,17 +256,19 @@ public class PaymentServiceImpl implements PaymentService {
                 totalAmount,
                 request.getPaymentMethod(),
                 paymentStatus,
-                transactionId
+                isCod ? "COD" : request.getCheckoutType().toUpperCase(),
+                isCod ? transactionId : null
         );
 
         // -------------------------------------------------
         // 7. CREATE PARENT BOOKING
         // -------------------------------------------------
 
-        bookingDao.createBooking(
+        bookingDao.createBookingWithStatus(
                 bookingId,
                 request.getUserId(),
-                totalAmount
+                totalAmount,
+                bookingStatus
         );
 
         // -------------------------------------------------
@@ -249,13 +298,14 @@ public class PaymentServiceImpl implements PaymentService {
                             .substring(0, 8)
                             .toUpperCase();
 
-            bookingDao.createBookingItem(
+            bookingDao.createBookingItemWithStatus(
                     bookingItemId,
                     bookingId,
                     product.getProductId(),
                     request.getQuantity(),
                     product.getProductPrice(),
                     productTotal,
+                    bookingStatus,
                     request.getUserId()
             );
 
@@ -283,13 +333,14 @@ public class PaymentServiceImpl implements PaymentService {
                                 .substring(0, 8)
                                 .toUpperCase();
 
-                bookingDao.createBookingItem(
+                bookingDao.createBookingItemWithStatus(
                         bookingItemId,
                         bookingId,
                         item.getProductId(),
                         item.getQuantity(),
                         item.getProductPrice(),
                         itemTotal,
+                        bookingStatus,
                         request.getUserId()
                 );
             }
@@ -328,14 +379,21 @@ public class PaymentServiceImpl implements PaymentService {
         );
 
         // -------------------------------------------------
-        // 10. CLEAR CART
+        // 10. CONFIRM STOCK & CLEAR CART FOR COD IMMEDIATELY
         // -------------------------------------------------
 
-        if ("CART".equalsIgnoreCase(
-                request.getCheckoutType())) {
-
-            bookingDao.clearCart(
-                    request.getUserId());
+        if (isCod) {
+            bookingDao.confirmStoreBooking(bookingId);
+            if ("CART".equalsIgnoreCase(request.getCheckoutType())) {
+                bookingDao.clearCart(request.getUserId());
+            }
+            if (bookingHistoryDao != null) {
+                try {
+                    bookingHistoryDao.insertBookingHistory(bookingId, request.getUserId());
+                } catch (Exception ignored) {
+                    // Do not fail COD checkout if history snapshot fails
+                }
+            }
         }
 
         // -------------------------------------------------
@@ -348,6 +406,14 @@ public class PaymentServiceImpl implements PaymentService {
         response.setPaymentId(paymentId);
 
         response.setBookingId(bookingId);
+
+        response.setRazorpayOrderId(razorpayOrderId);
+
+        response.setRazorpayKeyId(isCod ? null : razorpayKeyId);
+
+        response.setAmount(amountInPaise);
+
+        response.setCurrency("INR");
 
         response.setBookingAmount(
                 bookingAmount);
@@ -371,14 +437,18 @@ public class PaymentServiceImpl implements PaymentService {
                 paymentStatus);
 
         response.setTransactionId(
-                transactionId);
+                isCod ? transactionId : null);
 
         response.setPaymentDate(
                 LocalDateTime.now());
 
         response.setMessage(
-                "Payment successful and booking confirmed");
+                isCod
+                        ? "Order confirmed with Cash on Delivery"
+                        : "Razorpay order created");
 
         return response;
     }
 }
+
+ 

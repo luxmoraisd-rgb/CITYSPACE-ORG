@@ -1,5 +1,5 @@
 
-package app.Service;
+package app.service;
 
 import app.dto.response.GlobalSearchResponse;
 

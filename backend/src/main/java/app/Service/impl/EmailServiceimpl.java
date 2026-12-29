@@ -1,10 +1,10 @@
-package app.Service.impl;
+package app.service.impl;
 
 import java.io.IOException;
 import java.io.InputStream;
 import java.nio.charset.StandardCharsets;
 
-import app.Service.EmailService;
+import app.service.EmailService;
 
 import jakarta.mail.MessagingException;
 import jakarta.mail.internet.MimeMessage;

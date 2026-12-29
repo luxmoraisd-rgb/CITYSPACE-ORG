@@ -1,4 +1,4 @@
-package app.Controller;
+package app.controller;
 
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.ResponseEntity;
@@ -7,8 +7,7 @@ import org.springframework.web.bind.annotation.*;
 
 import app.dto.PaymentRequest;
 import app.dto.PaymentResponse;
-import app.Service.impl.PaymentServiceImpl;
-
+import app.service.impl.PaymentServiceImpl;
 import jakarta.validation.Valid;
 
 @RestController

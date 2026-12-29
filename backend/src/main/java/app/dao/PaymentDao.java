@@ -16,6 +16,22 @@ public interface PaymentDao {
             String paymentStatus,
             String transactionId
     );
+
+    void saveStoreOrderPayment(
+            String paymentId,
+            String bookingId,
+            String userId,
+            String razorpayOrderId,
+            BigDecimal bookingAmount,
+            BigDecimal gstPercentage,
+            BigDecimal gstAmount,
+            BigDecimal convenienceFee,
+            BigDecimal totalAmount,
+            String paymentMethod,
+            String paymentStatus,
+            String paymentType,
+            String transactionId
+    );
     
     void updatePayment(
             String paymentId,
