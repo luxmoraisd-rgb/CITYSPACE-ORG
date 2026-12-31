@@ -94,11 +94,11 @@ const resolveDiningImageUrl = (src) => {
   const trimmed = String(src || '').trim();
   if (!trimmed) return '';
   if (/^(https?:|data:|blob:)/i.test(trimmed)) return trimmed;
-  if (trimmed.startsWith('/uploads/')) return `http://localhost:8081${trimmed}`;
-  if (trimmed.startsWith('uploads/')) return `http://localhost:8081/${trimmed}`;
+  if (trimmed.startsWith('/uploads/')) return trimmed;
+  if (trimmed.startsWith('uploads/')) return `/${trimmed}`;
   const clean = trimmed.replace(/^\/+/, '');
   if (/^(dining|stores|events|play|activities)\//i.test(clean)) {
-    return `http://localhost:8081/uploads/${clean}`;
+    return `/uploads/${clean}`;
   }
   return trimmed;
 };
@@ -108,6 +108,9 @@ const normalizeImages = (images) => {
   if (typeof images === 'string') return images.split(/\s+/).map(resolveDiningImageUrl).filter(Boolean);
   return [];
 };
+
+const normalizeImageCandidates = (...candidates) =>
+  candidates.flatMap((candidate) => normalizeImages(candidate));
 
 function Diningdetail({ bookingMode = false }) {
   const params = useParams();
@@ -171,6 +174,7 @@ function Diningdetail({ bookingMode = false }) {
   const [paymentTouched, setPaymentTouched] = useState({});
   const [showAllPhotos, setShowAllPhotos] = useState(false);
   const [previewMenuImage, setPreviewMenuImage] = useState(null);
+  const [brokenMenuImages, setBrokenMenuImages] = useState([]);
   const [showAdditionalOffers, setShowAdditionalOffers] = useState(false);
   const [diningHours, setDiningHours] = useState(
     Array.isArray(initialDining?.diningHours) ? initialDining.diningHours : []
@@ -220,11 +224,17 @@ function Diningdetail({ bookingMode = false }) {
 
   useEffect(() => {
     window.scrollTo({ top: 0, left: 0, behavior: 'instant' });
+    setBrokenMenuImages([]);
     let active = true;
 
     const applyDiningData = (data) => {
       const name = data.eventName || data.name || data.title || 'Restaurant';
-      const images = normalizeImages(data.eventImages || data.images);
+      const images = normalizeImageCandidates(
+        data.eventImages,
+        data.images,
+        data.eventImage,
+        data.image
+      );
       const menuImages = normalizeImages(data.menuImages);
       const locationObj = data.location && typeof data.location === 'object' ? data.location : null;
       const resolvedLocation =
@@ -616,8 +626,12 @@ function Diningdetail({ bookingMode = false }) {
     return () => observer.disconnect();
   }, [dining]);
 
-  const images = normalizeImages(dining?.eventImages || dining?.images);
-  const heroImage = images[0] || '';
+  const images = normalizeImageCandidates(
+    dining?.eventImages,
+    dining?.images,
+    dining?.eventImage,
+    dining?.image
+  );
   const gridThumbs = images.slice(1, 5);
   const allPhotos = images;
 
@@ -663,12 +677,13 @@ function Diningdetail({ bookingMode = false }) {
 
   const menuImages = useMemo(() => {
     const dbMenu = normalizeImages(dining?.menuImages);
-    if (dbMenu.length > 0) {
-      return [...new Set(dbMenu)].slice(0, 10);
-    }
-    const eventImgs = normalizeImages(dining?.eventImages);
-    return eventImgs.slice(0, 5);
-  }, [dining?.eventImages, dining?.menuImages]);
+    const candidates = dbMenu.length > 0
+      ? [...new Set(dbMenu)].slice(0, 10)
+      : normalizeImages(dining?.eventImages).slice(0, 5);
+    return candidates.filter((img) => !brokenMenuImages.includes(img));
+  }, [dining?.eventImages, dining?.menuImages, brokenMenuImages]);
+
+  const heroImage = images[0] || '';
 
   if (loading && !dining) return <main className="rd-loading">Loading restaurant details…</main>;
   if (!dining) {
@@ -978,7 +993,7 @@ function Diningdetail({ bookingMode = false }) {
                   location: response?.eventLocation || address,
                   date: dateFormatted,
                   time: confirmedTimeRange,
-                  image: heroImage,
+                  image: heroImage || menuImages[0] || '',
                   price: `₹${chargedAmount}`,
                 },
                 ticketTier: selectedSeatingArea?.name || '',
@@ -1043,10 +1058,17 @@ function Diningdetail({ bookingMode = false }) {
         cancelDiningBooking(pendingBookingId, pendingBookingUserId).catch(() => {});
       }
       const status = error?.response?.status;
-      if (status === 401 || status === 403) {
+      if (status === 401) {
         setBookingError('Your session has expired or requires login. Please sign in to confirm your table booking.');
       } else {
-        setBookingError(extractApiErrorMessage(error));
+        setBookingError(
+          extractApiErrorMessage(
+            error,
+            status === 403
+              ? 'You are signed in, but the booking request was denied.'
+              : undefined
+          )
+        );
       }
     } finally {
       setSubmittingBooking(false);
@@ -1168,7 +1190,7 @@ function Diningdetail({ bookingMode = false }) {
               type="button"
               className="rd-fullpage-back-btn"
               style={{ background: '#ffc857', color: '#18181b', borderColor: '#ffc857', fontWeight: 800 }}
-              onClick={() => navigate('/my-bookings')}
+              onClick={() => navigate('/dining/my-bookings')}
             >
               View My Bookings →
             </button>
@@ -1881,7 +1903,16 @@ function Diningdetail({ bookingMode = false }) {
                         aria-label={`Open menu page ${index + 1}`}
                       >
                         <span className="rd-menu-page-image">
-                          <img src={image} alt="" loading="lazy" />
+                          <img
+                            src={image}
+                            alt=""
+                            loading="lazy"
+                            onError={() => {
+                              setBrokenMenuImages((prev) =>
+                                prev.includes(image) ? prev : [...prev, image]
+                              );
+                            }}
+                          />
                         </span>
                       </button>
                     ))}

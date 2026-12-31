@@ -1,4 +1,4 @@
-package app.Service.impl;
+package app.service.impl;
 
 import java.util.List;
 import java.util.UUID;
@@ -10,7 +10,7 @@ import org.springframework.transaction.annotation.Transactional;
 import app.dao.PlayEventDao;
 import app.dto.PlayEventRequestDto;
 import app.dto.PlayEventResponseDto;
-import app.Service.PlayEventService;
+import app.service.PlayEventService;
 import app.util.CommonEventUtil;
 
 @Service
@@ -41,11 +41,11 @@ public class PlayEventServiceImpl implements PlayEventService {
     @Override
     public PlayEventResponseDto createEvent(PlayEventRequestDto request) {
 
-        String id = "CSEV" +
+        String id = (String) ("CSEV" +
             UUID.randomUUID().toString()
                 .replace("-", "")
                 .substring(0, 8)
-                .toUpperCase();
+                .toUpperCase());
 
         return eventDao.createEvent(id, request);
     }

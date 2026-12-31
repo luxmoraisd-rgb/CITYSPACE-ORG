@@ -1,4 +1,4 @@
-package app.Service;
+package app.service;
 
 import java.math.BigDecimal;
 import java.time.LocalDate;

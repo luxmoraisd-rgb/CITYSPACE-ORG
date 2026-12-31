@@ -1,4 +1,4 @@
-package app.Controller;
+package app.controller;
 
 import java.util.Map;
 
@@ -10,7 +10,7 @@ import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 
-import app.Service.BookingConfirmationService;
+import app.service.BookingConfirmationService;
 
 @RestController
 @RequestMapping("/api/booking-confirmations")

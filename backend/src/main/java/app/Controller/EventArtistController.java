@@ -1,12 +1,12 @@
 
-package app.Controller;
+package app.controller;
 
 import java.util.List;
 
 import org.springframework.web.bind.annotation.*;
 
-import app.Service.EventArtistService;
 import app.entity.EventArtist;
+import app.service.EventArtistService;
 
 @RestController
 @RequestMapping("/api")

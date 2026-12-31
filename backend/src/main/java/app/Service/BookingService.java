@@ -1,4 +1,4 @@
-package app.Service;
+package app.service;
 
 import app.dto.BookingResponse;
 import app.dto.DirectBookingProduct;

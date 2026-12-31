@@ -342,9 +342,9 @@ export default function ActivityBookingPage() {
         throw new Error('Booking was created without a confirmation ID.');
       }
       createdBookingId = realBookingId;
-      let backendStatus = apiRes?.bookingStatus || 'PENDING';
+      let backendStatus = apiRes?.bookingStatus || (paymentMethod === 'venue' || Number(totalAmount) <= 0 ? 'CONFIRMED' : 'PENDING');
 
-      if (paymentMethod !== 'venue') {
+      if (paymentMethod !== 'venue' && Number(totalAmount) > 0) {
         const orderResponse = await createPaymentOrder(realBookingId, userId);
         if (!orderResponse?.razorpayOrderId || !orderResponse?.razorpayKeyId || Number(orderResponse.amount) <= 0) {
           throw new Error('Unable to start secure payment for this activity.');

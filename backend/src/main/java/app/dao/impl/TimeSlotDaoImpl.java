@@ -1,6 +1,7 @@
 package app.dao.impl;
 
 import java.util.List;
+import java.util.stream.Collectors;
 
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.jdbc.core.JdbcTemplate;
@@ -111,37 +112,62 @@ public class TimeSlotDaoImpl implements TimeSlotDao {
 
 	@Override
 	public List<TimeSlotResponseDto> getAllTimeSlots() {
-		// TODO Auto-generated method stub
-		return null;
+		return getAll().stream()
+				.map(this::toResponse)
+				.collect(Collectors.toList());
 	}
 
 	@Override
 	public TimeSlotResponseDto getTimeSlotById(Long id) {
-		// TODO Auto-generated method stub
-		return null;
+		PlayTimeSlot timeSlot = getById(id);
+		return timeSlot == null ? null : toResponse(timeSlot);
 	}
 
 	@Override
 	public List<TimeSlotResponseDto> getTimeSlotsByVenueId(Long venueId) {
-		// TODO Auto-generated method stub
-		return null;
+		return getByVenueId(venueId).stream()
+				.map(this::toResponse)
+				.collect(Collectors.toList());
 	}
 
 	@Override
 	public TimeSlotResponseDto createTimeSlot(TimeSlotRequestDto request) {
-		// TODO Auto-generated method stub
-		return null;
+		PlayTimeSlot timeSlot = new PlayTimeSlot();
+		timeSlot.setVenueId(request.getVenueId());
+		timeSlot.setDate(request.getDate());
+		timeSlot.setSlotTiming(request.getSlotTiming());
+		timeSlot.setAvailability(request.getAvailability());
+		timeSlot.setPrice(request.getPrice());
+		save(timeSlot);
+		return toResponse(timeSlot);
 	}
 
 	@Override
 	public TimeSlotResponseDto updateTimeSlot(Long id, TimeSlotRequestDto request) {
-		// TODO Auto-generated method stub
-		return null;
+		PlayTimeSlot timeSlot = new PlayTimeSlot();
+		timeSlot.setId(id);
+		timeSlot.setVenueId(request.getVenueId());
+		timeSlot.setDate(request.getDate());
+		timeSlot.setSlotTiming(request.getSlotTiming());
+		timeSlot.setAvailability(request.getAvailability());
+		timeSlot.setPrice(request.getPrice());
+		update(timeSlot);
+		return toResponse(timeSlot);
 	}
 
 	@Override
 	public void deleteTimeSlot(Long id) {
-		// TODO Auto-generated method stub
-		
+		delete(id);
+	}
+
+	private TimeSlotResponseDto toResponse(PlayTimeSlot timeSlot) {
+		TimeSlotResponseDto response = new TimeSlotResponseDto();
+		response.setId(timeSlot.getId());
+		response.setVenueId(timeSlot.getVenueId());
+		response.setDate(timeSlot.getDate());
+		response.setSlotTiming(timeSlot.getSlotTiming());
+		response.setAvailability(timeSlot.getAvailability());
+		response.setPrice(timeSlot.getPrice());
+		return response;
 	}
 }

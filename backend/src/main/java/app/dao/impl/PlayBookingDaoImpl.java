@@ -2,6 +2,7 @@
 package app.dao.impl;
 
 import java.util.List;
+import java.util.Map;
 import java.util.Optional;
 
 import org.springframework.beans.factory.annotation.Value;
@@ -34,12 +35,23 @@ public class PlayBookingDaoImpl implements PlayBookingDao {
     @Value("${play.booking.updateStatus}")
     private String updateBookingStatusSql;
 
+    @Value("${play.booking.findByVendorId}")
+    private String findByVendorIdSql;
+
+    @Value("${play.booking.findConfirmedAvailabilityByVendorId}")
+    private String findAvailabilityByVendorIdSql;
+
     public PlayBookingDaoImpl(JdbcTemplate jdbcTemplate) {
         this.jdbcTemplate = jdbcTemplate;
     }
 
     @Override
     public int createBooking(String bookingId, PlayBookingRequest request) {
+        String initialStatus =
+            ("PAY_AT_VENUE".equalsIgnoreCase(request.getPaymentMethod())
+                || (request.getAmount() != null && request.getAmount().compareTo(java.math.BigDecimal.ZERO) == 0))
+                ? "CONFIRMED"
+                : "PENDING";
 
         return jdbcTemplate.update(
             createBookingSql,
@@ -53,7 +65,7 @@ public class PlayBookingDaoImpl implements PlayBookingDao {
             request.getBookingDetails(),
             request.getBookingDate(),
             request.getAmount(),
-            "PENDING"
+            initialStatus
         );
     }
 
@@ -82,6 +94,16 @@ public class PlayBookingDaoImpl implements PlayBookingDao {
             PlayBookingMapper.responseMapper(),
             userId
         );
+    }
+
+    @Override
+    public List<Map<String, Object>> findByVendorId(String vendorId) {
+        return jdbcTemplate.queryForList(findByVendorIdSql, vendorId);
+    }
+
+    @Override
+    public List<Map<String, Object>> findAvailabilityByVendorId(String vendorId) {
+        return jdbcTemplate.queryForList(findAvailabilityByVendorIdSql, vendorId);
     }
 
     @Override

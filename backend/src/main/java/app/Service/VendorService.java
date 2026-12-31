@@ -1,4 +1,6 @@
-package app.Service;
+package app.service;
+
+import java.util.Map;
 
 import app.dto.ProductRequest;
 import app.dto.ProductUpdateRequest;
@@ -41,9 +43,7 @@ public interface VendorService {
     StoreDescriptionResponse updateStoreDescription(
             String storeId,
             StoreDescriptionUpdateRequest request);
-    
-    
-    
-    
-   
+
+    Map<String, Object> getVendorBookings(String vendorId);
+
 }

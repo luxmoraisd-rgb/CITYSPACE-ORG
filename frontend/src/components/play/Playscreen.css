@@ -604,6 +604,36 @@
   margin: 0;
 }
 
+.play-my-bookings-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 10px 16px;
+  border: 1px solid #f4b942;
+  border-radius: 999px;
+  background: #ffc857;
+  color: #18181b;
+  font: inherit;
+  font-size: 14px;
+  font-weight: 700;
+  line-height: 1;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: background 0.18s ease, box-shadow 0.18s ease, transform 0.18s ease;
+}
+
+.play-my-bookings-btn:hover {
+  background: #f4b942;
+  box-shadow: 0 3px 10px rgba(180, 83, 9, 0.18);
+  transform: translateY(-1px);
+}
+
+.play-my-bookings-btn:focus-visible {
+  outline: 3px solid rgba(180, 83, 9, 0.35);
+  outline-offset: 3px;
+}
+
 /* Title row: back button + heading side by side */
 .venues-title-row {
   display: flex;

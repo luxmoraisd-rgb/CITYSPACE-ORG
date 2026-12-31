@@ -1,6 +1,4 @@
-package app.Service.impl;
-
-import app.Service.EventBookingService;
+package app.service.impl;
 
 import java.math.BigDecimal;
 import java.time.LocalDate;
@@ -17,6 +15,7 @@ import org.springframework.transaction.annotation.Transactional;
 import app.dao.EventBookingDao;
 import app.entity.Event;
 import app.entity.EventBooking;
+import app.service.EventBookingService;
 
 @Service
 public class EventBookingServiceimpl implements EventBookingService {

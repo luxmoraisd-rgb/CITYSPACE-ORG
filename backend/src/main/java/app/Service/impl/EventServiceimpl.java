@@ -1,7 +1,5 @@
 
-package app.Service.impl;
-
-import app.Service.EventService;
+package app.service.impl;
 
 import java.util.ArrayList;
 import java.util.LinkedHashMap;
@@ -16,6 +14,7 @@ import app.dao.EventDao;
 import app.dto.CategoryResponse;
 import app.entity.Category;
 import app.entity.Event;
+import app.service.EventService;
 import app.util.CommonEventUtil;
 import app.util.DistanceCalculator;
 import app.util.LocationUtil;
@@ -295,5 +294,15 @@ public class EventServiceimpl implements EventService {
 
         return eventDao.updateTicketMultipliers(
                 eventId, vipMultiplier, premiumMultiplier);
+    }
+
+    @Override
+    public Map<String, Object> getEventGuidelines(String eventId) {
+        return eventDao.getEventGuidelines(eventId);
+    }
+
+    @Override
+    public List<Map<String, Object>> getEventTicketCategories(String eventId) {
+        return eventDao.getEventTicketCategories(eventId);
     }
 }

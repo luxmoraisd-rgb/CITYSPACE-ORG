@@ -13,6 +13,15 @@ import {
 
 const inFlightGetRequests = new Map();
 
+const unwrapApiResponse = (payload) =>
+  payload &&
+  typeof payload === 'object' &&
+  !Array.isArray(payload) &&
+  typeof payload.success === 'boolean' &&
+  'data' in payload
+    ? payload.data
+    : payload;
+
 const getInFlight = (url, config) => {
   const params = new URLSearchParams(config?.params || {}).toString();
   const key = params ? `${url}?${params}` : url;
@@ -65,8 +74,9 @@ export const fetchAllEvents = async (params = {}, { includeSlots = true } = {}) 
 
   const url = query.toString() ? `/events?${query.toString()}` : '/events';
   const res = await getInFlight(url);
-  const events = Array.isArray(res.data) ? res.data : [];
-  if (events.length === 0) return res.data;
+  const payload = unwrapApiResponse(res.data);
+  const events = Array.isArray(payload) ? payload : [];
+  if (events.length === 0) return events;
   if (!includeSlots) return events;
 
   return enrichEventsWithSlots(events);
@@ -76,7 +86,8 @@ export const fetchEventsNearby = async (latitude, longitude, radiusKm = 50) => {
   const res = await axiosInstance.get('/events/nearby', {
     params: { latitude, longitude, radiusKm },
   });
-  const events = Array.isArray(res.data) ? res.data : [];
+  const payload = unwrapApiResponse(res.data);
+  const events = Array.isArray(payload) ? payload : [];
   return enrichEventsWithSlots(events);
 };
 
@@ -102,7 +113,8 @@ export const fetchEventCategories = async (locationOrOptions = {}) => {
     }
 
     const res = await getInFlight('/events/categories', { params });
-    return Array.isArray(res.data) ? res.data : [];
+    const payload = unwrapApiResponse(res.data);
+    return Array.isArray(payload) ? payload : [];
   } catch {
     return [];
   }
@@ -111,18 +123,18 @@ export const fetchEventCategories = async (locationOrOptions = {}) => {
 // Fetch events by a backend category name/id
 export const fetchEventsByCategory = async (categoryId) => {
   const res = await axiosInstance.get(`/events/category/${encodeURIComponent(categoryId)}`);
-  return res.data;
+  return unwrapApiResponse(res.data);
 };
 
 // Fetch event by ID
 export const fetchEventById = async (id) => {
   const res = await axiosInstance.get(`/events/${id}`);
-  return res.data;
+  return unwrapApiResponse(res.data);
 };
 
 export const searchEvents = async (name) => {
   const res = await axiosInstance.get('/events/search', { params: { name } });
-  return res.data;
+  return unwrapApiResponse(res.data);
 };
 
 export const createEvent = async (event) => {
@@ -312,8 +324,12 @@ export const normalizeBackendEvents = (events = []) =>
       const rawDate = event.eventDate || event.date || '';
       const formattedDate = formatIsoOrDisplayDate(rawDate);
       const formattedTime = event.eventTime ? formatTimeSlot(event.eventTime) : '';
-      const rawImage = event.eventImage || (Array.isArray(event.eventImages) && event.eventImages[0]) || event.image || '';
+      const rawImages = Array.isArray(event.eventImages)
+        ? event.eventImages.map(normalizeEventImageUrl).filter(Boolean)
+        : [];
+      const rawImage = event.eventImage || rawImages[0] || event.image || '';
       const image = normalizeEventImageUrl(rawImage);
+      const eventImages = rawImages.length > 0 ? rawImages : (image ? [image] : []);
       const mins = Number(event.durationMinutes);
       const duration =
         event.duration ||
@@ -348,6 +364,7 @@ export const normalizeBackendEvents = (events = []) =>
         priceValue,
         rating: String(event.rating != null ? event.rating : "0.0"),
         image,
+        eventImages,
         description: event.eventDescription || event.description || '',
       };
     });

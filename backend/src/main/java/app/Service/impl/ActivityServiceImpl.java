@@ -1,4 +1,4 @@
-package app.Service.impl;
+package app.service.impl;
 
 import java.math.BigDecimal;
 import java.time.LocalDate;
@@ -12,7 +12,7 @@ import app.dao.ActivityDao;
 import app.dto.ActivityResponseDto;
 import app.entity.Activity;
 import app.exception.ResourceNotFoundException;
-import app.Service.ActivityService;
+import app.service.ActivityService;
 import app.util.CommonEventUtil;
 
 @Service
@@ -225,6 +225,7 @@ public class ActivityServiceImpl implements ActivityService {
         ActivityResponseDto dto = new ActivityResponseDto();
 
         dto.setId(activity.getId());
+        dto.setVendorId(activity.getVendorId());
         dto.setName(activity.getName());
         dto.setCategory(activity.getCategory());
         dto.setDescription(activity.getDescription());

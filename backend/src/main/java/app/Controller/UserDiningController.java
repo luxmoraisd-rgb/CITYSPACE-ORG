@@ -128,6 +128,13 @@ public ResponseEntity<List<Map<String, Object>>> getDiningHours(
 
         return ResponseEntity.ok(response);
     }
+
+    @GetMapping("/booking/dining/vendor/{vendorId}")
+    public ResponseEntity<List<Map<String, Object>>> getDiningBookingsByVendor(
+            @PathVariable String vendorId) {
+
+        return ResponseEntity.ok(userService.getDiningBookingsByVendor(vendorId));
+    }
     
    
     

@@ -127,7 +127,7 @@ public interface UserDiningDao {
    
     // RESTAURANT DETAILS
   
-    RestaurantDetails getRestaurantDetails(String eventId);
+    RestaurantDetails getRestaurantDetailsByVendorId(String vendorId);
 
 
     
@@ -145,6 +145,8 @@ public interface UserDiningDao {
 
     List<Map<String, Object>> getDiningHoursByEventId(String eventId);
 
+    List<Map<String, Object>> getDiningBookingsByVendor(String vendorId);
+
 
     
     // USER METHODS
@@ -152,6 +154,8 @@ public interface UserDiningDao {
     User getUser(String userId);
 
     User getActiveUserByEmail(String email);
+
+    User getOrCreateActiveUserByEmail(String email);
 
 }
 

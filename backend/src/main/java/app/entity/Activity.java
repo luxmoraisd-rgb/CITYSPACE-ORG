@@ -8,6 +8,7 @@ import java.util.Locale;
 public class Activity {
 
     private String id;
+    private String vendorId;
     private String name;
     private String category;
     private String description;
@@ -37,6 +38,14 @@ public class Activity {
 
     public void setId(String id) {
         this.id = id;
+    }
+
+    public String getVendorId() {
+        return vendorId;
+    }
+
+    public void setVendorId(String vendorId) {
+        this.vendorId = vendorId;
     }
 
     public String getName() {

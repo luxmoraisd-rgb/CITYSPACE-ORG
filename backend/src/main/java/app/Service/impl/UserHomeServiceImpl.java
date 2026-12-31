@@ -1,4 +1,4 @@
-package app.Service.impl;
+package app.service.impl;
 
 import java.util.List;
 import java.util.Map;
@@ -13,7 +13,7 @@ import app.dto.UpcomingEventResponse;
 import app.entity.Event;
 import app.mapper.EventResponseMapper;
 import app.mapper.UpcomingEventMapper;
-import app.Service.UserHomeService;
+import app.service.UserHomeService;
 import app.util.OverallEvents;
 import app.util.RatingCalculation;
 

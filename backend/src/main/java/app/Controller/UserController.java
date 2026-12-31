@@ -1,4 +1,4 @@
-package app.Controller;
+package app.controller;
 
 import java.util.List;
 
@@ -30,8 +30,7 @@ import app.dto.StoreListResponse;
 import app.dto.StoreProductResponse;
 import app.dto.UserUpdateProfileRequest;
 import app.entity.Event;
-import app.Service.impl.UserServiceImpl;
-
+import app.service.impl.UserServiceImpl;
 import jakarta.validation.Valid;
 import jakarta.validation.constraints.DecimalMax;
 import jakarta.validation.constraints.DecimalMin;

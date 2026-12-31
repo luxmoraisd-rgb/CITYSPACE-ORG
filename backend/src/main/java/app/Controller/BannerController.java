@@ -1,4 +1,4 @@
-package app.Controller;
+package app.controller;
 
 import java.util.List;
 
@@ -10,7 +10,8 @@ import org.springframework.web.bind.annotation.*;
 
 import app.dto.BannerRequestDto;
 import app.dto.BannerResponseDto;
-import app.Service.BannerService;
+import app.service.BannerService;
+
 
 @RestController
 @RequestMapping("/api/banners")

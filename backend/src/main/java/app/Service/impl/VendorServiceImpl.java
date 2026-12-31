@@ -1,13 +1,17 @@
-package app.Service.impl;
+package app.service.impl;
 
 import java.math.BigDecimal;
 import java.time.LocalDateTime;
+import java.util.LinkedHashMap;
+import java.util.Map;
+
 
 import org.springframework.beans.BeanUtils;
-import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
 
 import app.dao.VendorDao;
+
 import app.dto.ProductRequest;
 import app.dto.ProductUpdateRequest;
 import app.dto.ProductVariantRequest;
@@ -17,43 +21,89 @@ import app.dto.StoreLogoResponse;
 import app.dto.StoreLogoUpdateRequest;
 import app.dto.StoreNameResponse;
 import app.dto.StoreNameUpdateRequest;
+
 import app.entity.StoreDetails;
 import app.entity.StoreProduct;
 import app.exception.ResourceNotFoundException;
-import app.Service.VendorService;
-import jakarta.transaction.Transactional;
+import app.service.VendorService;
+
+import lombok.RequiredArgsConstructor;
 
 @Service
+@RequiredArgsConstructor
+@Transactional(readOnly = true)
 public class VendorServiceImpl implements VendorService {
 
-    @Autowired
-    private VendorDao vendorDao;
+    private final VendorDao vendorDao;
 
+    private static final BigDecimal MAX_PERCENTAGE =
+            new BigDecimal("100");
 
-    // =========================================================
-    // STORE NAME
-    // =========================================================
+    private static final BigDecimal MAX_RATING =
+            new BigDecimal("5");
+
+    // ==========================================
+    // GET STORE DETAILS
+    // ==========================================
+
+    @Override
+    public StoreDetails getStoreDetails(String storeId) {
+
+        validateRequired(storeId, "Store ID");
+
+        StoreDetails storeDetails =
+                vendorDao.getStoreDetails(storeId);
+
+        if (storeDetails == null) {
+
+            throw new ResourceNotFoundException(
+                    "Store not found: " + storeId
+            );
+        }
+
+        return storeDetails;
+    }
+
+    // ==========================================
+    // GET STORE NAME
+    // ==========================================
 
     @Override
     public StoreNameResponse getStoreName(String storeId) {
 
         StoreDetails storeDetails =
-                vendorDao.getStoreDetails(storeId);
+                getStoreDetails(storeId);
 
         StoreNameResponse response =
                 new StoreNameResponse();
 
-        response.setStoreName(storeDetails.getStoreName());
-        response.setStoreUrl(storeDetails.getStoreUrl());
+        response.setStoreName(
+                storeDetails.getStoreName());
+
+        response.setStoreUrl(
+                storeDetails.getStoreUrl());
 
         return response;
     }
 
+    // ==========================================
+    // UPDATE STORE NAME
+    // ==========================================
 
     @Override
+    @Transactional
     public StoreNameResponse updateStoreName(
             String storeId,
             StoreNameUpdateRequest request) {
+
+        getStoreDetails(storeId);
+
+        validateRequest(request);
+
+        validateRequired(
+                request.getStoreName(),
+                "Store name"
+        );
 
         int updated = vendorDao.updateStoreName(
                 storeId,
@@ -62,41 +112,44 @@ public class VendorServiceImpl implements VendorService {
                 storeId
         );
 
-        if (updated == 0) {
-            throw new ResourceNotFoundException(
-                    "Store not found"
-            );
-        }
+        verifyUpdatedRows(updated, "Store");
 
         return getStoreName(storeId);
     }
 
-
-    // =========================================================
-    // STORE LOGO
-    // =========================================================
+    // ==========================================
+    // GET STORE LOGO
+    // ==========================================
 
     @Override
-    public StoreLogoResponse getStoreLogo(String storeId) {
+    public StoreLogoResponse getStoreLogo(
+            String storeId) {
 
         StoreDetails storeDetails =
-                vendorDao.getStoreDetails(storeId);
+                getStoreDetails(storeId);
 
         StoreLogoResponse response =
                 new StoreLogoResponse();
 
         response.setStoreLogo(
-                storeDetails.getStoreLogo()
-        );
+                storeDetails.getStoreLogo());
 
         return response;
     }
 
+    // ==========================================
+    // UPDATE STORE LOGO
+    // ==========================================
 
     @Override
+    @Transactional
     public StoreLogoResponse updateStoreLogo(
             String storeId,
             StoreLogoUpdateRequest request) {
+
+        getStoreDetails(storeId);
+
+        validateRequest(request);
 
         int updated = vendorDao.updateStoreLogo(
                 storeId,
@@ -104,60 +157,59 @@ public class VendorServiceImpl implements VendorService {
                 storeId
         );
 
-        if (updated == 0) {
-            throw new ResourceNotFoundException(
-                    "Store not found"
-            );
-        }
+        verifyUpdatedRows(updated, "Store");
 
-        StoreDetails storeDetails =
-                vendorDao.getStoreDetails(storeId);
-
-        StoreLogoResponse response =
-                new StoreLogoResponse();
-
-        response.setStoreLogo(
-                storeDetails.getStoreLogo()
-        );
-
-        return response;
+        return getStoreLogo(storeId);
     }
 
-
-    // =========================================================
-    // STORE DESCRIPTION
-    // =========================================================
+    // ==========================================
+    // GET STORE DESCRIPTION
+    // ==========================================
 
     @Override
     public StoreDescriptionResponse getStoreDescription(
             String storeId) {
 
+        validateRequired(storeId, "Store ID");
+
         StoreDetails storeDetails =
                 vendorDao.getStoreDescription(storeId);
+
+        if (storeDetails == null) {
+
+            throw new ResourceNotFoundException(
+                    "Store not found: " + storeId
+            );
+        }
 
         StoreDescriptionResponse response =
                 new StoreDescriptionResponse();
 
         response.setShortDescription(
-                storeDetails.getShortDescription()
-        );
+                storeDetails.getShortDescription());
 
         response.setAboutStore(
-                storeDetails.getAboutStore()
-        );
+                storeDetails.getAboutStore());
 
         response.setStoreKeywords(
-                storeDetails.getStoreKeywords()
-        );
+                storeDetails.getStoreKeywords());
 
         return response;
     }
 
+    // ==========================================
+    // UPDATE STORE DESCRIPTION
+    // ==========================================
 
     @Override
+    @Transactional
     public StoreDescriptionResponse updateStoreDescription(
             String storeId,
             StoreDescriptionUpdateRequest request) {
+
+        getStoreDetails(storeId);
+
+        validateRequest(request);
 
         int updated = vendorDao.updateStoreDescription(
                 storeId,
@@ -167,28 +219,24 @@ public class VendorServiceImpl implements VendorService {
                 storeId
         );
 
-        if (updated == 0) {
-            throw new ResourceNotFoundException(
-                    "Store not found"
-            );
-        }
+        verifyUpdatedRows(updated, "Store");
 
         return getStoreDescription(storeId);
     }
 
-
-    // =========================================================
+    // ==========================================
     // ADD PRODUCT
-    // =========================================================
+    // ==========================================
 
     @Override
     @Transactional
-    public StoreProduct addProduct(ProductRequest productRequest) {
+    public StoreProduct addProduct(
+            ProductRequest productRequest) {
 
-        // Validate product details
         validateProductRequest(productRequest);
 
-        // Validate all variants before inserting product
+        // VALIDATE PRODUCT VARIANTS
+
         if (productRequest.getVariants() != null) {
 
             for (ProductVariantRequest variant
@@ -198,7 +246,8 @@ public class VendorServiceImpl implements VendorService {
             }
         }
 
-        // Convert ProductRequest to StoreProduct
+        // CONVERT REQUEST TO ENTITY
+
         StoreProduct product = new StoreProduct();
 
         BeanUtils.copyProperties(
@@ -206,15 +255,25 @@ public class VendorServiceImpl implements VendorService {
                 product
         );
 
-        product.setCreatedAt(LocalDateTime.now());
+        product.setCreatedAt(
+                LocalDateTime.now()
+        );
 
-        // Save main product
+        // SAVE MAIN PRODUCT
+
         int productResult =
                 vendorDao.addProduct(product);
 
-        // Save variants
-        if (productResult > 0
-                && productRequest.getVariants() != null) {
+        if (productResult != 1) {
+
+            throw new IllegalStateException(
+                    "Failed to create product"
+            );
+        }
+
+        // SAVE PRODUCT VARIANTS
+
+        if (productRequest.getVariants() != null) {
 
             for (ProductVariantRequest variant
                     : productRequest.getVariants()) {
@@ -232,121 +291,104 @@ public class VendorServiceImpl implements VendorService {
             }
         }
 
-        // Fetch and return newly added product
-        return vendorDao.getProductById(
+        // FETCH CREATED PRODUCT
+
+        return requireProduct(
                 productRequest.getProductId()
         );
     }
 
+    // ==========================================
+    // UPDATE PRODUCT
+    // ==========================================
 
-    // =========================================================
-    // PRODUCT VALIDATION
-    // =========================================================
+    @Override
+    @Transactional
+    public StoreProduct updateProduct(
+            String productId,
+            ProductUpdateRequest request) {
+
+        validateRequired(productId, "Product ID");
+
+        validateProductUpdateRequest(request);
+
+        StoreProduct existingProduct =
+                requireProduct(productId);
+
+        // VALIDATE EFFECTIVE PRICES
+
+        BigDecimal productPrice =
+                request.getProductPrice() != null
+                        ? request.getProductPrice()
+                        : existingProduct.getProductPrice();
+
+        BigDecimal originalPrice =
+                request.getOriginalPrice() != null
+                        ? request.getOriginalPrice()
+                        : existingProduct.getOriginalPrice();
+
+        validatePrices(
+                productPrice,
+                originalPrice
+        );
+
+        // UPDATE PRODUCT
+
+        int updated = vendorDao.updateProduct(
+                productId,
+                request,
+                request.getVendorId()
+        );
+
+        verifyUpdatedRows(updated, "Product");
+
+        return requireProduct(productId);
+    }
+
+    // ==========================================
+    // GET ALL VENDORS
+    // ==========================================
+
+    
+    // ==========================================
+    // PRODUCT REQUEST VALIDATION
+    // ==========================================
 
     private void validateProductRequest(
             ProductRequest request) {
 
-        if (request == null) {
-            throw new IllegalArgumentException(
-                    "Product request cannot be null"
-            );
-        }
+        validateRequest(request);
 
+        validateRequired(
+                request.getProductId(),
+                "Product ID"
+        );
 
-        // Product ID
-        if (request.getProductId() == null
-                || request.getProductId().trim().isEmpty()) {
+        validateRequired(
+                request.getVendorId(),
+                "Vendor ID"
+        );
 
-            throw new IllegalArgumentException(
-                    "Product ID is required"
-            );
-        }
+        validateRequired(
+                request.getSubcategoryId(),
+                "Subcategory ID"
+        );
 
+        validateRequired(
+                request.getProductName(),
+                "Product name"
+        );
 
-        // Vendor ID
-        if (request.getVendorId() == null
-                || request.getVendorId().trim().isEmpty()) {
+        validateRequired(
+                request.getSku(),
+                "SKU"
+        );
 
-            throw new IllegalArgumentException(
-                    "Vendor ID is required"
-            );
-        }
+        validatePrices(
+                request.getProductPrice(),
+                request.getOriginalPrice()
+        );
 
-
-        // Subcategory ID
-        if (request.getSubcategoryId() == null
-                || request.getSubcategoryId().trim().isEmpty()) {
-
-            throw new IllegalArgumentException(
-                    "Subcategory ID is required"
-            );
-        }
-
-
-        // Product Name
-        if (request.getProductName() == null
-                || request.getProductName().trim().isEmpty()) {
-
-            throw new IllegalArgumentException(
-                    "Product name is required"
-            );
-        }
-
-
-        // SKU
-        if (request.getSku() == null
-                || request.getSku().trim().isEmpty()) {
-
-            throw new IllegalArgumentException(
-                    "SKU is required"
-            );
-        }
-
-
-        // Product Price
-        if (request.getProductPrice() == null) {
-
-            throw new IllegalArgumentException(
-                    "Product price is required"
-            );
-        }
-
-        if (request.getProductPrice().signum() <= 0) {
-
-            throw new IllegalArgumentException(
-                    "Product price must be greater than 0"
-            );
-        }
-
-
-        // Original Price
-        if (request.getOriginalPrice() == null) {
-
-            throw new IllegalArgumentException(
-                    "Original price is required"
-            );
-        }
-
-        if (request.getOriginalPrice().signum() <= 0) {
-
-            throw new IllegalArgumentException(
-                    "Original price must be greater than 0"
-            );
-        }
-
-
-        // Product Price cannot be greater
-        // than Original Price
-        if (request.getProductPrice()
-                .compareTo(request.getOriginalPrice()) > 0) {
-
-            throw new IllegalArgumentException(
-                    "Product price cannot be greater than original price"
-            );
-        }
-
-
-        // Discount Percentage
         if (request.getDiscountPercentage() == null) {
 
             throw new IllegalArgumentException(
@@ -354,49 +396,32 @@ public class VendorServiceImpl implements VendorService {
             );
         }
 
-        if (request.getDiscountPercentage()
-                .compareTo(BigDecimal.ZERO) < 0
-                || request.getDiscountPercentage()
-                    .compareTo(new BigDecimal("100")) > 0) {
+        validateDiscount(
+                request.getDiscountPercentage()
+        );
+
+        if (request.getAvailableQuantity() == null
+                || request.getAvailableQuantity() < 0) {
 
             throw new IllegalArgumentException(
-                    "Discount percentage must be between 0 and 100"
+                    "Available quantity must be zero or greater"
             );
         }
 
+        // RATING VALIDATION
 
-        // Available Quantity
-        if (request.getAvailableQuantity() == null) {
+        if (request.getRating() != null
+                && (request.getRating().signum() < 0
+                || request.getRating()
+                        .compareTo(MAX_RATING) > 0)) {
 
             throw new IllegalArgumentException(
-                    "Available quantity is required"
+                    "Rating must be between 0 and 5"
             );
         }
 
-        if (request.getAvailableQuantity() < 0) {
+        // REVIEW COUNT VALIDATION
 
-            throw new IllegalArgumentException(
-                    "Available quantity cannot be negative"
-            );
-        }
-
-
-        // Rating
-        if (request.getRating() != null) {
-
-            if (request.getRating()
-                    .compareTo(BigDecimal.ZERO) < 0
-                    || request.getRating()
-                        .compareTo(new BigDecimal("5")) > 0) {
-
-                throw new IllegalArgumentException(
-                        "Rating must be between 0 and 5"
-                );
-            }
-        }
-
-
-        // Review Count
         if (request.getReviewCount() != null
                 && request.getReviewCount() < 0) {
 
@@ -405,189 +430,105 @@ public class VendorServiceImpl implements VendorService {
             );
         }
 
+        validateRequired(
+                request.getStockStatus(),
+                "Stock status"
+        );
 
-        // Stock Status
-        if (request.getStockStatus() == null
-                || request.getStockStatus().trim().isEmpty()) {
+        validateRequired(
+                request.getStatus(),
+                "Product status"
+        );
 
-            throw new IllegalArgumentException(
-                    "Stock status is required"
-            );
-        }
-
-
-        // Product Status
-        if (request.getStatus() == null
-                || request.getStatus().trim().isEmpty()) {
-
-            throw new IllegalArgumentException(
-                    "Product status is required"
-            );
-        }
-
-
-        // Created By
-        if (request.getCreatedBy() == null
-                || request.getCreatedBy().trim().isEmpty()) {
-
-            throw new IllegalArgumentException(
-                    "Created by is required"
-            );
-        }
+        validateRequired(
+                request.getCreatedBy(),
+                "Created by"
+        );
     }
 
-
-    // =========================================================
+    // ==========================================
     // PRODUCT VARIANT VALIDATION
-    // =========================================================
+    // ==========================================
 
     private void validateProductVariant(
             ProductVariantRequest variant) {
 
         if (variant == null) {
+
             throw new IllegalArgumentException(
                     "Variant cannot be null"
             );
         }
 
-
-        // Variant ID
-        if (variant.getVariantId() == null
-                || variant.getVariantId().trim().isEmpty()) {
-
-            throw new IllegalArgumentException(
-                    "Variant ID is required"
-            );
-        }
-
-
-        // Size
-        if (variant.getSize() == null
-                || variant.getSize().trim().isEmpty()) {
-
-            throw new IllegalArgumentException(
-                    "Variant size is required"
-            );
-        }
-
-
-        // Color
-        if (variant.getColor() == null
-                || variant.getColor().trim().isEmpty()) {
-
-            throw new IllegalArgumentException(
-                    "Variant color is required"
-            );
-        }
-
-
-        // Variant SKU
-        if (variant.getVariantSku() == null
-                || variant.getVariantSku().trim().isEmpty()) {
-
-            throw new IllegalArgumentException(
-                    "Variant SKU is required"
-            );
-        }
-
-
-        // Variant Price
-        if (variant.getVariantPrice() == null) {
-
-            throw new IllegalArgumentException(
-                    "Variant price is required"
-            );
-        }
-
-        if (variant.getVariantPrice().signum() <= 0) {
-
-            throw new IllegalArgumentException(
-                    "Variant price must be greater than 0"
-            );
-        }
-
-
-        // Variant Stock
-        if (variant.getVariantStock() == null) {
-
-            throw new IllegalArgumentException(
-                    "Variant stock is required"
-            );
-        }
-
-        if (variant.getVariantStock() < 0) {
-
-            throw new IllegalArgumentException(
-                    "Variant stock cannot be negative"
-            );
-        }
-    }
-    
-    @Override
-    public StoreProduct updateProduct(
-            String productId,
-            ProductUpdateRequest request) {
-
-        if (productId == null || productId.isBlank()) {
-            throw new IllegalArgumentException("Product ID is required");
-        }
-
-        validateProductUpdateRequest(request);
-
-        StoreProduct existingProduct =
-                vendorDao.getProductById(productId);
-
-        if (existingProduct == null) {
-            throw new ResourceNotFoundException(
-                    "Product not found: " + productId
-            );
-        }
-
-        int updated = vendorDao.updateProduct(
-                productId,
-                request,
-                request.getVendorId()
+        validateRequired(
+                variant.getVariantId(),
+                "Variant ID"
         );
 
-        if (updated == 0) {
-            throw new ResourceNotFoundException(
-                    "Product not found: " + productId
+        validateRequired(
+                variant.getSize(),
+                "Variant size"
+        );
+
+        validateRequired(
+                variant.getColor(),
+                "Variant color"
+        );
+
+        validateRequired(
+                variant.getVariantSku(),
+                "Variant SKU"
+        );
+
+        validatePositivePrice(
+                variant.getVariantPrice(),
+                "Variant price"
+        );
+
+        if (variant.getVariantStock() == null
+                || variant.getVariantStock() < 0) {
+
+            throw new IllegalArgumentException(
+                    "Variant stock must be zero or greater"
             );
         }
-
-        return vendorDao.getProductById(productId);
     }
-    
+
+    // ==========================================
+    // PRODUCT UPDATE VALIDATION
+    // ==========================================
+
     private void validateProductUpdateRequest(
             ProductUpdateRequest request) {
 
-        if (request == null) {
-            throw new IllegalArgumentException(
-                    "Product update request is required"
+        validateRequest(request);
+
+        validateRequired(
+                request.getVendorId(),
+                "Vendor ID"
+        );
+
+        if (request.getProductPrice() != null) {
+
+            validatePositivePrice(
+                    request.getProductPrice(),
+                    "Product price"
             );
         }
 
-        if (request.getOriginalPrice() != null
-                && request.getProductPrice() != null
-                && request.getProductPrice()
-                        .compareTo(request.getOriginalPrice()) > 0) {
+        if (request.getOriginalPrice() != null) {
 
-            throw new IllegalArgumentException(
-                    "Product price cannot be greater than original price"
+            validatePositivePrice(
+                    request.getOriginalPrice(),
+                    "Original price"
             );
         }
 
         if (request.getDiscountPercentage() != null) {
 
-            if (request.getDiscountPercentage()
-                    .compareTo(BigDecimal.ZERO) < 0
-                    || request.getDiscountPercentage()
-                    .compareTo(new BigDecimal("100")) > 0) {
-
-                throw new IllegalArgumentException(
-                        "Discount percentage must be between 0 and 100"
-                );
-            }
+            validateDiscount(
+                    request.getDiscountPercentage()
+            );
         }
 
         if (request.getAvailableQuantity() != null
@@ -599,20 +540,146 @@ public class VendorServiceImpl implements VendorService {
         }
     }
 
+    // ==========================================
+    // COMMON PRICE VALIDATION
+    // ==========================================
 
-    // =========================================================
-    // GET PRODUCT
-    // =========================================================
+    private void validatePrices(
+            BigDecimal productPrice,
+            BigDecimal originalPrice) {
 
-   
+        validatePositivePrice(
+                productPrice,
+                "Product price"
+        );
 
-    // =========================================================
-    // STORE DETAILS
-    // =========================================================
+        validatePositivePrice(
+                originalPrice,
+                "Original price"
+        );
+
+        if (productPrice.compareTo(originalPrice) > 0) {
+
+            throw new IllegalArgumentException(
+                    "Product price cannot be greater than original price"
+            );
+        }
+    }
+
+    // ==========================================
+    // POSITIVE PRICE VALIDATION
+    // ==========================================
+
+    private void validatePositivePrice(
+            BigDecimal price,
+            String fieldName) {
+
+        if (price == null || price.signum() <= 0) {
+
+            throw new IllegalArgumentException(
+                    fieldName + " must be greater than zero"
+            );
+        }
+    }
+
+    // ==========================================
+    // DISCOUNT VALIDATION
+    // ==========================================
+
+    private void validateDiscount(BigDecimal discount) {
+
+        if (discount.signum() < 0
+                || discount.compareTo(MAX_PERCENTAGE) > 0) {
+
+            throw new IllegalArgumentException(
+                    "Discount percentage must be between 0 and 100"
+            );
+        }
+    }
+
+    // ==========================================
+    // REQUIRE EXISTING PRODUCT
+    // ==========================================
+
+    private StoreProduct requireProduct(
+            String productId) {
+
+        StoreProduct product =
+                vendorDao.getProductById(productId);
+
+        if (product == null) {
+
+            throw new ResourceNotFoundException(
+                    "Product not found: " + productId
+            );
+        }
+
+        return product;
+    }
+
+    // ==========================================
+    // REQUIRED STRING VALIDATION
+    // ==========================================
+
+    private void validateRequired(
+            String value,
+            String fieldName) {
+
+        if (value == null || value.isBlank()) {
+
+            throw new IllegalArgumentException(
+                    fieldName + " is required"
+            );
+        }
+    }
+
+    // ==========================================
+    // REQUEST VALIDATION
+    // ==========================================
+
+    private void validateRequest(Object request) {
+
+        if (request == null) {
+
+            throw new IllegalArgumentException(
+                    "Request details are required"
+            );
+        }
+    }
+
+    // ==========================================
+    // VERIFY UPDATED ROWS
+    // ==========================================
+
+    private void verifyUpdatedRows(
+            int rows,
+            String resourceName) {
+
+        if (rows == 0) {
+
+            throw new ResourceNotFoundException(
+                    resourceName + " not found"
+            );
+        }
+
+        if (rows != 1) {
+
+            throw new IllegalStateException(
+                    "Unexpected number of updated rows: " + rows
+            );
+        }
+    }
 
     @Override
-    public StoreDetails getStoreDetails(String storeId) {
+    public Map<String, Object> getVendorBookings(String vendorId) {
+        validateRequired(vendorId, "Vendor ID");
+        String cleanVendorId = vendorId.trim();
 
-        return vendorDao.getStoreDetails(storeId);
+        Map<String, Object> result = new LinkedHashMap<>();
+        result.put("vendorId", cleanVendorId);
+        result.put("bookings", vendorDao.getEventAndActivityBookingsByVendor(cleanVendorId));
+        result.put("playBookings", vendorDao.getPlayBookingsByVendor(cleanVendorId));
+        result.put("storeOrders", vendorDao.getStoreOrdersByVendor(cleanVendorId));
+        return result;
     }
 }

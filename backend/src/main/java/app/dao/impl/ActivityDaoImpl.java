@@ -51,6 +51,9 @@ public class ActivityDaoImpl implements ActivityDao, InitializingBean {
     @Value("${activity.filterByTag}")
     private String filterByTagQuery;
 
+    @Value("${activity.resetZeroRatings}")
+    private String resetZeroRatingsQuery;
+
     public ActivityDaoImpl(JdbcTemplate jdbcTemplate, ActivityRowMapper activityRowMapper) {
         this.jdbcTemplate = jdbcTemplate;
         this.activityRowMapper = activityRowMapper;
@@ -59,7 +62,7 @@ public class ActivityDaoImpl implements ActivityDao, InitializingBean {
     @Override
     public void afterPropertiesSet() {
         try {
-            jdbcTemplate.update("UPDATE activities SET rating = 0.0, review_count = 0 WHERE rating IS NOT NULL AND rating > 0");
+            jdbcTemplate.update(resetZeroRatingsQuery);
         } catch (Exception ignored) {
         }
     }

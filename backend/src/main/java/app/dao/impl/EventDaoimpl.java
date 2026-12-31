@@ -3,8 +3,11 @@ package app.dao.impl;
 
 import java.sql.ResultSet;
 import java.sql.SQLException;
+import java.util.Collections;
 import java.util.List;
+import java.util.Map;
 
+import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.jdbc.core.JdbcTemplate;
 import org.springframework.jdbc.core.RowMapper;
@@ -14,6 +17,7 @@ import app.dao.EventDao;
 import app.entity.Category;
 import app.entity.Event;
 import app.mapper.CategoryRowMapper;
+import app.mapper.EventRowMapper;
 
 @Repository
 public class EventDaoimpl implements EventDao {
@@ -27,7 +31,7 @@ public class EventDaoimpl implements EventDao {
     @Value("${event.getAllEvents}")
     private String getAllQuery;
 
-    @Value("${event.getCategories:SELECT category_id, parent_category, category_name, category_image, location, display_order, status FROM category WHERE LOWER(parent_category) = 'events' AND UPPER(COALESCE(status, 'ACTIVE')) = 'ACTIVE' ORDER BY display_order ASC, category_name ASC}")
+    @Value("${event.getCategories}")
     private String categoriesQuery;
 
     @Value("${event.getEventById}")
@@ -74,6 +78,24 @@ public class EventDaoimpl implements EventDao {
 
     @Value("${event.delete}")
     private String deleteQuery;
+
+    @Value("${event.getActiveEvents}")
+    private String getActiveEventsQuery;
+
+    @Value("${event.getRatings}")
+    private String getRatingsQuery;
+
+    @Value("${event.incrementClickCount}")
+    private String incrementClickCountQuery;
+
+    @Value("${event.getGuidelinesByEventId}")
+    private String getGuidelinesByEventIdQuery;
+
+    @Value("${event.getTicketCategoriesByEventId}")
+    private String getTicketCategoriesByEventIdQuery;
+
+    @Autowired(required = false)
+    private EventRowMapper eventRowMapper;
 
     private final RowMapper<Event> rowMapper = new RowMapper<Event>() {
         @Override
@@ -185,10 +207,7 @@ public class EventDaoimpl implements EventDao {
 
     @Override
     public List<Category> getEventCategories() {
-        String sql = (categoriesQuery != null && !categoriesQuery.isBlank())
-                ? categoriesQuery
-                : "SELECT category_id, parent_category, category_name, category_image, location, display_order, status FROM category WHERE LOWER(parent_category) = 'events' AND UPPER(COALESCE(status, 'ACTIVE')) = 'ACTIVE' ORDER BY display_order ASC, category_name ASC";
-        return jdbcTemplate.query(sql, categoryRowMapper);
+        return jdbcTemplate.query(categoriesQuery, categoryRowMapper);
     }
 
     @Override
@@ -353,5 +372,42 @@ public class EventDaoimpl implements EventDao {
     public String deleteEvent(String eventId) {
         int result = jdbcTemplate.update(deleteQuery, eventId);
         return result > 0 ? "Event deleted successfully" : "Event not found";
+    }
+
+    @Override
+    public Map<String, Object> getEventGuidelines(String eventId) {
+        List<Map<String, Object>> rows = jdbcTemplate.queryForList(
+            getGuidelinesByEventIdQuery,
+            eventId
+        );
+        return rows.isEmpty() ? Collections.emptyMap() : rows.get(0);
+    }
+
+    @Override
+    public List<Map<String, Object>> getEventTicketCategories(String eventId) {
+        return jdbcTemplate.queryForList(
+            getTicketCategoriesByEventIdQuery,
+            eventId
+        );
+    }
+
+    @Override
+    public List<Event> getActiveEvents() {
+        RowMapper<Event> mapper = eventRowMapper != null ? eventRowMapper : rowMapper;
+        return jdbcTemplate.query(getActiveEventsQuery, mapper);
+    }
+
+    @Override
+    public void incrementClickCount(String eventId) {
+        jdbcTemplate.update(incrementClickCountQuery, eventId);
+    }
+
+    @Override
+    public List<Double> getRatingsByEventId(String eventId) {
+        return jdbcTemplate.query(
+                getRatingsQuery,
+                (rs, rowNum) -> rs.getObject("rating", Double.class),
+                eventId
+        );
     }
 }

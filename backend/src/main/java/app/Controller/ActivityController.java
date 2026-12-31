@@ -1,4 +1,4 @@
-package app.Controller;
+package app.controller;
 
 import java.math.BigDecimal;
 import java.time.LocalDate;
@@ -9,7 +9,7 @@ import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
 import app.dto.ActivityResponseDto;
-import app.Service.ActivityService;
+import app.service.ActivityService;
 
 @RestController
 @RequestMapping("/api/activities")

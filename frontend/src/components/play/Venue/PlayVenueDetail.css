@@ -3506,9 +3506,15 @@
   outline: none;
 }
 
-.play-slot-pill:hover:not(.selected) {
+.play-slot-pill:hover:not(.selected):not(:disabled) {
   border-color: #2563eb;
   background: rgba(37, 99, 235, 0.04);
+}
+
+.play-slot-pill.expired,
+.play-slot-pill:disabled {
+  opacity: 0.35;
+  cursor: not-allowed;
 }
 
 .play-slot-pill.selected {
@@ -3534,6 +3540,9 @@
 .play-slot-booked-bar {
   height: 38px;
   border-radius: 9999px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
   background: repeating-linear-gradient(
     45deg,
     #f1f5f9,
@@ -3543,6 +3552,9 @@
   );
   border: 1px solid rgba(148, 163, 184, 0.35);
   box-shadow: inset 0 1px 3px rgba(0, 0, 0, 0.04);
+  color: #64748b;
+  font-size: 10px;
+  font-weight: 700;
   cursor: not-allowed;
   user-select: none;
 }

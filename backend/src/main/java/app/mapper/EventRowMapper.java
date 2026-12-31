@@ -2,9 +2,6 @@ package app.mapper;
 
 import java.sql.ResultSet;
 import java.sql.SQLException;
-import java.util.ArrayList;
-import java.util.Arrays;
-
 import java.util.List;
 
 import org.springframework.beans.factory.annotation.Autowired;
@@ -48,25 +45,7 @@ public class EventRowMapper implements RowMapper<Event> {
         event.setCategoryId(rs.getString("category_id"));
 
        
-        String eventImages = rs.getString("event_images");
-
-        if (eventImages != null && !eventImages.isBlank()) {
-
-            try {
-                List<String> images = objectMapper.readValue(
-                        eventImages,
-                        new TypeReference<List<String>>() {}
-                );
-
-                event.setEventImages(images);
-
-            } catch (JsonProcessingException | IllegalArgumentException e) {
-                event.setEventImages(new ArrayList<>());
-            }
-
-        } else {
-            event.setEventImages(new ArrayList<>());
-        }
+        event.setEventImages(readImageList(rs.getString("event_images")));
         event.setEventLocation(rs.getString("event_location"));
 
         event.setEventDescription(rs.getString("event_description"));
@@ -135,5 +114,38 @@ public class EventRowMapper implements RowMapper<Event> {
         } catch (SQLException ignored) {}
 
         return event;
+    }
+
+    private List<String> readImageList(String rawImages) {
+        if (rawImages == null || rawImages.isBlank()) {
+            return List.of();
+        }
+
+        String value = rawImages.trim();
+        try {
+            List<String> images = objectMapper.readValue(
+                    value,
+                    new TypeReference<List<String>>() {}
+            );
+            return images == null
+                    ? List.of()
+                    : images.stream()
+                            .filter(image -> image != null && !image.isBlank())
+                            .map(String::trim)
+                            .toList();
+        } catch (JsonProcessingException e) {
+            if (value.startsWith("[") || value.startsWith("{")) {
+                return List.of();
+            }
+
+            try {
+                String image = objectMapper.readValue(value, String.class);
+                return image == null || image.isBlank()
+                        ? List.of()
+                        : List.of(image.trim());
+            } catch (JsonProcessingException scalarError) {
+                return List.of(value);
+            }
+        }
     }
 }

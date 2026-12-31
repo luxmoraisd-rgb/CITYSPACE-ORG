@@ -1,4 +1,4 @@
-package app.Service.impl;
+package app.service.impl;
 
 import java.math.BigDecimal;
 import java.time.LocalDate;
@@ -51,7 +51,7 @@ import app.exception.UserIdNotFoundException;
 
 import app.mapper.EventResponseMapper;
 import app.mapper.UserResponseMapper;
-import app.Service.UserService;
+import app.service.UserService;
 import app.util.CommonEventUtil;
 import app.util.DistanceCalculator;
 import app.util.OfferCalculation;

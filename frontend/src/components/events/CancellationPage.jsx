@@ -158,7 +158,7 @@ function CancellationPage() {
           </div>
 
           <div className="cancellation-header-actions">
-            <Link to="/my-bookings" className="book-events-action-btn" style={{ background: "#ffffff", color: "#18181b", border: "1px solid rgba(24, 24, 27, 0.18)", marginRight: "10px" }}>
+            <Link to="/events/my-bookings" className="book-events-action-btn" style={{ background: "#ffffff", color: "#18181b", border: "1px solid rgba(24, 24, 27, 0.18)", marginRight: "10px" }}>
               🎟️ My Bookings
             </Link>
             <Link to="/events/booking" className="book-events-action-btn">

@@ -6,6 +6,7 @@ import {
   clearForgotDraft,
   isForgotReloaded,
 } from '../../utils/authDraft';
+import { createOtpInputHandlers, sanitizeOtp } from './otpInput';
 import './ForgotPasswordContent.css';
 
 const SEND_OTP_URL = '/api/auth/send-reset-otp';
@@ -34,7 +35,7 @@ const ForgotPasswordContent = ({
   const [otp, setOtp] = useState(() => {
     if (isReload) return '';
     const draft = getForgotDraft();
-    return draft?.otp || '';
+    return sanitizeOtp(draft?.otp);
   });
   const [newPassword, setNewPassword] = useState(() => {
     if (isReload) return '';
@@ -52,6 +53,7 @@ const ForgotPasswordContent = ({
   const [loading, setLoading] = useState(false);
 
   const otpInputRef = useRef(null);
+  const otpInputHandlers = createOtpInputHandlers(otp, setOtp);
 
   // Persist forgot password inputs across tab switches, page changes, and reloads
   useEffect(() => {
@@ -72,7 +74,7 @@ const ForgotPasswordContent = ({
         if (latest) {
           if (latest.step !== undefined) setStep(latest.step);
           if (latest.identifier !== undefined) setIdentifier(latest.identifier);
-          if (latest.otp !== undefined) setOtp(latest.otp);
+          if (latest.otp !== undefined) setOtp(sanitizeOtp(latest.otp));
           if (latest.newPassword !== undefined) setNewPassword(latest.newPassword);
           if (latest.confirmPassword !== undefined) setConfirmPassword(latest.confirmPassword);
         }
@@ -431,14 +433,13 @@ const ForgotPasswordContent = ({
               <input
                 ref={otpInputRef}
                 type="text"
+                inputMode="numeric"
+                autoComplete="one-time-code"
                 className="form-input otp-box"
                 placeholder="••••••"
                 maxLength={6}
                 value={otp}
-                onChange={(e) => {
-                  const val = e.target.value.replace(/\D/g, '');
-                  if (val.length <= 6) setOtp(val);
-                }}
+                {...otpInputHandlers}
               />
             </div>
           </div>

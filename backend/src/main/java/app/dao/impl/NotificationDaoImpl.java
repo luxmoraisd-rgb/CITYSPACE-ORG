@@ -40,6 +40,9 @@ public class NotificationDaoImpl implements NotificationDao {
     // SQL QUERIES
     // ==========================================
 
+    @Value("${notification.initTable}")
+    private String initTableQuery;
+
     @Value("${notification.create}")
     private String createNotificationQuery;
 
@@ -64,19 +67,7 @@ public class NotificationDaoImpl implements NotificationDao {
     @PostConstruct
     public void initTable() {
         try {
-            jdbcTemplate.execute(
-                "CREATE TABLE IF NOT EXISTS notifications (" +
-                "notification_id BIGINT AUTO_INCREMENT PRIMARY KEY, " +
-                "user_id VARCHAR(100) NOT NULL, " +
-                "title VARCHAR(255) NOT NULL, " +
-                "message TEXT NOT NULL, " +
-                "notification_type VARCHAR(50) NOT NULL, " +
-                "is_read BOOLEAN NOT NULL DEFAULT FALSE, " +
-                "reference_id VARCHAR(100), " +
-                "created_at DATETIME DEFAULT CURRENT_TIMESTAMP, " +
-                "INDEX idx_notifications_user (user_id)" +
-                ") ENGINE=InnoDB DEFAULT CHARSET=utf8mb4"
-            );
+            jdbcTemplate.execute(initTableQuery);
         } catch (Exception e) {
             logger.warn("Could not ensure notifications table exists: {}", e.getMessage());
         }

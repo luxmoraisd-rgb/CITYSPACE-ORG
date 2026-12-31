@@ -1,4 +1,4 @@
-package app.Controller;
+package app.controller;
 
 import java.util.List;
 
@@ -10,7 +10,7 @@ import org.springframework.web.bind.annotation.*;
 
 import app.dto.PlayEventRequestDto;
 import app.dto.PlayEventResponseDto;
-import app.Service.PlayEventService;
+import app.service.PlayEventService;
 
 @RestController
 @RequestMapping("/api/play-events")

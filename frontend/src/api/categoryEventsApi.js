@@ -1,5 +1,4 @@
-import axiosInstance from "./axios.js";
-import { isEventOnly } from "./eventsApi.js";
+import { fetchAllEvents, isEventOnly } from "./eventsApi.js";
 import {
   formatIsoOrDisplayDate,
   formatTimeSlot,
@@ -14,8 +13,7 @@ export const fetchCategoryEvents = async (
   targetLocation = ""
 ) => {
   try {
-    const res = await axiosInstance.get("/events");
-    const rawList = Array.isArray(res.data) ? res.data : [];
+    const rawList = await fetchAllEvents({}, { includeSlots: false });
     const list = rawList.filter((item) => {
       return isEventOnly(item) && isPresentOrFutureDateStr(item.eventDate || item.date);
     });

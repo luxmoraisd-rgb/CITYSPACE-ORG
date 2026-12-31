@@ -1,7 +1,8 @@
 
-package app.Service;
+package app.service;
 
 import java.util.List;
+import java.util.Map;
 import app.dto.CategoryResponse;
 import app.entity.Event;
 
@@ -45,4 +46,8 @@ public interface EventService {
             String eventId,
             Double vipMultiplier,
             Double premiumMultiplier);
+
+    Map<String, Object> getEventGuidelines(String eventId);
+
+    List<Map<String, Object>> getEventTicketCategories(String eventId);
 }

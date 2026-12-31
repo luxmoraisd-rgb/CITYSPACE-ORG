@@ -1,7 +1,7 @@
 import React, { useState, useEffect } from "react";
 import { useNavigate, useLocation, useSearchParams } from "react-router-dom";
 import FilterModal from "../FilterModal";
-import Footer from "../../footer/Footer";
+import Footer from "../../home/Footer";
 import Eventscard from "../../events/Eventscard";
 import { useLocationContext } from "../../home/LocationContext";
 import { extractCityName } from "../../../utils/location";
@@ -381,9 +381,6 @@ export default function PlayVenuesPage() {
           <>
             <div className="district-venues-grid">
               {venues.slice(0, visibleCount).map((venue) => {
-                const slotText = venue.nextSlot
-                  ? `Next Slot: ${venue.nextSlot}`
-                  : venue.todayHoursLabel || venue.timing || "";
                 const favoriteItem = {
                   id: `experience:${venue.id}`,
                   eventId: venue.id,
@@ -403,7 +400,6 @@ export default function PlayVenuesPage() {
                     id={venue.id}
                     title={venue.title || venue.name}
                     location={`${venue.location || "Chennai"}${venue.distance ? ` • ${venue.distance} km` : ""}`}
-                    date={slotText}
                     price={venue.price || `₹${venue.priceNum || 500} / hr`}
                     image={venue.image || venue.images?.[0]}
                     fallbackImage={playBannerImg}
@@ -413,7 +409,7 @@ export default function PlayVenuesPage() {
                     actionText="Book Arena"
                     targetRoute={`/play/venue/${venue.id}`}
                     priceLabel="STARTING FROM"
-                    showDateChip={Boolean(slotText)}
+                    showDateChip={false}
                     favoriteItem={favoriteItem}
                     onCardClick={() => handleVenueClick(venue)}
                     onActionClick={() => handleVenueClick(venue)}

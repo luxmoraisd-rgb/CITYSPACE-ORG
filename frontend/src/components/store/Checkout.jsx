@@ -2,11 +2,13 @@ import React, { useEffect, useMemo, useState } from 'react';
 import { useLocation, useNavigate } from 'react-router-dom';
 import { ArrowLeft, CheckCircle2, CreditCard, Lock, MapPin, ShoppingBag } from 'lucide-react';
 import {
+  cancelStoreBooking,
   fetchUserCart,
   getStoredUser,
   getStoredUserId,
   makeStorePayment,
 } from '../../api/storeApi';
+import { loadRazorpayCheckout, verifyPayment } from '../../api/paymentApi';
 import Footer from '../home/Footer';
 import './Checkout.css';
 
@@ -162,11 +164,96 @@ const Checkout = () => {
       };
 
       const paymentRes = await makeStorePayment(payload);
-      setReceipt(paymentRes);
+      if (paymentMethod === 'COD') {
+        setReceipt(paymentRes);
+        return;
+      }
+
+      if (!paymentRes?.razorpayOrderId || !paymentRes?.razorpayKeyId) {
+        throw new Error('Unable to initialize Razorpay payment.');
+      }
+
+      const Razorpay = await loadRazorpayCheckout();
+      await new Promise((resolve, reject) => {
+        let settled = false;
+        let paymentCallbackStarted = false;
+        const settle = (cb, val) => {
+          if (settled) return;
+          settled = true;
+          cb(val);
+        };
+        const checkout = new Razorpay({
+          key: paymentRes.razorpayKeyId,
+          amount: paymentRes.amount,
+          currency: paymentRes.currency || 'INR',
+          name: 'CitySpace',
+          description: 'Store order payment',
+          order_id: paymentRes.razorpayOrderId,
+          prefill: {
+            name: delivery.recipientName.trim(),
+            email: storedUser?.email || '',
+            contact: String(delivery.phoneNumber).trim(),
+          },
+          handler: async (razorpayResult) => {
+            paymentCallbackStarted = true;
+            try {
+              const verification = await verifyPayment(razorpayResult);
+              if (verification?.paymentStatus !== 'SUCCESS') {
+                throw new Error('Razorpay payment could not be verified.');
+              }
+              setReceipt({
+                ...paymentRes,
+                paymentStatus: 'SUCCESS',
+                transactionId: razorpayResult.razorpay_payment_id,
+                paymentDate: new Date().toISOString(),
+                message: 'Payment successful and your store order is confirmed.',
+              });
+              settle(resolve);
+            } catch (verificationError) {
+              settle(reject, verificationError);
+            }
+          },
+          modal: {
+            ondismiss: async () => {
+              if (!paymentCallbackStarted && paymentRes?.bookingId) {
+                try {
+                  await cancelStoreBooking(paymentRes.bookingId);
+                } catch {
+                  // Ignore cleanup failure
+                }
+              }
+              settle(reject, new Error('Payment was cancelled. Your order has not been confirmed.'));
+            },
+          },
+          theme: { color: '#ffc857' },
+        });
+
+        checkout.on('payment.failed', async (failure) => {
+          if (!paymentCallbackStarted && paymentRes?.bookingId) {
+            try {
+              await cancelStoreBooking(paymentRes.bookingId);
+            } catch {
+              // Ignore cleanup failure
+            }
+          }
+          settle(
+            reject,
+            new Error(
+              failure?.error?.description ||
+                'Razorpay payment failed. Your order has not been confirmed.'
+            )
+          );
+        });
+        checkout.open();
+      });
     } catch (err) {
+      const apiMsg =
+        typeof err?.response?.data === 'string'
+          ? err.response.data
+          : err?.response?.data?.message || err?.response?.data?.error;
       setError(
-        err?.response?.data?.message ||
-          err?.response?.data ||
+        apiMsg ||
+          err?.message ||
           'Payment could not be processed. Please review your details and try again.'
       );
     } finally {
@@ -237,7 +324,7 @@ const Checkout = () => {
               </div>
               <hr className="summary-divider" />
               <div className="summary-row grand-total">
-                <span>Total Paid</span>
+                <span>{receipt.paymentStatus === 'SUCCESS' ? 'Total Paid' : 'Amount Due'}</span>
                 <span>₹{Number(receipt.totalAmount || 0).toLocaleString('en-IN')}</span>
               </div>
             </div>

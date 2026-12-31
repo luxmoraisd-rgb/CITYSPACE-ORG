@@ -635,7 +635,11 @@
   position: relative;
   display: inline-block;
   margin: 0;
-  padding-right: 0.9em;
+  --br-ball-gap: 0.18em;
+  padding-right: calc(var(--br-ball-gap) + 0.75em);
+  width: max-content;
+  max-width: none;
+  white-space: nowrap;
   font: 800 clamp(3.6rem, 12vw, 7.8rem)/1.1 "Segoe UI", system-ui, sans-serif;
   color: #ffd36b;
 }
@@ -674,8 +678,14 @@
     transform: rotate(0);
   }
   to {
-    left: calc(100% - 0.6em);
+    left: calc(100% - 1em);
     transform: rotate(900deg);
+  }
+}
+
+@media (max-width: 480px) {
+  .common-hero-root .br-wrap {
+    --br-ball-gap: 0.22em;
   }
 }
 

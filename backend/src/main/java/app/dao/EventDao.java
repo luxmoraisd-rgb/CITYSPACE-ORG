@@ -2,6 +2,7 @@
 package app.dao;
 
 import java.util.List;
+import java.util.Map;
 import app.entity.Category;
 import app.entity.Event;
 
@@ -44,4 +45,14 @@ public interface EventDao {
             String eventId,
             Double vipMultiplier,
             Double premiumMultiplier);
+
+    Map<String, Object> getEventGuidelines(String eventId);
+
+    List<Map<String, Object>> getEventTicketCategories(String eventId);
+
+    List<Event> getActiveEvents();
+
+    void incrementClickCount(String eventId);
+
+    List<Double> getRatingsByEventId(String eventId);
 }

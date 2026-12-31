@@ -3,6 +3,7 @@ package app.dao;
 import java.math.BigDecimal;
 import java.util.List;
 
+import app.dto.ContactSupportRequest;
 import app.dto.CouponApplicableDetailsResponse;
 import app.dto.NearbyStoreCandidate;
 import app.dto.ReviewRequest;
@@ -10,6 +11,7 @@ import app.dto.ReviewResponse;
 import app.dto.StatusUpdate;
 import app.dto.StoreDetailsResponse;
 import app.dto.StoreListResponse;
+import app.dto.SupportRequestResponse;
 import app.dto.UserUpdateProfileRequest;
 import app.entity.Booking;
 import app.entity.Coupon;
@@ -114,5 +116,9 @@ public interface UserDao {
         Booking getBookingById(String bookingId);
 
         CouponApplicableDetailsResponse getApplicableCouponDetails(String couponId);
+
+        int submitSupportRequest(ContactSupportRequest request);
+
+        List<SupportRequestResponse> getUserSupportRequests(String userId);
 
 }

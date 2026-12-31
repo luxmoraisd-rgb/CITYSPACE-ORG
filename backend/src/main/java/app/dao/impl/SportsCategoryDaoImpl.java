@@ -32,6 +32,15 @@ public class SportsCategoryDaoImpl implements SportsCategoryDao {
     @Value("${sportsCategory.delete}")
     private String deleteQuery;
 
+    @Value("${sportsCategory.getAllFallback}")
+    private String getAllFallbackQuery;
+
+    @Value("${sportsCategory.getFromVenues}")
+    private String getFromVenuesQuery;
+
+    @Value("${sportsCategory.getByIdFallback}")
+    private String getByIdFallbackQuery;
+
     public SportsCategoryDaoImpl(
             JdbcTemplate jdbcTemplate,
             SportsCategoryRowMapper rowMapper) {
@@ -46,14 +55,14 @@ public class SportsCategoryDaoImpl implements SportsCategoryDao {
             result = jdbcTemplate.query(getAllQuery, rowMapper);
         } catch (Exception e) {
             try {
-                result = jdbcTemplate.query("SELECT * FROM sports_category ORDER BY 1 ASC", rowMapper);
+                result = jdbcTemplate.query(getAllFallbackQuery, rowMapper);
             } catch (Exception ignored) {}
         }
 
         if (result == null || result.isEmpty()) {
             try {
                 List<SportsCategoryResponseDto> fromVenues = jdbcTemplate.query(
-                    "SELECT DISTINCT category AS category_name, MIN(id) AS id, MIN(image_url) AS image_url, 1 AS is_active, NOW() AS created_at FROM play_venue WHERE category IS NOT NULL AND TRIM(category) <> '' GROUP BY category ORDER BY category ASC",
+                    getFromVenuesQuery,
                     rowMapper
                 );
                 if (fromVenues != null && !fromVenues.isEmpty()) {
@@ -72,7 +81,7 @@ public class SportsCategoryDaoImpl implements SportsCategoryDao {
                     getByIdQuery, rowMapper, id);
         } catch (Exception e) {
             try {
-                return jdbcTemplate.queryForObject("SELECT * FROM sports_category WHERE id = ?", rowMapper, id);
+                return jdbcTemplate.queryForObject(getByIdFallbackQuery, rowMapper, id);
             } catch (Exception ignored) {
                 return null;
             }

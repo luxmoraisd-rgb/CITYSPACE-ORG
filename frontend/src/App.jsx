@@ -199,6 +199,7 @@ export default function App() {
         {/* Dining Routes */}
         <Route path="/dining" element={<Diningexperience />} />
         <Route path="/Diningexperience" element={<Diningexperience />} />
+        <Route path="/dining/my-bookings" element={<MyBookingsPage bookingType="dining" />} />
         <Route path="/dining/hero-slider" element={<DiningHeroSlider />} />
         <Route path="/dining-hero-slider" element={<DiningHeroSlider />} />
         <Route path="/dining/slider" element={<DiningHeroSlider />} />
@@ -236,7 +237,7 @@ export default function App() {
           <Route path="/cancel-booking" element={<CancellationPage />} />
           <Route path="/my-bookings" element={<MyBookingsPage />} />
           <Route path="/bookings" element={<MyBookingsPage />} />
-          <Route path="/events/my-bookings" element={<MyBookingsPage />} />
+          <Route path="/events/my-bookings" element={<MyBookingsPage bookingType="event" />} />
           <Route path="/events/navaratri" element={<TopNavaratriEvents />} />
           <Route path="/events/top-navaratri-events" element={<TopNavaratriEvents />} />
           <Route path="/events/venues" element={<NearbyVenuesDetail />} />

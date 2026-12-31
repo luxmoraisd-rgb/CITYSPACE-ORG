@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 import { useLocation, useNavigate } from "react-router-dom";
-import BookingSteps from "../booking/BookingSteps";
+import BookingSteps from "../play/Booking/PlayBookingSteps";
 import { getCurrentLocationName } from "../../utils/location";
 import { cancelPlayBooking, createPlayBooking } from "../../api/playApi";
 import { executeEventBookingAndPayment } from "../../api/eventsApi";
@@ -279,7 +279,7 @@ export default function PaymentPage() {
       if (isPlayCheckout) {
         const apiRes = await createPlayBooking({
           userId: resolvedUserId,
-          vendorId: bookingData?.vendorId || experience?.vendorId || "VND001",
+          vendorId: bookingData?.vendorId || experience?.vendorId || experience?.id || "VND001",
           customerName: resolvedName,
           mobileNumber: cleanPhone,
           email: trimmedEmail,
@@ -287,6 +287,7 @@ export default function PaymentPage() {
           bookingDetails: `${experience.title || experience.name} (${guestSummary}) | ${selectedMethod.label}`,
           bookingDate: bookingData?.bookingDateIso || baseBookingPayload.experience.date,
           amount: totalAmount,
+          paymentMethod: selectedMethodId === "cod" ? "PAY_AT_VENUE" : selectedMethod.label,
         });
 
         const bookingId = apiRes?.bookingId || apiRes?.id;

@@ -6,6 +6,7 @@ import java.time.LocalDate;
 public class ActivityResponseDto {
 
     private String id;
+    private String vendorId;
     private String name;
     private String category;
     private String description;
@@ -32,6 +33,14 @@ public class ActivityResponseDto {
 
     public void setId(String id) {
         this.id = id;
+    }
+
+    public String getVendorId() {
+        return vendorId;
+    }
+
+    public void setVendorId(String vendorId) {
+        this.vendorId = vendorId;
     }
 
     public String getName() {

@@ -31,6 +31,9 @@ public class PaymentDaoImpl implements PaymentDao {
     @Value("${store.updatePayment}")
     private String updatePaymentQuery;
 
+    @Value("${store.saveOrderPayment}")
+    private String saveOrderPaymentQuery;
+
 
     // ==========================================
     // SAVE PAYMENT
@@ -60,6 +63,40 @@ public class PaymentDaoImpl implements PaymentDao {
                 totalAmount,
                 paymentMethod,
                 paymentStatus,
+                transactionId);
+    }
+
+    @Override
+    public void saveStoreOrderPayment(
+            String paymentId,
+            String bookingId,
+            String userId,
+            String razorpayOrderId,
+            BigDecimal bookingAmount,
+            BigDecimal gstPercentage,
+            BigDecimal gstAmount,
+            BigDecimal convenienceFee,
+            BigDecimal totalAmount,
+            String paymentMethod,
+            String paymentStatus,
+            String paymentType,
+            String transactionId) {
+
+        jdbcTemplate.update(
+                saveOrderPaymentQuery,
+                paymentId,
+                bookingId,
+                userId,
+                razorpayOrderId,
+                totalAmount,
+                bookingAmount,
+                gstPercentage,
+                gstAmount,
+                convenienceFee,
+                totalAmount,
+                paymentMethod,
+                paymentStatus,
+                paymentType,
                 transactionId);
     }
 

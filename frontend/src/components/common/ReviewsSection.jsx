@@ -116,6 +116,7 @@ export default function ReviewsSection({
   const [reviewSubmitting, setReviewSubmitting] = useState(false);
 
   const isPlay = categoryName?.toLowerCase() === 'play';
+  const isOwnerManagedCategory = ['play', 'activities', 'store'].includes(categoryName?.toLowerCase());
   const ratingLabels = isPlay ? PLAY_RATING_LABELS : DEFAULT_RATING_LABELS;
   const visibleReviewEmojis = showAllReviewEmojis
     ? REVIEW_EMOJIS
@@ -303,19 +304,25 @@ export default function ReviewsSection({
     setReviewSubmitting(true);
 
     try {
-      if (editingReviewId) {
+      if (isOwnerManagedCategory ? editingReviewId != null : editingReviewId) {
         const updated = await updateReview(editingReviewId, {
           rating: reviewRating,
           reviewComment: reviewText.trim(),
         });
         setReviews((prev) =>
           prev.map((item) =>
-            item.reviewId === editingReviewId
+            (isOwnerManagedCategory
+              ? String(item.reviewId ?? item.id) === String(editingReviewId)
+              : item.reviewId === editingReviewId)
               ? {
                   ...item,
                   rating: updated?.rating ?? reviewRating,
-                  review: updated?.review ?? reviewText.trim(),
-                  reviewComment: updated?.review ?? reviewText.trim(),
+                  review: isOwnerManagedCategory
+                    ? updated?.reviewComment ?? updated?.review ?? reviewText.trim()
+                    : updated?.review ?? reviewText.trim(),
+                  reviewComment: isOwnerManagedCategory
+                    ? updated?.reviewComment ?? updated?.review ?? reviewText.trim()
+                    : updated?.review ?? reviewText.trim(),
                 }
               : item
           )
@@ -339,7 +346,7 @@ export default function ReviewsSection({
       });
 
       const newReview = {
-        reviewId: response?.reviewId,
+        reviewId: isOwnerManagedCategory ? response?.reviewId ?? response?.id : response?.reviewId,
         userId: response?.userId || userId,
         userName: response?.userName || userName,
         rating: reviewRating,
@@ -356,7 +363,10 @@ export default function ReviewsSection({
       setReviewModalOpen(false);
     } catch (err) {
       setReviewError(
-        err?.response?.data?.message || 'Unable to submit review right now. Please try again.'
+        err?.response?.data?.message ||
+          (isOwnerManagedCategory && editingReviewId != null
+            ? 'Unable to update review right now. Please try again.'
+            : 'Unable to submit review right now. Please try again.')
       );
     } finally {
       setReviewSubmitting(false);
@@ -656,6 +666,14 @@ export default function ReviewsSection({
                   rev.authId ||
                   ''
                 );
+                const reviewOwnerId = String(
+                  rev.userId ??
+                  rev.user?.userId ??
+                  rev.user?.id ??
+                  rev.authId ??
+                  ''
+                );
+                const reviewId = isOwnerManagedCategory ? rev.reviewId ?? rev.id : rev.reviewId;
                 const storedReviewName = String(rev.userName || rev.name || rev.user?.name || '').trim();
                 const isSignedInUsersReview =
                   signedInName !== 'Customer' &&
@@ -663,6 +681,14 @@ export default function ReviewsSection({
                     (hasSignedInId && reviewUserId && reviewUserId === signedInUserId) ||
                     String(rev.reviewId || '').startsWith('local-')
                   );
+                const isCurrentUsersReview =
+                  isOwnerManagedCategory &&
+                  hasSignedInId &&
+                  reviewOwnerId !== '' &&
+                  reviewOwnerId === signedInUserId;
+                const showReviewActions = isOwnerManagedCategory
+                  ? isCurrentUsersReview && reviewId != null && String(reviewId).trim() !== ''
+                  : allowDelete;
                 const author =
                   isSignedInUsersReview
                     ? signedInName
@@ -711,16 +737,20 @@ export default function ReviewsSection({
                       <span>{isHelpful ? 'Helpful (1)' : 'Helpful'}</span>
                     </button>
 
-                    {allowDelete && (
+                    {showReviewActions && (
                       <div style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
                         <button
                           type="button"
                           onClick={() => {
-                            if (!rev.reviewId) {
+                            if (
+                              isOwnerManagedCategory
+                                ? reviewId == null || String(reviewId).trim() === ''
+                                : !rev.reviewId
+                            ) {
                               window.alert('Please restart the backend server to edit existing reviews.');
                               return;
                             }
-                            setEditingReviewId(rev.reviewId);
+                            setEditingReviewId(reviewId);
                             setReviewRating(Number(rev.rating || 5));
                             setReviewText(rev.review || rev.reviewComment || '');
                             setReviewError('');
@@ -743,15 +773,30 @@ export default function ReviewsSection({
                         <button
                           type="button"
                           onClick={async () => {
-                            if (!rev.reviewId) {
+                            if (
+                              isOwnerManagedCategory
+                                ? reviewId == null || String(reviewId).trim() === ''
+                                : !rev.reviewId
+                            ) {
                               window.alert('Please restart the backend server to delete existing reviews.');
                               return;
                             }
                             try {
-                              await deleteReview(rev.reviewId);
-                              setReviews((prev) => prev.filter((item) => item.reviewId !== rev.reviewId));
-                            } catch {
-                              // Keep review if delete fails
+                              await deleteReview(reviewId);
+                              setReviews((prev) =>
+                                prev.filter((item) =>
+                                  isOwnerManagedCategory
+                                    ? String(item.reviewId ?? item.id) !== String(reviewId)
+                                    : item.reviewId !== reviewId
+                                )
+                              );
+                            } catch (err) {
+                              if (isOwnerManagedCategory) {
+                                window.alert(
+                                  err?.response?.data?.message ||
+                                    'Unable to delete this review right now. Please try again.'
+                                );
+                              }
                             }
                           }}
                           style={{
@@ -919,7 +964,9 @@ export default function ReviewsSection({
                   className="cs-modal-submit-btn"
                   disabled={reviewSubmitting || !reviewText.trim()}
                 >
-                  {reviewSubmitting ? 'Posting Review...' : isPlay ? 'Submit Player Review →' : 'Submit Review →'}
+                  {isOwnerManagedCategory && editingReviewId != null
+                    ? reviewSubmitting ? 'Saving Review...' : 'Save Changes →'
+                    : reviewSubmitting ? 'Posting Review...' : isPlay ? 'Submit Player Review →' : 'Submit Review →'}
                 </button>
               </form>
             </div>

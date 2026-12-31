@@ -15,6 +15,7 @@ public class PlayBookingRequest {
     private String bookingDetails;
     private LocalDate bookingDate;
     private BigDecimal amount;
+    private String paymentMethod;
 
     public String getVendorId() { return vendorId; }
     public void setVendorId(String vendorId) { this.vendorId = vendorId; }
@@ -42,4 +43,7 @@ public class PlayBookingRequest {
 
     public BigDecimal getAmount() { return amount; }
     public void setAmount(BigDecimal amount) { this.amount = amount; }
+
+    public String getPaymentMethod() { return paymentMethod; }
+    public void setPaymentMethod(String paymentMethod) { this.paymentMethod = paymentMethod; }
 }

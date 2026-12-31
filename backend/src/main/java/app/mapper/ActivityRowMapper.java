@@ -17,6 +17,11 @@ public class ActivityRowMapper implements RowMapper<Activity> {
         Activity activity = new Activity();
 
         activity.setId(rs.getString("id"));
+        try {
+            activity.setVendorId(rs.getString("vendor_id"));
+        } catch (SQLException ignored) {
+            // Optional vendor_id column when not present in legacy schemas or mocks
+        }
         activity.setName(rs.getString("name"));
         activity.setCategory(rs.getString("category"));
         activity.setDescription(rs.getString("description"));

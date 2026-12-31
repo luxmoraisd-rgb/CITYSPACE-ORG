@@ -31,11 +31,19 @@ export const extractStoreCity = (rawLocation) => {
   return extractCityName(trimmed, '');
 };
 
+const normalizeStoreImage = (rawUrl = '') => {
+  if (!rawUrl || typeof rawUrl !== 'string') return '';
+  const trimmed = rawUrl.trim().replace(/\\/g, '/');
+  if (!trimmed) return '';
+  if (/^(?:data:|https?:\/\/|blob:|\/)/i.test(trimmed)) return trimmed;
+  return `/uploads/${trimmed.replace(/^uploads\//i, '')}`;
+};
+
 export const normalizeStoreItem = (store) => {
   if (!store || typeof store !== 'object') return null;
   const id = store.storeId || store.id || '';
   const name = store.storeName || store.name || '';
-  const image = store.storeLogo || store.image || '';
+  const image = normalizeStoreImage(store.storeLogo || store.image || '');
   const location = store.storeLocation || store.location || '';
   const category = store.storeCategory || store.category || store.categoryName || '';
   const offer = store.offer || store.offerText || '';
@@ -174,7 +182,15 @@ export const fetchStoreDetails = async (storeId) => {
   return {
     ...detail,
     storeId: detail.storeId || storeId,
-    eventCatalogue: catalogue,
+    storeLogo: normalizeStoreImage(detail.storeLogo || detail.image || ''),
+    eventImages: Array.isArray(detail.eventImages)
+      ? detail.eventImages.map(normalizeStoreImage).filter(Boolean)
+      : [],
+    eventCatalogue: catalogue.map((entry) => ({
+      ...entry,
+      ...(entry.image ? { image: normalizeStoreImage(entry.image) } : {}),
+      ...(entry.url ? { url: normalizeStoreImage(entry.url) } : {}),
+    })),
     ratingSummary: detail.ratingSummary || {
       averageRating: 0,
       totalReviews: 0,
@@ -192,7 +208,11 @@ export const fetchStoreProducts = async (storeId) => {
     ? `/user/store/${encodeURIComponent(storeId)}/products`
     : '/user/store/products';
   const response = await axiosInstance.get(url);
-  return Array.isArray(response.data) ? response.data : [];
+  const list = Array.isArray(response.data) ? response.data : [];
+  return list.map((p) => ({
+    ...p,
+    productImage: normalizeStoreImage(p.productImage || ''),
+  }));
 };
 
 export const fetchStoreHours = async (storeId) => {
@@ -327,6 +347,12 @@ export const createDirectStoreBooking = async ({ userId, productId, quantity }) 
 
 export const makeStorePayment = async (paymentData) => {
   const response = await axiosInstance.post('/user/store/payment', paymentData);
+  return response.data;
+};
+
+export const cancelStoreBooking = async (bookingId) => {
+  if (!bookingId) return null;
+  const response = await axiosInstance.patch(`/user/store/booking/${encodeURIComponent(bookingId)}/cancel`);
   return response.data;
 };
 

@@ -1,6 +1,8 @@
 package app.dao;
 
 import java.math.BigDecimal;
+import java.util.List;
+import java.util.Map;
 
 import app.dto.ProductUpdateRequest;
 import app.entity.StoreDetails;
@@ -54,7 +56,11 @@ public interface VendorDao {
 
     
     StoreDetails getStoreDetails(String storeId);
-    
-   
-    
+
+    List<Map<String, Object>> getEventAndActivityBookingsByVendor(String vendorId);
+
+    List<Map<String, Object>> getPlayBookingsByVendor(String vendorId);
+
+    List<Map<String, Object>> getStoreOrdersByVendor(String vendorId);
+
 }

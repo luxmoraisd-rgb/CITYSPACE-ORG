@@ -1,4 +1,4 @@
-package app.Controller;
+package app.controller;
 
 import java.util.List;
 
@@ -10,7 +10,7 @@ import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 
 import app.dto.BookingHistoryResponse;
-import app.Service.impl.BookingHistoryServiceImpl;
+import app.service.impl.BookingHistoryServiceImpl;
 
 @CrossOrigin(origins = "http://localhost:5173")
 @RestController

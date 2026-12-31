@@ -24,37 +24,6 @@
   flex-shrink: 0;
 }
 
-.ev-cat-bookings-link {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: 8px;
-  min-height: 40px;
-  padding: 8px 14px;
-  border: 1px solid #ffd58a;
-  border-radius: 999px;
-  background: #fffaf0;
-  color: #a64b00;
-  font-size: 0.875rem;
-  font-weight: 700;
-  line-height: 1;
-  text-decoration: none;
-  white-space: nowrap;
-  transition: background-color 0.2s ease, box-shadow 0.2s ease, transform 0.2s ease;
-}
-
-.ev-cat-bookings-link:hover {
-  background: #fff2d6;
-  box-shadow: 0 4px 12px rgba(255, 200, 87, 0.2);
-  color: #8a3b00;
-  transform: translateY(-1px);
-}
-
-.ev-cat-bookings-link:focus-visible {
-  outline: 3px solid rgba(180, 83, 9, 0.35);
-  outline-offset: 3px;
-}
-
 .ev-cat-title {
   margin: 0;
   font-size: clamp(1.3rem, 2.2vw, 1.65rem);

@@ -1,14 +1,17 @@
 
-package app.Service;
+package app.service;
 
 import java.util.Map;
 
+import app.dto.LoginRequest;
 import app.dto.LoginResponse;
 import app.entity.Auth;
 
 public interface AuthService {
 
     String register(Auth auth);
+
+
 
     String verifyEmail(String email, String otp);
 

@@ -38,7 +38,7 @@ import {
   getAllBookings,
   cancelBooking,
 } from "../../utils/bookingStorage";
-import { cancelDiningBooking } from "../../api/diningApi";
+import { cancelDiningBooking, fetchDiningDetails } from "../../api/diningApi";
 import "./MyBookingsPage.css";
 
 const CANCELLATION_REASONS = [
@@ -105,6 +105,45 @@ const formatEventDate = (dateVal) => {
 const getDirectionsUrl = (location) =>
   `https://www.google.com/maps/dir/?api=1&destination=${encodeURIComponent(location)}`;
 
+const normalizeBookingImage = (image) => {
+  const value = String(image || "").trim();
+  if (!value) return "";
+  if (/^(https?:|data:|blob:)/i.test(value)) return value;
+  if (value.startsWith("/uploads/")) return value;
+  if (value.startsWith("uploads/")) return `/${value}`;
+  if (/^(dining|events|stores|play|activities)\//i.test(value)) {
+    return `/uploads/${value}`;
+  }
+  return value;
+};
+
+const getFirstBookingImage = (...candidates) => {
+  for (const candidate of candidates) {
+    if (Array.isArray(candidate)) {
+      const image = getFirstBookingImage(...candidate);
+      if (image) return image;
+      continue;
+    }
+
+    if (typeof candidate !== "string" || !candidate.trim()) continue;
+    const value = candidate.trim();
+    if (value.startsWith("[")) {
+      try {
+        const parsed = JSON.parse(value);
+        if (Array.isArray(parsed)) {
+          const image = getFirstBookingImage(...parsed);
+          if (image) return image;
+        }
+      } catch {
+        continue;
+      }
+      continue;
+    }
+    return normalizeBookingImage(value);
+  }
+  return "";
+};
+
 const getCurrentUserId = () => {
   try {
     const user = JSON.parse(localStorage.getItem("cityspace_user") || "null");
@@ -130,6 +169,8 @@ const MyBookingsPage = ({ bookingType = "all" }) => {
   const featureViewDetails = BOOKING_DETAIL_VIEWS[featureView];
   const isActivityBookingsPage = bookingType === "activity";
   const isPlayBookingsPage = bookingType === "play";
+  const isDiningBookingsPage = bookingType === "dining";
+  const isEventBookingsPage = bookingType === "event";
   const bookingPageLabels = isActivityBookingsPage
     ? {
         backPath: "/activities",
@@ -152,16 +193,38 @@ const MyBookingsPage = ({ bookingType = "all" }) => {
           emptyMessage: "You haven't booked any Play venues yet.",
           exploreLabel: "Explore Play Venues →",
         }
-      : {
-          backPath: "/events",
-          sectionPath: "/events",
-          sectionName: "Events",
-          pageName: "My Bookings",
-          newBookingPath: "/events",
-          newBookingLabel: "Book New Event",
-          emptyMessage: "You haven't booked any event tickets yet.",
-          exploreLabel: "Explore Events & Book Tickets →",
-        };
+      : isDiningBookingsPage
+        ? {
+            backPath: "/dining",
+            sectionPath: "/dining",
+            sectionName: "Dining",
+            pageName: "My Dining Bookings",
+            newBookingPath: "/dining",
+            newBookingLabel: "Book a Table",
+            emptyMessage: "You haven't made any dining reservations yet.",
+            exploreLabel: "Explore Dining →",
+          }
+        : isEventBookingsPage
+          ? {
+              backPath: "/events",
+              sectionPath: "/events",
+              sectionName: "Events",
+              pageName: "My Event Bookings",
+              newBookingPath: "/events/booking",
+              newBookingLabel: "Book New Event",
+              emptyMessage: "You haven't booked any event tickets yet.",
+              exploreLabel: "Explore Events & Book Tickets →",
+            }
+          : {
+              backPath: "/home",
+              sectionPath: "/home",
+              sectionName: "Bookings",
+              pageName: "My Bookings",
+              newBookingPath: "/home",
+              newBookingLabel: "Explore CitySpace",
+              emptyMessage: "You haven't made any bookings yet.",
+              exploreLabel: "Explore CitySpace →",
+            };
 
   const [bookings, setBookings] = useState([]);
   const [activeTab, setActiveTab] = useState("all"); // 'all', 'confirmed', 'cancelled'
@@ -218,8 +281,58 @@ const MyBookingsPage = ({ bookingType = "all" }) => {
       });
 
       const localBookings = [...localList, ...localActivityList];
+      const diningBookingsMissingImages = localBookings.filter(
+        (booking) =>
+          booking?.type === "dining" &&
+          !booking.event?.image &&
+          !booking.experience?.image &&
+          (booking.id || booking.event?.id)
+      );
+      const diningEventIds = [
+        ...new Set(
+          diningBookingsMissingImages.map((booking) =>
+            String(booking.id || booking.event?.id)
+          )
+        ),
+      ];
+      const diningDetailResults = await Promise.allSettled(
+        diningEventIds.map(async (eventId) => [eventId, await fetchDiningDetails(eventId)])
+      );
+      const diningImagesByEventId = new Map();
+      diningDetailResults.forEach((result, index) => {
+        if (result.status === "rejected") {
+          console.warn(
+            `Unable to load dining details for ${diningEventIds[index]}:`,
+            result.reason
+          );
+          return;
+        }
+        const [eventId, details] = result.value;
+        const image = getFirstBookingImage(
+          details?.eventImages,
+          details?.images,
+          details?.eventImage,
+          details?.image,
+          details?.menuImages
+        );
+        if (image) diningImagesByEventId.set(eventId, image);
+      });
+      const bookingsWithDiningImages = localBookings.map((booking) => {
+        if (booking?.type !== "dining" || booking.event?.image || booking.experience?.image) {
+          return booking;
+        }
+        const eventId = String(booking.id || booking.event?.id || "");
+        const image = diningImagesByEventId.get(eventId);
+        return image
+          ? {
+              ...booking,
+              event: { ...(booking.event || {}), image },
+              experience: { ...(booking.experience || {}), image },
+            }
+          : booking;
+      });
       const findLocalBooking = (booking) =>
-        localBookings.find(
+        bookingsWithDiningImages.find(
           (local) =>
             local.bookingId === booking.bookingId ||
             local.confirmationNumber === booking.bookingId
@@ -488,15 +601,20 @@ const MyBookingsPage = ({ bookingType = "all" }) => {
         ...data.map((b) => {
           const bookingId = b.booking_id || b.bookingId;
           const eventId = b.id || b.eventId || b.event_id;
+          const localMatch = findLocalBooking(b);
           const rawStatus = String(b.booking_status || b.bookingStatus || b.status || "CONFIRMED").toUpperCase();
           const rawImages = b.event_images || b.eventImages;
           const rawTotal = b.total_amount ?? b.totalAmount ?? b.amount;
           const rawGuests = b.number_of_guests ?? b.numberOfGuests ?? b.numberOfTickets;
-          const eventTitle = b.event_name || b.eventName || "";
+          const eventTitle = b.event_name || b.eventName || localMatch?.event?.title || localMatch?.title || "";
           const categoryName = b.category_name || b.categoryName || "";
-          const eventLoc = b.event_location || b.eventLocation || "";
+          const isDiningBooking =
+            localMatch?.type === "dining" ||
+            /dining|restaurant/i.test(String(categoryName)) ||
+            /^(DIN_|CSDIN)/i.test(String(eventId || ""));
+          const eventLoc = b.event_location || b.eventLocation || localMatch?.event?.location || "";
           const slotDisplay = b.slot_time || b.slotTime || b.slot_id || b.slotId || "";
-          const bookingDate = b.booking_date || b.bookingDate || "";
+          const bookingDate = b.booking_date || b.bookingDate || localMatch?.event?.date || "";
 
           let eventImg = "";
           try {
@@ -511,12 +629,21 @@ const MyBookingsPage = ({ bookingType = "all" }) => {
               }
             }
           } catch (e) {}
+          eventImg = normalizeBookingImage(
+            eventImg ||
+              b.event_image ||
+              b.eventImage ||
+              b.image ||
+              localMatch?.event?.image ||
+              localMatch?.experience?.image ||
+              localMatch?.image
+          );
 
           return {
             confirmationNumber: bookingId,
             bookingId,
             id: eventId,
-            type: "event",
+            type: isDiningBooking ? "dining" : "event",
             status:
               rawStatus === "CONFIRMED"
                 ? "Confirmed"
@@ -532,10 +659,10 @@ const MyBookingsPage = ({ bookingType = "all" }) => {
             event: {
               id: eventId,
               title: eventTitle,
-              category: categoryName,
+              category: isDiningBooking ? "Dining" : categoryName,
               location: eventLoc,
               date: bookingDate,
-              time: slotDisplay,
+              time: slotDisplay || localMatch?.event?.time || "",
               image: eventImg,
               price: rawTotal != null ? `₹${rawTotal}` : "",
             },
@@ -568,12 +695,15 @@ const MyBookingsPage = ({ bookingType = "all" }) => {
         const backendConfNumbers = new Set(backendBookings.map((b) => b.confirmationNumber));
         const merged = [
           ...backendBookings,
-          ...localList.filter((l) => !backendConfNumbers.has(l.confirmationNumber)),
-          ...localActivityList.filter((l) => !backendConfNumbers.has(l.confirmationNumber || l.bookingId)),
+          ...bookingsWithDiningImages.filter(
+            (local) => !backendConfNumbers.has(local.confirmationNumber || local.bookingId)
+          ),
         ];
         setBookings(merged);
         return;
       }
+      setBookings(bookingsWithDiningImages);
+      return;
     } catch (err) {
       console.warn("Backend user bookings fetch failed, using local list:", err);
     }
@@ -682,6 +812,8 @@ const MyBookingsPage = ({ bookingType = "all" }) => {
   const filteredBookings = bookings.filter((b) => {
     if (isActivityBookingsPage && b.type !== "activity") return false;
     if (isPlayBookingsPage && b.type !== "play") return false;
+    if (isDiningBookingsPage && b.type !== "dining") return false;
+    if (isEventBookingsPage && b.type !== "event") return false;
     if (activeTab === "confirmed" && b.status !== "Confirmed") return false;
     if (activeTab === "cancelled" && b.status !== "Cancelled") return false;
     if (featureView === "qr-passes" && b.status !== "Confirmed") return false;
@@ -714,6 +846,8 @@ const MyBookingsPage = ({ bookingType = "all" }) => {
   const pageBookings = bookings.filter((booking) => {
     if (isActivityBookingsPage) return booking.type === "activity";
     if (isPlayBookingsPage) return booking.type === "play";
+    if (isDiningBookingsPage) return booking.type === "dining";
+    if (isEventBookingsPage) return booking.type === "event";
     return true;
   });
   const confirmedCount = pageBookings.filter((b) => b.status === "Confirmed").length;
@@ -856,7 +990,9 @@ const MyBookingsPage = ({ bookingType = "all" }) => {
                   ? booking.guestSummary || "Play venue reservation"
                   : [
                       ticketQuantity > 0
-                        ? `${ticketQuantity} Ticket${ticketQuantity > 1 ? "s" : ""}`
+                        ? booking.type === "dining"
+                          ? `${ticketQuantity} Guest${ticketQuantity > 1 ? "s" : ""}`
+                          : `${ticketQuantity} Ticket${ticketQuantity > 1 ? "s" : ""}`
                         : "",
                       booking.ticketTier,
                     ]
@@ -948,7 +1084,7 @@ const MyBookingsPage = ({ bookingType = "all" }) => {
                           {eventDateTime && <div className="attr-item attr-highlight">
                             <span className="attr-label">
                               <HiOutlineClock aria-hidden="true" />
-                              <span>Event Date &amp; Time</span>
+                              <span>{booking.type === "dining" ? "Reservation Date & Time" : "Event Date & Time"}</span>
                             </span>
                             <strong className="attr-value">{eventDateTime}</strong>
                           </div>}
@@ -1137,12 +1273,12 @@ const MyBookingsPage = ({ bookingType = "all" }) => {
 
               <div className="pass-qr-row">
                 <div className="qr-box">
-                <QRCodeSVG
-  value={`CITYSPACE:${ticketModalBooking.confirmationNumber}|${ticketModalBooking.event?.title}|${ticketModalBooking.attendee?.name}`}
-  size={120}
-  level="M"
-  includeMargin={true}
-/>
+                  <QRCodeSVG
+                    value={`CITYSPACE:${ticketModalBooking.confirmationNumber}|${ticketModalBooking.event?.title}|${ticketModalBooking.attendee?.name}`}
+                    size={160}
+                    level="H"
+                    includeMargin={true}
+                  />
                 </div>
                 <div className="qr-info">
                   <span className="qr-scan-label">Scan at Venue Gate</span>

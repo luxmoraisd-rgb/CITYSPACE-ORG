@@ -701,6 +701,7 @@ useEffect(() => {
             targetId={activity?.id || id}
             targetName={activity?.name || activity?.title || 'Activity'}
             categoryName="Activities"
+            allowDelete
             onRatingUpdate={(newAvg, totalCount) => {
               setActivity((prev) => {
                 if (!prev || (prev.rating === newAvg && prev.reviewCount === totalCount)) return prev;

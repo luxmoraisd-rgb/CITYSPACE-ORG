@@ -16,7 +16,6 @@ import {
   HiOutlineShieldCheck,
   HiOutlineSparkles,
 } from "react-icons/hi";
-import CancelBookingButton from "./CancelBookingButton";
 
 function ConfirmationPage() {
   const navigate = useNavigate();
@@ -131,7 +130,7 @@ function ConfirmationPage() {
             <span style={{ color: "#18181b", fontWeight: 700 }}>Booking Confirmation</span>
           </div>
           <Link
-            to="/my-bookings"
+            to="/events/my-bookings"
             style={{
               display: "inline-flex",
               alignItems: "center",
@@ -394,7 +393,7 @@ function ConfirmationPage() {
           >
             <button
               type="button"
-              onClick={() => navigate("/my-bookings")}
+              onClick={() => navigate("/events/my-bookings")}
               style={{
                 border: "none",
                 background: "linear-gradient(135deg, #ffc857, #e5a935)",
@@ -438,7 +437,31 @@ function ConfirmationPage() {
               <span>Print / Save Pass</span>
             </button>
 
-           <CancelBookingButton confirmationNumber={confirmationNumber} />
+            <button
+              type="button"
+              onClick={() =>
+                navigate(`/events/cancellation?bookingId=${confirmationNumber}`, {
+                  state: { bookingId: confirmationNumber },
+                })
+              }
+              style={{
+                border: "1px solid rgba(225, 29, 72, 0.3)",
+                background: "rgba(225, 29, 72, 0.08)",
+                color: "#be123c",
+                padding: "14px 22px",
+                borderRadius: "999px",
+                fontFamily: "var(--cs-font-heading, 'Plus Jakarta Sans', sans-serif)",
+                fontWeight: 700,
+                fontSize: "14px",
+                cursor: "pointer",
+                display: "inline-flex",
+                alignItems: "center",
+                gap: "8px",
+              }}
+            >
+              <HiOutlineX />
+              <span>Cancel / Manage</span>
+            </button>
 
             <button
               type="button"

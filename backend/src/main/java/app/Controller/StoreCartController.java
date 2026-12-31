@@ -1,4 +1,4 @@
-package app.Controller;
+package app.controller;
 
 import java.util.List;
 
@@ -17,8 +17,8 @@ import org.springframework.web.bind.annotation.RestController;
 import app.dto.StoreCartRequest;
 import app.dto.StoreCartResponse;
 import app.dto.UpdateCartQuantityRequest;
-import app.Service.StoreCartService;
-import app.Service.impl.StoreCartServiceImpl;
+import app.service.StoreCartService;
+import app.service.impl.StoreCartServiceImpl;
 import jakarta.validation.Valid;
 import jakarta.validation.constraints.NotBlank;
 

@@ -1,4 +1,4 @@
-package app.Controller;
+package app.controller;
 
 import java.util.List;
 import java.util.Map;
@@ -11,8 +11,8 @@ import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 
-import app.Service.MyBookingsService;
-import app.Service.impl.MyBookingsServiceImpl.BookingNotFoundException;
+import app.service.MyBookingsService;
+import app.service.impl.MyBookingsServiceImpl.BookingNotFoundException;
 
 @RestController
 @RequestMapping("/api/my-bookings")

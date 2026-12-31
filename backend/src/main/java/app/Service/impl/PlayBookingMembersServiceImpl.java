@@ -1,5 +1,5 @@
 
-package app.Service.impl;
+package app.service.impl;
 
 import java.util.List;
 import java.util.stream.Collectors;
@@ -11,7 +11,7 @@ import app.dao.PlayBookingMembersDao;
 import app.dto.PlayBookingMembersRequestDto;
 import app.dto.PlayBookingMembersResponseDto;
 import app.entity.PlayBookingMembers;
-import app.Service.PlayBookingMembersService;
+import app.service.PlayBookingMembersService;
 
 @Service
 @Transactional

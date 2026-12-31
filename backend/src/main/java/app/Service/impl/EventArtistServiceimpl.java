@@ -1,7 +1,5 @@
 
-package app.Service.impl;
-
-import app.Service.EventArtistService;
+package app.service.impl;
 
 import java.util.List;
 
@@ -9,6 +7,7 @@ import org.springframework.stereotype.Service;
 
 import app.dao.EventArtistDao;
 import app.entity.EventArtist;
+import app.service.EventArtistService;
 
 @Service
 public class EventArtistServiceimpl implements EventArtistService {

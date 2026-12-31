@@ -1,4 +1,4 @@
-package app.Controller;
+package app.controller;
 
 import java.util.List;
 
@@ -10,7 +10,7 @@ import org.springframework.web.bind.annotation.*;
 
 import app.dto.TimeSlotRequestDto;
 import app.dto.TimeSlotResponseDto;
-import app.Service.TimeSlotService;
+import app.service.TimeSlotService;
 
 @RestController
 @RequestMapping("/api/time-slots")

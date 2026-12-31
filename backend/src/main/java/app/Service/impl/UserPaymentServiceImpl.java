@@ -1,4 +1,3 @@
-
 package app.service.impl;
 
 import java.math.BigDecimal;
@@ -9,6 +8,7 @@ import java.time.LocalDateTime;
 import java.util.HexFormat;
 import java.util.List;
 import java.util.Locale;
+import java.util.Map;
 import java.util.Objects;
 
 import javax.crypto.Mac;
@@ -28,6 +28,8 @@ import com.razorpay.RazorpayException;
 import com.razorpay.Utils;
 
 import app.dao.ActivityDao;
+import app.dao.BookingDao;
+import app.dao.BookingHistoryDao;
 import app.dao.PlayBookingDao;
 import app.dao.UserDiningDao;
 import app.dao.UserPaymentDao;
@@ -65,6 +67,12 @@ public class UserPaymentServiceImpl implements UserPaymentService {
 
     @Autowired
     private PlayBookingDao playBookingDao;
+
+    @Autowired(required = false)
+    private BookingDao bookingDao;
+
+    @Autowired(required = false)
+    private BookingHistoryDao bookingHistoryDao;
 
     @Autowired
     private RazorpayClient razorpayClient;
@@ -162,9 +170,10 @@ public class UserPaymentServiceImpl implements UserPaymentService {
             }
 
             Event event = userDiningDao.getEventForBooking(booking.getId());
-            if (event != null && event.getCategoryName() != null
-                    && !event.getCategoryName().isBlank()) {
-                category = event.getCategoryName().trim();
+            if (event != null) {
+                category = (event.getCategoryName() != null && !event.getCategoryName().isBlank())
+                        ? event.getCategoryName().trim()
+                        : "EVENT";
             } else if (booking.getId() != null
                     && activityDao.findById(booking.getId()).isPresent()) {
                 category = "ACTIVITY";
@@ -402,54 +411,7 @@ public class UserPaymentServiceImpl implements UserPaymentService {
                         "Unable to identify payment method");
             }
 
-            Booking booking = userDiningDao.getBooking(payment.getBookingId());
-            PlayBookingResponse playBooking = booking == null
-                    ? playBookingDao.findByBookingId(payment.getBookingId()).orElse(null)
-                    : null;
-
-            if (booking == null && playBooking == null) {
-                throw new BookingNotFoundException(
-                        "Booking not found: " + payment.getBookingId());
-            }
-
-            String bookingUserId = booking != null
-                    ? booking.getUserId()
-                    : playBooking.getUserId();
-            String bookingStatus = booking != null
-                    ? booking.getBookingStatus()
-                    : playBooking.getStatus();
-
-            if (!Objects.equals(payment.getUserId(), bookingUserId)) {
-                throw new PaymentOwnershipException(
-                        "Payment and booking user mismatch");
-            }
-
-            if (!"PENDING".equalsIgnoreCase(bookingStatus)) {
-                throw new PaymentNotPendingException(
-                        "Booking is not pending. Payment cannot confirm it.");
-            }
-
-            userPaymentDao.updatePaymentStatusAndMethod(
-                    payment.getPaymentId(),
-                    "SUCCESS",
-                    razorpayPaymentId,
-                    paymentType);
-
-            if (booking != null) {
-                userDiningDao.updateBookingStatus(
-                        booking.getBookingId(),
-                        "CONFIRMED",
-                        booking.getUserId(),
-                        LocalDateTime.now());
-
-                userDiningDao.updateTableBookingStatus(
-                        booking.getBookingId(),
-                        "BOOKED");
-            } else if (playBookingDao.updateBookingStatus(
-                    playBooking.getBookingId(), "CONFIRMED") <= 0) {
-                throw new PaymentProcessingException(
-                        "Play booking could not be confirmed");
-            }
+            confirmBookingPayment(payment, razorpayPaymentId, paymentType, false);
 
             return true;
 
@@ -664,28 +626,6 @@ public class UserPaymentServiceImpl implements UserPaymentService {
                     + payment.getPaymentStatus());
         }
 
-        Booking booking = userDiningDao.getBooking(payment.getBookingId());
-        PlayBookingResponse playBooking = booking == null
-                ? playBookingDao.findByBookingId(payment.getBookingId()).orElse(null)
-                : null;
-
-        if (booking == null && playBooking == null) {
-            throw new BookingNotFoundException(
-                    "Booking not found: " + payment.getBookingId());
-        }
-
-        String bookingUserId = booking != null
-                ? booking.getUserId()
-                : playBooking.getUserId();
-        String bookingStatus = booking != null
-                ? booking.getBookingStatus()
-                : playBooking.getStatus();
-
-        if (!Objects.equals(payment.getUserId(), bookingUserId)) {
-            throw new PaymentOwnershipException(
-                    "Payment and booking user mismatch");
-        }
-
         String razorpayMethod = paymentEntity.optString("method", null);
         String paymentType = normalizePaymentType(razorpayMethod);
 
@@ -694,14 +634,69 @@ public class UserPaymentServiceImpl implements UserPaymentService {
                     "Unable to identify Razorpay payment method");
         }
 
+        confirmBookingPayment(payment, razorpayPaymentId, paymentType, true);
+    }
+
+    private void confirmBookingPayment(
+            Payment payment,
+            String razorpayPaymentId,
+            String paymentType,
+            boolean allowAlreadyConfirmed) {
+
+        Booking booking = userDiningDao.getBooking(payment.getBookingId());
+        PlayBookingResponse playBooking = booking == null
+                ? playBookingDao.findByBookingId(payment.getBookingId()).orElse(null)
+                : null;
+        Map<String, Object> storeBooking = (booking == null && playBooking == null && bookingDao != null)
+                ? bookingDao.findStoreBookingSummary(payment.getBookingId()).orElse(null)
+                : null;
+
+        if (booking == null && playBooking == null && storeBooking == null) {
+            throw new BookingNotFoundException(
+                    "Booking not found: " + payment.getBookingId());
+        }
+
+        String bookingUserId = booking != null
+                ? booking.getUserId()
+                : playBooking != null
+                        ? playBooking.getUserId()
+                        : (String) storeBooking.get("user_id");
+        String bookingStatus = booking != null
+                ? booking.getBookingStatus()
+                : playBooking != null
+                        ? playBooking.getStatus()
+                        : (String) storeBooking.get("booking_status");
+
+        if (!Objects.equals(payment.getUserId(), bookingUserId)) {
+            throw new PaymentOwnershipException(
+                    "Payment and booking user mismatch");
+        }
+
+        boolean isPending = "PENDING".equalsIgnoreCase(bookingStatus);
+        boolean isConfirmed = "CONFIRMED".equalsIgnoreCase(bookingStatus);
+
+        if (!isPending && !(allowAlreadyConfirmed && isConfirmed)) {
+            if (!allowAlreadyConfirmed) {
+                throw new PaymentNotPendingException(
+                        "Booking is not pending. Payment cannot confirm it.");
+            }
+            throw new PaymentProcessingException(
+                    "Booking cannot be confirmed from status: " + bookingStatus);
+        }
+
+        String priorPaymentType = payment.getPaymentType();
+
         userPaymentDao.updatePaymentStatusAndMethod(
                 payment.getPaymentId(),
                 "SUCCESS",
                 razorpayPaymentId,
                 paymentType);
 
-        if ("PENDING".equalsIgnoreCase(bookingStatus)) {
-            if (booking != null) {
+        if (!isPending) {
+            return;
+        }
+
+        if (booking != null) {
             userDiningDao.updateBookingStatus(
                     booking.getBookingId(),
                     "CONFIRMED",
@@ -711,16 +706,24 @@ public class UserPaymentServiceImpl implements UserPaymentService {
             userDiningDao.updateTableBookingStatus(
                     booking.getBookingId(),
                     "BOOKED");
-            } else if (playBookingDao.updateBookingStatus(
+        } else if (playBooking != null) {
+            if (playBookingDao.updateBookingStatus(
                     playBooking.getBookingId(), "CONFIRMED") <= 0) {
                 throw new PaymentProcessingException(
                         "Play booking could not be confirmed");
             }
-        } else if (!"CONFIRMED".equalsIgnoreCase(bookingStatus)) {
-
-            throw new PaymentProcessingException(
-                    "Booking cannot be confirmed from status: "
-                    + bookingStatus);
+        } else {
+            bookingDao.confirmStoreBooking(payment.getBookingId());
+            if ("CART".equalsIgnoreCase(priorPaymentType)) {
+                bookingDao.clearCart(bookingUserId);
+            }
+            if (bookingHistoryDao != null) {
+                try {
+                    bookingHistoryDao.insertBookingHistory(payment.getBookingId(), bookingUserId);
+                } catch (Exception ignored) {
+                    // Do not fail payment verification if history snapshot insert fails
+                }
+            }
         }
     }
 

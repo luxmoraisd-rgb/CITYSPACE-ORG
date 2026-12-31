@@ -1,4 +1,4 @@
-package app.Controller;
+package app.controller;
 
 import java.util.List;
 
@@ -9,7 +9,7 @@ import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
 import app.entity.Game;
-import app.Service.GameService;
+import app.service.GameService;
 
 @RestController
 @RequestMapping("/api/games")
